@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:"Noto Sans CJK JP";color:#1F1D1A;background:#F3EFE8}
+.serif{font-family:"Noto Serif CJK JP"}
+.c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.k{font-size:34px;letter-spacing:.3em;color:#8A8276}
+.q{font-size:150px;font-weight:700;line-height:1.15;margin-top:40px;letter-spacing:.04em}
+.q span{color:#2F5A45}
+.t{font-size:96px;font-weight:700;line-height:1.3;margin-top:26px;color:#B5452F}
+.rule{width:110px;height:4px;background:#C9A98A;margin:54px auto}
+.s{font-size:42px;line-height:1.6;font-weight:700}
+.s b{color:#2F5A45}
+.note{font-size:30px;color:#8A8276;margin-top:26px}
+.logo{font-size:48px;font-weight:700;letter-spacing:.06em;margin-top:56px}
+.chips{display:flex;gap:18px;margin-top:44px}
+.chip{width:200px;border-radius:28px;background:#fff;padding:22px 0;box-shadow:0 8px 22px rgba(80,60,40,.07)}
+.chip b{display:block;font-family:"Noto Serif CJK JP";font-size:60px;line-height:1.1}
+.chip small{display:block;font-size:28px;font-weight:700;color:#2F5A45;margin-top:8px}
+.chip.z{background:#2F5A45;color:#F3EFE8}.chip.z b{font-size:44px;line-height:1.5}.chip.z small{color:#F3EFE8}
+.pill{display:inline-block;font-size:40px;font-weight:700;padding:24px 54px;border-radius:99px;margin-top:50px;background:#C9A98A;color:#1F1D1A}
+</style></head><body>
+<div class="c" id="cover">
+ <div class="k">ホームページ制作の料金</div>
+ <div class="q serif"><span>梅・竹・松</span></div>
+ <div class="t serif">うちは、どれ？</div>
+ <div class="rule"></div>
+ <div class="s">¥49,800〜 ／ <b>初期費用0円プラン</b>も</div>
+ <div class="note">公開後の保守 月¥3,980〜 ｜ 表示はすべて税込</div>
+ <div class="logo serif">ICHIMAI.</div>
+</div>
+<div class="c" id="story" style="display:none;background:#1F1D1A;color:#F3EFE8">
+ <div class="k" style="color:#C9A98A">NEW REEL</div>
+ <div class="s" style="font-size:52px;margin-top:40px;font-weight:600">ホームページの料金表、</div>
+ <div class="t serif" style="color:#E08B70;font-size:104px;margin-top:10px">うちは、どれ？</div>
+ <div class="chips">
+  <div class="chip" style="color:#1F1D1A"><b>梅</b><small>¥49,800</small></div>
+  <div class="chip" style="color:#1F1D1A"><b>竹</b><small>¥98,000</small></div>
+  <div class="chip" style="color:#1F1D1A"><b>松</b><small>¥198,000</small></div>
+  <div class="chip z" style="border:3px solid #C9A98A"><b>0円</b><small>月¥9,800</small></div>
+ </div>
+ <div class="s" style="font-size:40px;font-weight:500;margin-top:48px;line-height:1.7">どんなお店に、どのプランが合うか。<br>初期費用0円プランと、公開後の保守まで<br>25秒でまとめました。</div>
+ <div class="pill">リールで公開中 ▶︎</div>
+ <div class="note" style="color:#9a9186">表示はすべて税込 ｜ ご相談はDMからお気軽に</div>
+ <div class="logo serif" style="font-size:44px;margin-top:46px">ICHIMAI.</div>
+</div>
+<script>
+const m=new URLSearchParams(location.search).get('m')||'cover';
+document.getElementById('cover').style.display=m=='cover'?'flex':'none';
+document.getElementById('story').style.display=m=='story'?'flex':'none';
+window.render=()=>{};
+</script></body></html>

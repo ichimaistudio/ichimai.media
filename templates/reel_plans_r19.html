@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#F3EFE8}
+body{font-family:"Noto Sans CJK JP",sans-serif;color:#1F1D1A;position:relative}
+.serif{font-family:"Noto Serif CJK JP",serif}
+#glow{position:absolute;inset:0;background:radial-gradient(80% 50% at 50% 42%,rgba(255,255,255,.7),rgba(255,255,255,0))}
+#kick{position:absolute;left:0;right:0;top:132px;text-align:center;font-size:30px;letter-spacing:.2em;color:#8A8276;font-weight:500}
+#kick b{color:#2F5A45;font-weight:600}
+#hl{position:absolute;left:30px;right:30px;top:196px;height:290px}
+.h{position:absolute;left:0;right:0;text-align:center;font-size:70px;line-height:1.42;font-weight:700;letter-spacing:.02em;opacity:0}
+.h em{font-style:normal;color:#2F5A45}
+.h .r{color:#B5452F}
+.h .big{font-size:92px;white-space:nowrap;letter-spacing:0}
+.h .sm{font-size:62px}
+/* phone */
+.phone{position:absolute;left:240px;top:510px;width:600px;height:1150px;border-radius:70px;background:#1A1816;padding:16px;box-shadow:0 36px 70px rgba(40,30,20,.20)}
+.screen{position:relative;width:452px;height:892px;zoom:1.2566;border-radius:44px;overflow:hidden;background:#F7F3EC}
+.nav{position:absolute;top:0;left:0;right:0;height:84px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 22px 12px;border-bottom:1px solid #e4dccf}
+.nav b{font-family:"Noto Serif CJK JP";font-size:20px;letter-spacing:.06em}
+.nav span{font-size:10px;letter-spacing:.24em;color:#8A8276}
+.intro{position:absolute;top:96px;left:20px;right:20px;font-size:11px;letter-spacing:.16em;color:#8A8276;display:flex;justify-content:space-between}
+.card{position:absolute;left:16px;right:16px;height:146px;background:#fff;border-radius:18px;padding:14px 18px;box-shadow:0 6px 18px rgba(80,60,40,.07)}
+.card .nm{display:flex;align-items:baseline;gap:10px}
+.card .nm b{font-family:"Noto Serif CJK JP";font-size:34px;line-height:1}
+.card .nm small{font-size:11.5px;color:#6b6358;letter-spacing:.06em}
+.card .ds{margin-top:10px;font-size:11px;line-height:1.7;color:#5d554b}
+.card .pr{position:absolute;right:18px;bottom:14px;font-size:24px;font-weight:700;color:#2F5A45}
+.card .pr small{font-size:11px;font-weight:500;margin-left:2px}
+#c1{top:122px}#c2{top:280px}#c3{top:438px}
+#c4{top:596px;background:#2F5A45;color:#F3EFE8}
+#c4 .nm b{font-size:26px}
+#c4 .nm small,#c4 .ds{color:#dfe8e1}
+#c4 .pr{color:#F3EFE8}
+#c4 .tag{position:absolute;right:16px;top:14px;font-size:10px;background:#C9A98A;color:#1F1D1A;padding:3px 9px;border-radius:99px;font-weight:700}
+.mt{position:absolute;left:16px;right:16px;top:758px;border:1.5px solid #dccbb6;border-radius:14px;padding:10px 14px;font-size:11px;line-height:1.6;color:#5a4a3a}
+.mt b{color:#2F5A45}
+.tx{position:absolute;left:0;right:0;top:834px;text-align:center;font-size:10px;color:#8A8276;letter-spacing:.1em}
+/* marks */
+.mark{position:absolute;border:7px solid #2F5A45;border-radius:26px;opacity:0;z-index:3}
+.mark.w{border-color:#C9A98A}
+.lab{position:absolute;background:#2F5A45;color:#fff;font-size:40px;font-weight:700;padding:16px 30px;border-radius:16px;white-space:nowrap;box-shadow:0 12px 26px rgba(30,70,50,.22);opacity:0;z-index:3}
+.lab.w{background:#C9A98A;color:#1F1D1A;box-shadow:0 12px 26px rgba(120,90,60,.22)}
+/* maint */
+#maint{position:absolute;inset:0;background:#F3EFE8;display:none;flex-direction:column;align-items:center;padding-top:230px;z-index:7}
+#maint .k{font-size:38px;letter-spacing:.14em;color:#8A8276}
+#maint .p{font-size:140px;font-weight:700;line-height:1.1;margin-top:26px}
+#maint .p small{font-size:56px;margin-left:6px}
+#maint .p .y{font-size:68px;margin-right:6px}
+#maint .p .m{font-size:52px;margin-right:12px;color:#5d554b}
+#maint .s{font-size:36px;font-weight:700;color:#2F5A45;margin-top:28px;background:#E5ECE6;padding:14px 34px;border-radius:999px}
+#maint .rows{margin-top:56px;width:930px}
+.row{display:flex;align-items:center;background:#fff;border-radius:26px;padding:26px 32px;margin-bottom:20px;box-shadow:0 8px 22px rgba(80,60,40,.06)}
+.row .n{width:250px;font-size:38px;font-weight:700;white-space:nowrap}
+.row .d{flex:1;font-size:27px;color:#5d554b;line-height:1.5}
+.row .v{font-size:40px;font-weight:700;color:#2F5A45;white-space:nowrap;text-align:right}
+.row .v small{font-size:24px;color:#8A8276;font-weight:500}
+#maint .tax{font-size:28px;color:#8A8276;margin-top:16px;line-height:1.6;text-align:center}
+/* end */
+#end{position:absolute;inset:0;background:#1F1D1A;color:#F3EFE8;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-bottom:120px;z-index:8}
+#end .logo{font-family:"Noto Serif CJK JP";font-size:150px;font-weight:700;letter-spacing:.04em}
+#end .tag{font-size:58px;margin-top:40px;line-height:1.6;font-weight:600}
+#end .tag em{font-style:normal;color:#C9A98A}
+#end .rule{width:120px;height:3px;background:#C9A98A;margin:56px auto}
+#end .p{font-size:38px;line-height:1.8;color:#E6DED2}
+#end .cta{margin-top:64px;border:2px solid #C9A98A;color:#F3EFE8;border-radius:999px;padding:30px 70px;font-size:40px;font-weight:700}
+#end .fic{margin-top:40px;font-size:26px;color:#9a9186;letter-spacing:.08em}
+</style></head><body>
+<div id="glow"></div>
+<div id="kick">ホームページ制作の料金 ｜ <b>表示はすべて税込</b></div>
+<div id="hl">
+ <div class="h serif" id="h0"><span class="sm">ホームページの料金表、</span><br><span class="r big">うちは、どれ？</span></div>
+ <div class="h serif" id="h1">まずは1ページで、<br>伝われば十分なら<em>「梅」</em></div>
+ <div class="h serif" id="h2">メニューもお店の想いも、<br>しっかり見せるなら<em>「竹」</em></div>
+ <div class="h serif" id="h3">ブランドとして、<br>じっくり育てるなら<em>「松」</em></div>
+ <div class="h serif" id="h4">初期費用を、<br>おさえたいなら<em>0円プラン</em></div>
+</div>
+<div class="phone" id="phone"><div class="screen">
+ <div class="nav"><b>ICHIMAI.</b><span>PRICE ≡</span></div>
+ <div class="intro"><span>ホームページ制作</span><span>税込</span></div>
+ <div class="card" id="c1"><div class="nm"><b>梅</b><small>はじめの一枚</small></div><div class="ds">1ページ（縦長）・スマホ対応<br>予約ボタン・地図・修正2回</div><div class="pr">¥49,800</div></div>
+ <div class="card" id="c2"><div class="nm"><b>竹</b><small>お店の顔</small></div><div class="ds">最大5ページ・文章づくり込み<br>予約・Instagram連携</div><div class="pr">¥98,000</div></div>
+ <div class="card" id="c3"><div class="nm"><b>松</b><small>ブランドサイト</small></div><div class="ds">最大10ページ・ブログ機能<br>コンセプトとコピーの設計</div><div class="pr">¥198,000</div></div>
+ <div class="card" id="c4"><span class="tag">初期費用0円</span><div class="nm"><b>0円プラン</b></div><div class="ds">梅の制作＋スタンダード保守<br>最低24か月</div><div class="pr">月¥9,800</div></div>
+ <div class="mt">公開後の更新は <b>保守プラン 月¥3,980〜</b><br>サーバー代込み・毎月の成果レポート付き</div>
+ <div class="tx">表示はすべて税込</div>
+</div></div>
+<div class="mark" id="m1"></div><div class="lab" id="l1">1ページ・スマホ対応・約2週間</div>
+<div class="mark" id="m2"></div><div class="lab" id="l2">最大5ページ・文章づくり込み</div>
+<div class="mark" id="m3"></div><div class="lab" id="l3">最大10ページ・コンセプトから</div>
+<div class="mark w" id="m4"></div><div class="lab w" id="l4">梅の制作＋保守を月額で・最低24か月</div>
+<div id="maint">
+ <div class="k">作ったあとの更新も、おまかせ</div>
+ <div class="p serif"><span class="m">保守</span><span class="y">月¥</span>3,980<small>〜</small></div>
+ <div class="s">サーバー代込み・毎月の成果レポート付き</div>
+ <div class="rows">
+  <div class="row"><div class="n">ライト</div><div class="d">サーバー・ドメイン・SSL込み<br>月1回の軽い更新・成果レポート</div><div class="v">¥3,980<small>/月</small></div></div>
+  <div class="row"><div class="n">スタンダード</div><div class="d">＋月3回まで更新<br>Googleマップの情報更新<br>「よくある質問」の整備</div><div class="v">¥7,980<small>/月</small></div></div>
+  <div class="row"><div class="n">プラス</div><div class="d">＋毎月の改善提案<br>リール月2本込み</div><div class="v">¥14,800<small>/月</small></div></div>
+ </div>
+ <div class="tax">表示はすべて税込<br>※0円プランは、スタンダードの保守込みです</div>
+</div>
+<div id="end">
+ <div class="logo">ICHIMAI.</div>
+ <div class="tag serif">迷ったら、<br><em>「うちは、どれ？」</em>と<br>そのまま聞いてください。</div>
+ <div class="rule"></div>
+ <div class="p">スマホで伝わるホームページ制作<br>公開後の更新も、まるごとお任せ</div>
+ <div class="cta">ご相談はプロフィール／DMから</div>
+ <div class="fic">表示はすべて税込</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>{x=cl(x);return 1-Math.pow(1-x,3)};
+const prog=(t,s,d)=>ease((t-s)/d);
+const out=(t,s,d)=>1-ease((t-s)/d);
+function show(el,p,dy=36,sc=false){el.style.opacity=p;el.style.transform=sc?`scale(${.94+.06*p})`:`translateY(${(1-p)*dy}px)`}
+function place(mid,lid,tid,pad){
+ const r=$(tid).getBoundingClientRect(),m=$(mid),l=$(lid);
+ m.style.left=(r.left-pad)+'px';m.style.top=(r.top-pad)+'px';m.style.width=(r.width+pad*2)+'px';m.style.height=(r.height+pad*2)+'px';
+ const lw=l.offsetWidth;
+ l.style.left=(540-lw/2)+'px';l.style.top=(r.bottom+pad+18)+'px';
+}
+// steps: [start,end]
+const S=[[2.8,6.1],[6.2,9.5],[9.6,12.9],[13.0,16.4]];
+const T={h0e:2.6,mt:16.5,end:21.3};
+let laid=false;
+window.render=function(t){
+ if(!laid){ for(let i=1;i<=4;i++) place('m'+i,'l'+i,'c'+i,9); laid=true; }
+ $('phone').style.transform=`scale(${1.015-0.015*prog(t,0,1.2)})`;
+ show($('h0'),out(t,T.h0e,.25),20);
+ let act=-1;
+ S.forEach(([s,e],i)=>{
+  const k=i+1;
+  show($('h'+k),Math.min(prog(t,s,.35),out(t,e-.2,.2)));
+  const pm=Math.min(prog(t,s+.15,.3),out(t,e,.15)); show($('m'+k),pm,0,true);
+  const pl=Math.min(prog(t,s+.45,.3),out(t,e,.15)); show($('l'+k),pl,18);
+  if(t>=s&&t<e) act=i;
+ });
+ // dim non-active cards
+ for(let i=1;i<=4;i++){
+  let dim=0; S.forEach(([s,e],j)=>{ if(j!==i-1){ dim=Math.max(dim,Math.min(prog(t,s,.3),out(t,e,.2))); } });
+  $('c'+i).style.opacity=1-.62*dim;
+ }
+ const pp=prog(t,T.mt,.45); $('maint').style.display=t<T.mt?'none':'flex'; $('maint').style.opacity=pp;
+ [...$('maint').querySelectorAll('.k,.p,.s,.row,.tax')].forEach((c,i)=>show(c,prog(t,T.mt+.15+i*.4,.45),30));
+ const e=prog(t,T.end,.5); $('end').style.opacity=e; $('end').style.display=t<T.end?'none':'flex';
+ [...$('end').children].forEach((c,i)=>show(c,prog(t,T.end+.2+i*.22,.45),28));
+};
+render(0);
+</script>
+</body></html>
