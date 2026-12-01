@@ -1,0 +1,285 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;font-family:"Noto Sans CJK JP";color:#1F1D1A;background:#F3EFE8}
+.serif{font-family:"Noto Serif CJK JP"}
+em{font-style:normal;color:#2F5A45}
+.pg{position:absolute;left:0;top:0;width:1080px;height:1350px;display:none;padding:92px 96px 84px;background:#F3EFE8;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:26px;letter-spacing:.3em;color:#8A8276}
+.top b{display:inline-block;width:48px;height:2px;background:#C9A98A;vertical-align:middle;margin-right:20px}
+.top .no{letter-spacing:.12em;font-family:"Noto Serif CJK JP"}
+.foot{position:absolute;left:96px;right:96px;bottom:66px;display:flex;justify-content:space-between;align-items:flex-end;font-size:22px;color:#8A8276}
+.foot .logo{font-size:32px;font-weight:700;color:#1F1D1A;letter-spacing:.05em;font-family:"Noto Serif CJK JP"}
+
+/* phone (first screen only) */
+.phone{width:360px;border-radius:46px;background:#1F1D1A;padding:14px;position:relative;box-shadow:0 24px 50px rgba(60,40,20,.16)}
+.scr{width:100%;height:600px;border-radius:34px;background:#FFFDF9;overflow:hidden;position:relative}
+.scr .bar{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:1px solid #eee5d8}
+.scr .bar .nm{font-family:"Noto Serif CJK JP";font-size:20px;letter-spacing:.08em;color:#3a352f}
+.scr .bar .mn{width:26px;height:16px;border-top:3px solid #8A8276;border-bottom:3px solid #8A8276;position:relative}
+.scr .bar .mn:after{content:"";position:absolute;left:0;right:0;top:3.5px;height:3px;background:#8A8276}
+.hero{height:230px;position:relative;overflow:hidden;background:linear-gradient(150deg,#efe2d6,#d9c3b0)}
+.hero i{position:absolute;border-radius:50%}
+.hero .h1{width:84px;height:116px;left:52px;top:58px;background:#e9b9a6;transform:rotate(-14deg)}
+.hero .h2{width:84px;height:116px;left:150px;top:44px;background:#d79d88;transform:rotate(-2deg)}
+.hero .h3{width:84px;height:116px;left:248px;top:62px;background:#f1d3c3;transform:rotate(12deg)}
+.hero .big{position:absolute;left:0;right:0;top:86px;text-align:center;font-family:"Noto Serif CJK JP";font-size:38px;letter-spacing:.12em;color:#FFFDF9;text-shadow:0 2px 10px rgba(80,50,30,.35)}
+.cp{padding:20px 22px 0;font-size:23px;line-height:1.5;font-weight:700;font-family:"Noto Serif CJK JP"}
+.ad{margin:12px 22px 0;font-size:19px;white-space:nowrap;color:#4a453e;display:flex;align-items:center;gap:8px}
+.ad .pin{width:16px;height:16px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#2F5A45;flex:none}
+.ad u{white-space:nowrap;text-decoration:none;color:#2F5A45;font-weight:700;margin-left:auto;font-size:17px;border:2px solid #2F5A45;border-radius:20px;padding:2px 12px}
+.ln{height:12px;border-radius:6px;background:#ece4d8;margin:14px 22px 0}
+.ln.s{width:55%}
+.btns{position:absolute;left:18px;right:18px;bottom:16px;display:flex;gap:10px}
+.btns div{height:60px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;letter-spacing:.04em}
+.btns .r{flex:1.7;background:#2F5A45;color:#fff}
+.btns .t{flex:1;border:2px solid #2F5A45;color:#2F5A45;background:#FFFDF9}
+.tiny{margin:14px 22px 0;font-size:14px;line-height:1.6;color:#a39a8d}
+.fake{position:absolute;left:0;right:0;bottom:-46px;text-align:center;font-size:20px;color:#8A8276}
+
+/* markers */
+.mk{position:absolute;width:58px;height:58px;border-radius:50%;background:#2F5A45;color:#F3EFE8;font-family:"Noto Serif CJK JP";font-size:32px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(30,40,30,.25);z-index:3}
+.ring{position:absolute;border:4px solid #C9A98A;border-radius:14px;z-index:2}
+
+/* cover */
+#s1 .eyebrow{margin-top:76px;font-size:34px;color:#8A8276;letter-spacing:.08em}
+#s1 h1{margin-top:22px;font-size:104px;line-height:1.28;font-weight:700}
+#s1 h1 small{display:block;font-size:52px;line-height:1.5;margin-top:18px}
+#s1 .qs{position:absolute;left:96px;top:740px;display:flex;flex-direction:column;gap:30px}
+#s1 .q{display:flex;align-items:center;gap:22px;font-size:42px;font-weight:700}
+#s1 .q span{flex:none;width:62px;height:62px;border-radius:50%;background:#2F5A45;color:#F3EFE8;font-family:"Noto Serif CJK JP";font-size:34px;display:flex;align-items:center;justify-content:center}
+#s1 .ph{position:absolute;right:70px;top:700px;transform:rotate(4deg) scale(.84);transform-origin:top right}
+#s1 .fake{display:none}
+#s1 .fk{position:absolute;left:96px;top:1190px;font-size:22px;color:#8A8276}
+#s1 .save{position:absolute;left:96px;top:1040px;line-height:1.6;font-size:30px;color:#2F5A45;font-weight:700;letter-spacing:.04em}
+
+/* check slides */
+.ck .head{margin-top:54px;display:flex;align-items:center;gap:28px}
+.ck .num{flex:none;width:118px;height:118px;border-radius:50%;background:#2F5A45;color:#F3EFE8;font-family:"Noto Serif CJK JP";font-size:66px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.ck .head small{display:block;font-size:24px;letter-spacing:.3em;color:#8A8276}
+.ck h2{font-size:72px;line-height:1.25;font-weight:700;margin-top:4px}
+.ck .lead{margin-top:30px;font-size:32px;line-height:1.7;color:#4a453e}
+.ck .row{margin-top:64px;display:flex;justify-content:space-between}
+.ck .col{width:430px;display:flex;flex-direction:column;align-items:center}
+.ck .phone{width:330px}
+.ck .scr{height:470px}
+.ck .hero{height:180px}
+.ck .hero .big{top:62px}
+.ck .cp{font-size:21px}
+.ck .hero .h1{top:36px}.ck .hero .h2{top:22px}.ck .hero .h3{top:40px}
+.tag{font-size:25px;font-weight:700;letter-spacing:.16em;padding:6px 24px;border-radius:999px;margin-bottom:20px}
+.tag.ng{color:#8a6a4c;border:2px solid #C9A98A}
+.tag.ok{color:#F3EFE8;background:#2F5A45;border:2px solid #2F5A45}
+.ck .note{margin-top:22px;font-size:27px;line-height:1.55;text-align:center;color:#4a453e}
+.ck .note b{color:#1F1D1A}
+.ck .cap{position:absolute;left:96px;bottom:60px;font-size:21px;color:#8A8276}
+
+/* all three */
+#s5 h2{margin-top:60px;font-size:68px;line-height:1.36;font-weight:700}
+#s5 .wrap{position:relative;margin-top:50px;height:700px}
+#s5 .ph{position:absolute;left:0;top:0}
+#s5 .legend{position:absolute;left:470px;top:30px;width:420px;display:flex;flex-direction:column;gap:46px}
+#s5 .lg{display:flex;gap:20px;align-items:flex-start}
+#s5 .lg span{flex:none;width:52px;height:52px;border-radius:50%;background:#2F5A45;color:#F3EFE8;font-family:"Noto Serif CJK JP";font-size:28px;font-weight:700;display:flex;align-items:center;justify-content:center}
+#s5 .lg p{font-size:34px;font-weight:700;line-height:1.4}
+#s5 .lg p small{display:block;font-size:25px;font-weight:400;color:#4a453e;line-height:1.55;margin-top:6px}
+#s5 .cap{position:absolute;left:96px;bottom:60px;font-size:21px;color:#8A8276}
+
+/* checklist */
+#s6 h2{margin-top:66px;font-size:72px;line-height:1.36;font-weight:700}
+#s6 .how{margin-top:26px;font-size:32px;line-height:1.7;color:#4a453e}
+#s6 .list{margin-top:46px;display:flex;flex-direction:column;gap:24px}
+#s6 .it{display:flex;align-items:center;gap:32px;background:#FFFDF9;border-radius:24px;padding:32px 38px}
+#s6 .box{flex:none;width:60px;height:60px;border:4px solid #2F5A45;border-radius:12px}
+#s6 .it p{font-size:40px;font-weight:700;line-height:1.35}
+#s6 .it small{display:block;font-size:26px;font-weight:400;color:#8A8276;margin-top:6px}
+#s6 .tip{margin-top:40px;font-size:29px;line-height:1.7;color:#4a453e;padding-left:26px;border-left:6px solid #C9A98A}
+
+/* cta */
+#s7{background:#1F1D1A;color:#F3EFE8}
+#s7 .top{color:#C9A98A}
+#s7 h2{margin-top:110px;font-size:64px;line-height:1.5;font-weight:700}
+#s7 h2 em{color:#C9A98A}
+#s7 .s{margin-top:30px;font-size:31px;line-height:1.75;color:#E6DED2}
+#s7 .pr{margin-top:56px;display:flex;flex-direction:column;gap:20px}
+#s7 .p{display:flex;align-items:center;justify-content:space-between;border:2px solid #4a443c;border-radius:22px;padding:26px 36px}
+#s7 .p .n{font-size:29px;line-height:1.5}
+#s7 .p .n small{display:block;font-size:22px;color:#b5ab9d}
+#s7 .p .v{font-family:"Noto Serif CJK JP";font-size:44px;font-weight:700;color:#C9A98A;white-space:nowrap}
+#s7 .p .v small{font-size:22px;color:#E6DED2;font-weight:400;margin-left:2px}
+#s7 .tax{margin-top:16px;font-size:21px;color:#9a9186}
+#s7 .pills{margin-top:46px;display:flex;gap:20px}
+#s7 .pill{border:2px solid #C9A98A;border-radius:999px;padding:20px 34px;font-size:28px;font-weight:700;white-space:nowrap}
+#s7 .pill.f{background:#C9A98A;color:#1F1D1A}
+#s7 .foot{color:#9a9186}
+#s7 .foot .logo{color:#F3EFE8}
+</style></head><body>
+
+<!-- 1 cover -->
+<div class="pg" id="s1">
+ <div class="top"><span><b></b>ホームページの小ワザ</span><span class="no">01 / 07</span></div>
+ <div class="eyebrow">お店のホームページ、</div>
+ <h1 class="serif">スマホで<br>開いて<em>3秒。</em><small>この3つ、わかりますか？</small></h1>
+ <div class="qs">
+  <div class="q"><span>1</span>何のお店？</div>
+  <div class="q"><span>2</span>どこにある？</div>
+  <div class="q"><span>3</span>どう予約する？</div>
+ </div>
+ <div class="ph">
+  <div class="phone"><div class="scr">
+   <div class="bar"><span class="nm">nail room しずく</span><span class="mn"></span></div>
+   <div class="hero"><i class="h1"></i><i class="h2"></i><i class="h3"></i></div>
+   <div class="cp">爪にやさしい、<br>ワンカラーと季節のネイル</div>
+   <div class="ad"><i class="pin"></i>立川駅から徒歩5分<u>地図</u></div>
+   <div class="ln"></div><div class="ln s"></div>
+   <div class="btns"><div class="r">ネットで予約</div><div class="t">電話</div></div>
+  </div><div class="fake">※架空のお店です</div></div>
+  <div class="mk" style="left:-26px;top:300px">1</div>
+  <div class="mk" style="left:-26px;top:388px">2</div>
+  <div class="mk" style="left:-26px;top:548px">3</div>
+ </div>
+ <div class="save">保存して、<br>自分のページで<br>確かめてみてください</div>
+ <div class="fk">※画面はイメージ・架空のお店です</div>
+ <div class="foot"><span>立川・多摩のWeb制作</span><span class="logo">ICHIMAI.</span></div>
+</div>
+
+<!-- 2 check1 -->
+<div class="pg ck" id="s2">
+ <div class="top"><span><b></b>CHECK</span><span class="no">02 / 07</span></div>
+ <div class="head"><div class="num">1</div><div><small>開いてすぐ</small><h2 class="serif">何のお店か、<br>わかる？</h2></div></div>
+ <div class="row">
+  <div class="col"><div class="tag ng">ありがち</div>
+   <div class="phone"><div class="scr">
+    <div class="bar"><span class="nm">SHIZUKU</span><span class="mn"></span></div>
+    <div class="hero"><i class="h1"></i><i class="h2"></i><i class="h3"></i><div class="big">Welcome</div></div>
+    <div class="cp" style="font-weight:400;font-size:20px;color:#8A8276">ようこそ。<br>心地よい時間を。</div>
+    <div class="ln"></div><div class="ln s"></div><div class="ln"></div>
+   </div></div>
+   <div class="note">雰囲気は伝わるけれど<br><b>何のお店かは、わからない</b></div></div>
+  <div class="col"><div class="tag ok">3秒でわかる</div>
+   <div class="phone"><div class="scr">
+    <div class="bar"><span class="nm">nail room しずく</span><span class="mn"></span></div>
+    <div class="hero"><i class="h1"></i><i class="h2"></i><i class="h3"></i></div>
+    <div class="cp" style="position:relative;z-index:1">爪にやさしい、<br>ワンカラーと季節のネイル</div>
+    <div class="ln"></div><div class="ln s"></div>
+    <div class="ring" style="left:10px;right:10px;top:244px;height:84px"></div>
+   </div></div>
+   <div class="note"><b>店名の近くに、ひとこと</b><br>「何が頼めるお店か」</div></div>
+ </div>
+ <div class="cap">※画面はイメージ・架空のお店です</div>
+</div>
+
+<!-- 3 check2 -->
+<div class="pg ck" id="s3">
+ <div class="top"><span><b></b>CHECK</span><span class="no">03 / 07</span></div>
+ <div class="head"><div class="num">2</div><div><small>行けるかどうか</small><h2 class="serif">どこにあるか、<br>わかる？</h2></div></div>
+ <div class="row">
+  <div class="col"><div class="tag ng">ありがち</div>
+   <div class="phone"><div class="scr">
+    <div class="bar"><span class="nm">nail room しずく</span><span class="mn"></span></div>
+    <div class="hero"><i class="h1"></i><i class="h2"></i><i class="h3"></i></div>
+    <div class="cp">爪にやさしい、<br>ワンカラーと季節のネイル</div>
+    <div class="ln"></div><div class="ln s"></div><div class="ln"></div><div class="ln s"></div>
+    <div class="tiny" style="position:absolute;bottom:14px;left:0;right:0;text-align:center">↓ 住所は、ページのいちばん下…</div>
+   </div></div>
+   <div class="note">住所は<b>「アクセス」の奥</b>や<br>ページのいちばん下だけ</div></div>
+  <div class="col"><div class="tag ok">3秒でわかる</div>
+   <div class="phone"><div class="scr">
+    <div class="bar"><span class="nm">nail room しずく</span><span class="mn"></span></div>
+    <div class="hero"><i class="h1"></i><i class="h2"></i><i class="h3"></i></div>
+    <div class="cp">爪にやさしい、<br>ワンカラーと季節のネイル</div>
+    <div class="ad"><i class="pin"></i>立川駅から徒歩5分<u>地図</u></div>
+    <div class="ln"></div><div class="ln s"></div>
+    <div class="ring" style="left:10px;right:10px;top:328px;height:52px"></div>
+   </div></div>
+   <div class="note"><b>「駅から何分」を最初の画面に</b><br>地図はボタン1つで</div></div>
+ </div>
+ <div class="cap">※画面はイメージ・架空のお店です</div>
+</div>
+
+<!-- 4 check3 -->
+<div class="pg ck" id="s4">
+ <div class="top"><span><b></b>CHECK</span><span class="no">04 / 07</span></div>
+ <div class="head"><div class="num">3</div><div><small>迷わず動ける</small><h2 class="serif">どう予約するか、<br>わかる？</h2></div></div>
+ <div class="row">
+  <div class="col"><div class="tag ng">ありがち</div>
+   <div class="phone"><div class="scr">
+    <div class="bar"><span class="nm">nail room しずく</span><span class="mn"></span></div>
+    <div class="hero"><i class="h1"></i><i class="h2"></i><i class="h3"></i></div>
+    <div class="cp">爪にやさしい、<br>ワンカラーと季節のネイル</div>
+    <div class="ad"><i class="pin"></i>立川駅から徒歩5分</div>
+    <div class="tiny">ご予約はお電話、またはInstagramのDMにてお願いいたします。施術中はお電話に出られないことがあります。</div>
+   </div></div>
+   <div class="note">文章の中に<b>小さく書いてあるだけ</b><br>ボタンがない</div></div>
+  <div class="col"><div class="tag ok">3秒でわかる</div>
+   <div class="phone"><div class="scr">
+    <div class="bar"><span class="nm">nail room しずく</span><span class="mn"></span></div>
+    <div class="hero"><i class="h1"></i><i class="h2"></i><i class="h3"></i></div>
+    <div class="cp">爪にやさしい、<br>ワンカラーと季節のネイル</div>
+    <div class="ad"><i class="pin"></i>立川駅から徒歩5分</div>
+    <div class="btns"><div class="r">ネットで予約</div><div class="t">電話</div></div>
+    <div class="ring" style="left:10px;right:10px;bottom:8px;height:76px"></div>
+   </div></div>
+   <div class="note"><b>予約はボタン1つ</b>で<br>画面の下に、いつも見える場所に</div></div>
+ </div>
+ <div class="cap">※画面はイメージ・架空のお店です</div>
+</div>
+
+<!-- 5 all three -->
+<div class="pg" id="s5">
+ <div class="top"><span><b></b>BEFORE → AFTER</span><span class="no">05 / 07</span></div>
+ <h2 class="serif">3つそろうと、<br>最初の画面は<em>こうなります</em></h2>
+ <div class="wrap">
+  <div class="ph">
+   <div class="phone"><div class="scr">
+    <div class="bar"><span class="nm">nail room しずく</span><span class="mn"></span></div>
+    <div class="hero"><i class="h1"></i><i class="h2"></i><i class="h3"></i></div>
+    <div class="cp">爪にやさしい、<br>ワンカラーと季節のネイル</div>
+    <div class="ad"><i class="pin"></i>立川駅から徒歩5分<u>地図</u></div>
+    <div class="ln"></div><div class="ln s"></div>
+    <div class="btns"><div class="r">ネットで予約</div><div class="t">電話</div></div>
+   </div></div>
+   <div class="mk" style="left:-26px;top:300px">1</div>
+   <div class="mk" style="left:-26px;top:388px">2</div>
+   <div class="mk" style="left:-26px;top:548px">3</div>
+  </div>
+  <div class="legend">
+   <div class="lg"><span>1</span><p>何のお店？<small>店名のそばに、<br>「何が頼めるか」をひとこと</small></p></div>
+   <div class="lg"><span>2</span><p>どこにある？<small>「◯◯駅から徒歩◯分」<br>と、地図のボタン</small></p></div>
+   <div class="lg"><span>3</span><p>どう予約する？<small>予約・電話のボタンを<br>画面の下に</small></p></div>
+   <div class="lg" style="margin-top:10px"><p style="font-size:28px;color:#2F5A45;line-height:1.6">写真やデザインを整えるのは、<br>この3つが決まってから。</p></div>
+  </div>
+ </div>
+ <div class="cap">※画面はイメージ・架空のお店です</div>
+</div>
+
+<!-- 6 checklist -->
+<div class="pg" id="s6">
+ <div class="top"><span><b></b>CHECKLIST</span><span class="no">06 / 07</span></div>
+ <h2 class="serif">保存して、<br><em>自分のページ</em>でチェック</h2>
+ <div class="how">スマホで開いて、スクロールせずに。</div>
+ <div class="list">
+  <div class="it"><div class="box"></div><p>何のお店か、ひとことで書いてある<small>店名や「Welcome」だけになっていない？</small></p></div>
+  <div class="it"><div class="box"></div><p>駅や目印から何分か、書いてある<small>住所がページのいちばん下だけになっていない？</small></p></div>
+  <div class="it"><div class="box"></div><p>予約・電話のボタンが見える<small>文章の中に小さく書いてあるだけになっていない？</small></p></div>
+ </div>
+ <div class="tip">自分では見慣れていて、気づきにくいもの。<br>家族や友だちに、何も言わずに開いてもらうのもおすすめです。</div>
+</div>
+
+<!-- 7 cta -->
+<div class="pg" id="s7">
+ <div class="top"><span><b></b>CONTACT</span><span class="no">07 / 07</span></div>
+ <h2 class="serif">3つが<em>3秒で伝わる</em>ページを、<br>いっしょに作りませんか。</h2>
+ <div class="s">「うちのページ、どうかな？」だけでも、<br>DMからお気軽にどうぞ。</div>
+ <div class="pr">
+  <div class="p"><div class="n">梅「はじめの一枚」<small>1ページ・スマホ対応・予約ボタン・地図</small></div><div class="v">¥49,800</div></div>
+  <div class="p"><div class="n">初期費用0円プラン<small>梅の制作＋スタンダード保守・最低24か月</small></div><div class="v">月¥9,800</div></div>
+ </div>
+ <div class="tax">※表示はすべて税込です</div>
+ <div class="pills"><div class="pill f">ご相談は DM から</div><div class="pill">料金はプロフィールのリンクへ</div></div>
+ <div class="foot"><span>立川・多摩のWeb制作</span><span class="logo">ICHIMAI.</span></div>
+</div>
+
+<script>
+window.render=n=>{n=Math.max(1,Math.round(n));document.querySelectorAll('.pg').forEach((e,i)=>e.style.display=(i+1===n)?'block':'none')};
+render(1);
+</script></body></html>
