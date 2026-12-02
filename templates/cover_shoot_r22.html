@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:"Noto Sans CJK JP";color:#1F1D1A;background:#F3EFE8}
+.serif{font-family:"Noto Serif CJK JP"}
+.c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.k{font-size:34px;letter-spacing:.3em;color:#8A8276}
+.t{font-size:96px;font-weight:700;line-height:1.35;margin-top:36px}
+.t em{font-style:normal;color:#2F5A45}
+.pair{display:flex;gap:40px;margin:56px 0 0}
+.mini{width:250px;height:440px;border-radius:38px;border:11px solid #1A1816;overflow:hidden;position:relative;background:#000}
+.mini svg{position:absolute;left:50%;top:50%}
+.mini.a svg{width:300px;height:375px;transform:translate(-50%,-50%) rotate(-7deg);filter:brightness(.4) saturate(.5) sepia(.45) blur(2.4px);clip-path:inset(30% 0 30% 0)}
+.mini.b svg{width:420px;height:525px;transform:translate(-50%,-48%)}
+.lb{font-size:30px;font-weight:700;margin-top:16px;letter-spacing:.1em}
+.chips{display:flex;gap:16px;margin-top:50px}
+.chips span{font-size:38px;font-weight:700;background:#2F5A45;color:#F3EFE8;padding:14px 32px;border-radius:999px}
+.logo{font-size:48px;font-weight:700;letter-spacing:.06em;margin-top:56px}
+.pill{display:inline-block;font-size:40px;font-weight:700;padding:24px 54px;border-radius:99px;margin-top:50px;background:#C9A98A;color:#1F1D1A}
+.note{font-size:30px;margin-top:26px}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="cake" viewBox="0 0 400 500">
+   <rect x="0" y="0" width="400" height="500" fill="#efe6d8"/>
+   <rect x="0" y="300" width="400" height="200" fill="#dcc6a8"/>
+   <rect x="0" y="300" width="400" height="6" fill="#cdb393"/>
+   <ellipse cx="88" cy="300" rx="70" ry="16" fill="#f7f3ec"/>
+   <path d="M40 236 h96 l-8 60 q-40 12 -80 0z" fill="#fbf8f2"/>
+   <ellipse cx="88" cy="236" rx="48" ry="11" fill="#7a5236"/>
+   <ellipse cx="88" cy="235" rx="30" ry="6" fill="#c99a6e" opacity=".8"/>
+   <path d="M136 250 q24 4 18 26 q-4 12 -20 10" stroke="#fbf8f2" stroke-width="9" fill="none"/>
+   <ellipse cx="236" cy="404" rx="150" ry="42" fill="#d2bfa3" opacity=".55"/>
+   <ellipse cx="232" cy="394" rx="150" ry="40" fill="#ffffff"/>
+   <ellipse cx="232" cy="392" rx="112" ry="27" fill="#f6f2ec"/>
+   <polygon points="150,384 312,384 312,262 150,300" fill="#f4d79e"/>
+   <polygon points="150,350 312,350 312,334 150,343" fill="#fffaf3"/>
+   <g fill="#e0566a"><circle cx="172" cy="343" r="7"/><circle cx="204" cy="341" r="7"/><circle cx="236" cy="339" r="7"/><circle cx="268" cy="338" r="7"/><circle cx="298" cy="337" r="7"/></g>
+   <polygon points="150,318 312,312 312,296 150,306" fill="#fffaf3"/>
+   <polygon points="150,300 312,262 290,244 128,286" fill="#ffffff"/>
+   <polygon points="128,286 150,300 150,384 128,372" fill="#efe3cc"/>
+   <ellipse cx="236" cy="262" rx="26" ry="12" fill="#fffdf9"/>
+   <path d="M236 224 c-18 0 -26 16 -20 30 c6 14 14 18 20 18 c6 0 14-4 20-18 c6-14 -2-30 -20-30z" fill="#e0475d"/>
+   <path d="M224 226 l12 -10 l12 10 l-12 4z" fill="#5e8c4a"/>
+   <rect x="320" y="400" width="70" height="7" rx="3" fill="#c8c3bb" transform="rotate(-12 320 400)"/>
+  </symbol></defs></svg>
+<div class="c" id="cover">
+ <div class="k">お店のショート動画</div>
+ <div class="t serif">スマホで撮るコツ、<br><em>3つだけ。</em></div>
+ <div class="pair">
+  <div><div class="mini a"><svg viewBox="0 0 400 500"><use href="#cake"/></svg></div><div class="lb" style="color:#B5452F">BEFORE</div></div>
+  <div><div class="mini b"><svg viewBox="0 0 400 500"><use href="#cake"/></svg></div><div class="lb" style="color:#2F5A45">AFTER</div></div>
+ </div>
+ <div class="chips"><span>明るさ</span><span>縦向き</span><span>手ぶれ</span></div>
+ <div class="logo serif">ICHIMAI.</div>
+</div>
+<div class="c" id="story" style="display:none;background:#1F1D1A;color:#F3EFE8">
+ <div class="k" style="color:#C9A98A">NEW REEL</div>
+ <div class="t serif" style="font-size:86px">同じケーキ、同じスマホ。<br><span style="color:#E08B70">どっちを頼みたい？</span></div>
+ <div class="pair">
+  <div><div class="mini a" style="border-color:#444"><svg viewBox="0 0 400 500"><use href="#cake"/></svg></div><div class="lb" style="color:#C9A98A">A</div></div>
+  <div><div class="mini b" style="border-color:#444"><svg viewBox="0 0 400 500"><use href="#cake"/></svg></div><div class="lb" style="color:#C9A98A">B</div></div>
+ </div>
+ <div class="note" style="font-size:42px;line-height:1.6;margin-top:46px;font-weight:500">ちがいは、撮り方の3つ。<br>明るさ・縦向き・手ぶれのコツをリールで。</div>
+ <div class="pill">リールで公開中 ▶︎</div>
+ <div class="note" style="color:#9a9186">撮った動画の編集は、ICHIMAI.へ ｜ ご相談はDMから</div>
+ <div class="logo serif" style="font-size:44px;margin-top:46px">ICHIMAI.</div>
+</div>
+<script>
+const m=new URLSearchParams(location.search).get('m')||'cover';
+document.getElementById('cover').style.display=m=='cover'?'flex':'none';
+document.getElementById('story').style.display=m=='story'?'flex':'none';
+window.render=()=>{};
+</script></body></html>

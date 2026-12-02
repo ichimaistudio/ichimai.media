@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#F3EFE8}
+body{font-family:"Noto Sans CJK JP",sans-serif;color:#1F1D1A;position:relative}
+.serif{font-family:"Noto Serif CJK JP",serif}
+#glow{position:absolute;inset:0;background:radial-gradient(80% 50% at 50% 45%,rgba(255,255,255,.75),rgba(255,255,255,0))}
+#kick{position:absolute;left:0;right:0;top:140px;text-align:center;font-size:30px;letter-spacing:.22em;color:#8A8276;font-weight:500}
+#kick b{color:#2F5A45;font-weight:600}
+#hl{position:absolute;left:30px;right:30px;top:206px;height:300px}
+.h{position:absolute;left:0;right:0;text-align:center;font-weight:700;line-height:1.38}
+.h .sm{font-size:62px}
+.h .big{font-size:104px;white-space:nowrap}
+.h em{font-style:normal;color:#2F5A45}
+.h .r{color:#B5452F}
+/* two phones */
+.ph{position:absolute;top:560px;width:410px;height:790px;border-radius:58px;background:#1A1816;padding:14px;box-shadow:0 30px 60px rgba(40,30,20,.20)}
+#pA{left:85px}#pB{left:585px}
+.scr{position:relative;width:100%;height:100%;border-radius:44px;overflow:hidden;background:#000}
+.shot{position:absolute;left:0;right:0;overflow:hidden}
+#pA .shot{top:268px;height:226px}
+#pB .shot{top:0;bottom:0}
+.shot svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+#pA .shot svg{width:420px;height:525px;filter:brightness(.40) saturate(.5) sepia(.45) blur(3.2px);transform:translate(-50%,-50%) rotate(-7deg)}
+#pB .shot svg{width:680px;height:850px;transform:translate(-50%,-48%)}
+#pB .light{position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,0) 55%)}
+.ab{position:absolute;top:-34px;left:50%;width:96px;height:96px;margin-left:-48px;border-radius:50%;font-size:52px;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:center;font-family:"Noto Serif CJK JP";opacity:0;z-index:3}
+#aA{background:#6d655b}#aB{background:#2F5A45}
+.tagz{position:absolute;top:1380px;width:410px;text-align:center;font-size:36px;font-weight:700;line-height:1.55;opacity:0}
+#tA{left:85px;color:#B5452F}#tB{left:585px;color:#2F5A45}
+/* tip panels */
+.panel{position:absolute;inset:0;background:#F3EFE8;display:none;z-index:5}
+.panel .no{position:absolute;left:0;right:0;top:170px;text-align:center;font-size:32px;letter-spacing:.3em;color:#8A8276;font-weight:500}
+.panel .no b{display:inline-block;background:#2F5A45;color:#F3EFE8;font-weight:700;letter-spacing:.1em;padding:6px 22px;border-radius:999px;margin-right:18px}
+.panel .tt{position:absolute;left:0;right:0;top:240px;text-align:center;font-size:82px;white-space:nowrap;font-weight:700;line-height:1.3}
+.panel .tt em{font-style:normal;color:#2F5A45}
+.panel .vis{position:absolute;left:140px;top:470px;width:800px;height:760px;border-radius:44px;background:#fff;overflow:hidden;box-shadow:0 20px 50px rgba(80,60,40,.10)}
+.panel ul{position:absolute;left:140px;right:140px;top:1270px;list-style:none}
+.panel li{font-size:40px;line-height:1.5;padding:20px 0 20px 62px;position:relative;border-bottom:2px solid #E4DCD0;font-weight:500}
+.panel li:last-child{border:none}
+.panel li::before{content:"";position:absolute;left:8px;top:38px;width:26px;height:26px;border-radius:50%;background:#C9A98A}
+.panel li b{color:#2F5A45}
+/* tip1 visual */
+#win{position:absolute;left:50px;top:30px;width:250px;height:200px;border:14px solid #C9A98A;border-radius:10px;background:linear-gradient(180deg,#cfe3ee,#eef5f1)}
+#win:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:12px;margin-left:-6px;background:#C9A98A}
+#win:after{content:"";position:absolute;top:50%;left:0;right:0;height:12px;margin-top:-6px;background:#C9A98A}
+#beam{position:absolute;left:0;top:0;width:800px;height:760px}
+#t1cake{position:absolute;left:0;top:-200px;width:800px;height:1000px}
+#sun{position:absolute;left:60px;top:40px;width:54px;height:54px;border-radius:50%;background:#fff6d8;box-shadow:0 0 40px 18px rgba(255,246,216,.9)}
+#t1lab{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);white-space:nowrap;font-size:30px;color:#5d554b;background:rgba(255,255,255,.85);padding:10px 28px;border-radius:999px}
+/* tip2 visual */
+#t2phone{position:absolute;left:50%;top:50%;width:330px;height:600px;margin:-300px 0 0 -165px;border-radius:48px;background:#1A1816;padding:12px}
+#t2phone .scr{border-radius:38px}
+#t2phone svg{position:absolute;left:50%;top:50%;width:460px;height:575px;transform:translate(-50%,-50%)}
+#t2r{position:absolute;right:40px;top:40px;font-size:34px;font-weight:700;color:#2F5A45;background:#E5ECE6;padding:10px 26px;border-radius:999px;opacity:0}
+#t2x{position:absolute;left:40px;top:40px;font-size:34px;font-weight:700;color:#B5452F;background:#F5E3DE;padding:10px 26px;border-radius:999px}
+/* tip3 visual */
+#t3phone{position:absolute;left:50%;top:70px;width:300px;height:540px;margin-left:-150px;border-radius:44px;background:#1A1816;padding:11px}
+#t3phone .scr{border-radius:34px}
+#t3phone svg{position:absolute;left:50%;top:50%;width:420px;height:525px;transform:translate(-50%,-50%)}
+.ghost{position:absolute;left:50%;top:70px;width:300px;height:540px;margin-left:-150px;border-radius:44px;border:6px solid rgba(31,29,26,.18)}
+#ring{position:absolute;left:50%;bottom:28px;margin-left:-62px;width:124px;height:124px}
+#ringT{position:absolute;left:50%;bottom:28px;margin-left:-62px;width:124px;height:124px;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:700;color:#2F5A45}
+#t3st{position:absolute;left:40px;top:40px;font-size:34px;font-weight:700;padding:10px 26px;border-radius:999px}
+/* offer */
+#offer{position:absolute;inset:0;background:#F3EFE8;display:none;flex-direction:column;align-items:center;padding-top:200px;z-index:7}
+#offer .a{font-size:84px;font-weight:700;line-height:1.35;text-align:center}
+#offer .a em{font-style:normal;color:#2F5A45}
+#offer .k{font-size:34px;letter-spacing:.2em;color:#8A8276;margin-top:56px}
+#offer .rows{margin-top:30px;width:920px}
+.row{display:flex;align-items:center;background:#fff;border-radius:26px;padding:26px 36px;margin-bottom:20px;box-shadow:0 8px 22px rgba(80,60,40,.06)}
+.row .n{width:260px;font-size:40px;font-weight:700}
+.row .d{flex:1;font-size:32px;color:#5d554b}
+.row .v{font-size:46px;font-weight:700;color:#2F5A45;white-space:nowrap}
+.row .v small{font-size:28px;margin-right:4px;color:#5d554b;font-weight:500}
+#offer .set{margin-top:16px;font-size:36px;font-weight:700;color:#1F1D1A;background:#EADCCB;padding:18px 40px;border-radius:999px}
+#offer .tax{font-size:28px;color:#8A8276;margin-top:22px}
+/* end */
+#end{position:absolute;inset:0;background:#1F1D1A;color:#F3EFE8;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-bottom:140px;z-index:8}
+#end .sv{font-size:36px;letter-spacing:.14em;color:#C9A98A;border:2px solid #C9A98A;border-radius:999px;padding:14px 40px}
+#end .tag{font-size:66px;margin-top:56px;line-height:1.5;font-weight:700}
+#end .rule{width:120px;height:3px;background:#C9A98A;margin:60px auto}
+#end .p{font-size:38px;line-height:1.8;color:#E6DED2}
+#end .cta{margin-top:64px;background:#F3EFE8;color:#1F1D1A;border-radius:999px;padding:30px 70px;font-size:40px;font-weight:700}
+#end .logo{font-family:"Noto Serif CJK JP";font-size:76px;font-weight:700;letter-spacing:.06em;margin-top:70px}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute">
+ <defs>
+  <symbol id="cake" viewBox="0 0 400 500">
+   <rect x="0" y="0" width="400" height="500" fill="#efe6d8"/>
+   <rect x="0" y="300" width="400" height="200" fill="#dcc6a8"/>
+   <rect x="0" y="300" width="400" height="6" fill="#cdb393"/>
+   <!-- cup -->
+   <ellipse cx="88" cy="300" rx="70" ry="16" fill="#f7f3ec"/>
+   <path d="M40 236 h96 l-8 60 q-40 12 -80 0z" fill="#fbf8f2"/>
+   <ellipse cx="88" cy="236" rx="48" ry="11" fill="#7a5236"/>
+   <ellipse cx="88" cy="235" rx="30" ry="6" fill="#c99a6e" opacity=".8"/>
+   <path d="M136 250 q24 4 18 26 q-4 12 -20 10" stroke="#fbf8f2" stroke-width="9" fill="none"/>
+   <!-- plate -->
+   <ellipse cx="236" cy="404" rx="150" ry="42" fill="#d2bfa3" opacity=".55"/>
+   <ellipse cx="232" cy="394" rx="150" ry="40" fill="#ffffff"/>
+   <ellipse cx="232" cy="392" rx="112" ry="27" fill="#f6f2ec"/>
+   <!-- cake slice -->
+   <polygon points="150,384 312,384 312,262 150,300" fill="#f4d79e"/>
+   <polygon points="150,350 312,350 312,334 150,343" fill="#fffaf3"/>
+   <g fill="#e0566a"><circle cx="172" cy="343" r="7"/><circle cx="204" cy="341" r="7"/><circle cx="236" cy="339" r="7"/><circle cx="268" cy="338" r="7"/><circle cx="298" cy="337" r="7"/></g>
+   <polygon points="150,318 312,312 312,296 150,306" fill="#fffaf3"/>
+   <polygon points="150,300 312,262 290,244 128,286" fill="#ffffff"/>
+   <polygon points="128,286 150,300 150,384 128,372" fill="#efe3cc"/>
+   <!-- cream & strawberry -->
+   <ellipse cx="236" cy="262" rx="26" ry="12" fill="#fffdf9"/>
+   <path d="M236 224 c-18 0 -26 16 -20 30 c6 14 14 18 20 18 c6 0 14-4 20-18 c6-14 -2-30 -20-30z" fill="#e0475d"/>
+   <path d="M224 226 l12 -10 l12 10 l-12 4z" fill="#5e8c4a"/>
+   <g fill="#fbd9a8"><circle cx="230" cy="240" r="1.6"/><circle cx="242" cy="246" r="1.6"/><circle cx="234" cy="254" r="1.6"/><circle cx="246" cy="236" r="1.6"/></g>
+   <!-- fork -->
+   <rect x="320" y="400" width="70" height="7" rx="3" fill="#c8c3bb" transform="rotate(-12 320 400)"/>
+  </symbol>
+ </defs>
+</svg>
+<div id="glow"></div>
+<div id="kick">お店のショート動画 ｜ <b>スマホで撮るコツ</b></div>
+<div id="hl">
+ <div class="h serif" id="h0"><span class="sm">同じケーキ、同じスマホ。</span><br><span class="big"><span class="r">どっちを</span>頼みたい？</span></div>
+ <div class="h serif" id="h1"><span class="sm">ちがいは、スマホの性能より</span><br><span class="big"><em>撮り方の3つ。</em></span></div>
+</div>
+<div class="ph" id="pA"><div class="scr"><div class="shot"><svg viewBox="0 0 400 500"><use href="#cake"/></svg></div></div><div class="ab" id="aA">A</div></div>
+<div class="ph" id="pB"><div class="scr"><div class="shot"><svg viewBox="0 0 400 500"><use href="#cake"/></svg><div class="light"></div></div></div><div class="ab" id="aB">B</div></div>
+<div class="tagz" id="tA">暗い・横向き・ぶれ</div>
+<div class="tagz" id="tB">明るい・縦・ピタッ</div>
+
+<div class="panel" id="p1">
+ <div class="no"><b>01</b>明るさ</div>
+ <div class="tt serif">窓ぎわで、<em>昼に撮る。</em></div>
+ <div class="vis">
+  <svg id="t1cake" viewBox="0 0 400 500"><use href="#cake"/></svg>
+  <div id="win"><div id="sun"></div></div>
+  <svg id="beam" viewBox="0 0 800 760"><polygon points="64,44 300,44 800,640 800,760 380,760" fill="#fffaf0" opacity=".55"/></svg>
+  <div id="t1lab">やわらかい自然光が、いちばんおいしく見える</div>
+ </div>
+ <ul><li>天井の照明の真下は、<b>影が出やすい</b></li><li>フラッシュは、<b>オフ</b>のまま</li></ul>
+</div>
+
+<div class="panel" id="p2">
+ <div class="no"><b>02</b>向き</div>
+ <div class="tt serif">スマホは、<em>縦のまま。</em></div>
+ <div class="vis" style="background:#EFE8DD">
+  <div id="t2x">横向き</div><div id="t2r">✓ 縦 9:16</div>
+  <div id="t2phone"><div class="scr"><svg viewBox="0 0 400 500"><use href="#cake"/></svg></div></div>
+ </div>
+ <ul><li>リールもストーリーも、<b>縦の画面</b></li><li>横で撮ると、<b>左右が切れやすい</b></li></ul>
+</div>
+
+<div class="panel" id="p3">
+ <div class="no"><b>03</b>手ぶれ</div>
+ <div class="tt serif">脇をしめて、<em>2秒止める。</em></div>
+ <div class="vis" style="background:#EFE8DD">
+  <div class="ghost" id="g1"></div><div class="ghost" id="g2"></div>
+  <div id="t3phone"><div class="scr"><svg viewBox="0 0 400 500"><use href="#cake"/></svg></div></div>
+  <div id="t3st">ぶれる…</div>
+  <svg id="ring" viewBox="0 0 124 124"><circle cx="62" cy="62" r="52" fill="#fff" stroke="#E4DCD0" stroke-width="10"/><circle id="arc" cx="62" cy="62" r="52" fill="none" stroke="#2F5A45" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" transform="rotate(-90 62 62)"/></svg>
+  <div id="ringT">0</div>
+ </div>
+ <ul><li>撮り始めと終わりは、<b>2秒そのまま</b></li><li>ズームより、<b>一歩近づく</b></li></ul>
+</div>
+
+<div id="offer">
+ <div class="a serif">撮るのは、お店。<br><em>仕上げは、ICHIMAI.</em></div>
+ <div class="k">ショート動画サブスク（編集・文字・BGM・投稿文）</div>
+ <div class="rows">
+  <div class="row"><div class="n">お試し</div><div class="d">リール月2本</div><div class="v"><small>月</small>¥6,980</div></div>
+  <div class="row"><div class="n">ベーシック</div><div class="d">リール月4本</div><div class="v"><small>月</small>¥9,800</div></div>
+  <div class="row"><div class="n">しっかり</div><div class="d">月8本＋ストーリー</div><div class="v"><small>月</small>¥17,800</div></div>
+ </div>
+ <div class="set">ホームページ保守とセットで 毎月¥2,000引き</div>
+ <div class="tax">表示はすべて税込</div>
+</div>
+
+<div id="end">
+ <div class="sv">保存して、撮る前に見返す</div>
+ <div class="tag serif">明るく・縦で・2秒止める。</div>
+ <div class="rule"></div>
+ <div class="p">スマホで撮った動画を送るだけ。<br>リールに仕上げてお返しします。</div>
+ <div class="cta">ご相談はプロフィール／DMから</div>
+ <div class="logo">ICHIMAI.</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>{x=cl(x);return 1-Math.pow(1-x,3)};
+const prog=(t,s,d)=>ease((t-s)/d);
+const out=(t,s,d)=>1-ease((t-s)/d);
+function show(el,p,dy=36,sc=false){el.style.opacity=p;el.style.transform=sc?`scale(${.6+.4*p})`:`translateY(${(1-p)*dy}px)`}
+const T={ab:1.1,h0e:2.9,h1:3.05,tags:3.4,p1:5.3,p2:9.1,p3:12.9,of:16.9,end:21.1};
+function panel(id,s,e,t){const p=$(id);const v=t>=s&&t<e;p.style.display=v?'block':'none';if(!v)return;
+ p.style.opacity=prog(t,s,.35);
+ [...p.querySelectorAll('.no,.tt,.vis,li')].forEach((c,i)=>show(c,prog(t,s+.1+i*.28,.45),30));}
+window.render=function(t){
+ const s0=1.015-0.015*prog(t,0,1.2);
+ $('pA').style.transform=`scale(${s0})`;$('pB').style.transform=`scale(${s0})`;
+ show($('aA'),prog(t,T.ab,.3),0,true); show($('aB'),prog(t,T.ab+.25,.3),0,true);
+ show($('h0'),out(t,T.h0e,.25),20);
+ show($('h1'),prog(t,T.h1,.35));
+ show($('tA'),prog(t,T.tags,.35),24); show($('tB'),prog(t,T.tags+.35,.35),24);
+ panel('p1',T.p1,T.p2,t); panel('p2',T.p2,T.p3,t); panel('p3',T.p3,T.of,t);
+ // tip1: beam fades in
+ $('beam').style.opacity=prog(t,T.p1+.9,.8);
+ // tip2: rotate landscape -> portrait
+ const r=prog(t,T.p2+1.3,.8); $('t2phone').style.transform=`rotate(${-90*(1-r)}deg)`;
+ $('t2x').style.opacity=1-r; $('t2r').style.opacity=r;
+ // tip3: shake then steady + 2s ring
+ const st=T.p3+1.6; const sh=t<st?1:0; const k=t*40;
+ const dx=sh*(Math.sin(k)*14+Math.sin(k*1.7)*8), dy=sh*(Math.cos(k*1.3)*10), rr=sh*Math.sin(k*.9)*3;
+ $('t3phone').style.transform=`translate(${dx}px,${dy}px) rotate(${rr}deg)`;
+ $('t3phone').querySelector('svg').style.filter=sh?'blur(4px)':'none';
+ $('g1').style.opacity=sh*.9; $('g1').style.transform=`translate(${-dx*1.4}px,${dy*.6}px) rotate(${-rr}deg)`;
+ $('g2').style.opacity=sh*.6; $('g2').style.transform=`translate(${dx*1.8}px,${-dy}px) rotate(${rr*1.5}deg)`;
+ const st3=$('t3st'); st3.textContent=sh?'ぶれる…':'✓ ピタッ'; st3.style.color=sh?'#B5452F':'#2F5A45'; st3.style.background=sh?'#F5E3DE':'#E5ECE6';
+ const rp=cl((t-st)/2); $('arc').setAttribute('stroke-dashoffset',326.7*(1-rp));
+ $('ringT').textContent=t<st?'0':(rp>=1?'2秒':(rp<.5?'1':'2'));
+ $('ringT').style.fontSize=rp>=1?'34px':'44px';
+ // offer
+ const op=prog(t,T.of,.4); $('offer').style.display=(t<T.of||t>=T.end)?'none':'flex'; $('offer').style.opacity=op;
+ [...$('offer').querySelectorAll('.a,.k,.row,.set,.tax')].forEach((c,i)=>show(c,prog(t,T.of+.1+i*.3,.45),30));
+ const e=prog(t,T.end,.5); $('end').style.opacity=e; $('end').style.display=t<T.end?'none':'flex';
+ [...$('end').children].forEach((c,i)=>show(c,prog(t,T.end+.15+i*.2,.45),28));
+};
+render(0);
+</script>
+</body></html>
