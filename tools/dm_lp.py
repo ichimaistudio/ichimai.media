@@ -19,7 +19,7 @@ GF = {'Zen Kaku Gothic New': 'wght@400;500;700', 'Noto Serif JP': 'wght@400;500;
       'Zen Maru Gothic': 'wght@400;500;700;900', 'Quicksand': 'wght@500;700', 'Noto Sans JP': 'wght@400;500;700',
       'Cormorant Garamond': 'ital,wght@0,500;0,600;1,500', 'Shippori Mincho': 'wght@500;600;700;800',
       'DM Serif Display': '', 'Playfair Display': 'ital,wght@0,400;0,500;1,400;1,500', 'Zen Old Mincho': 'wght@400;500;700', 'M PLUS 1p': 'wght@400;500;700',
-      'Marcellus': '', 'Dela Gothic One': '', 'Zen Kaku Gothic Antique': 'wght@400;500;700'}
+      'Marcellus': '', 'Dela Gothic One': '', 'Zen Kaku Gothic Antique': 'wght@400;500;700', 'M PLUS Rounded 1c': 'wght@500;800'}
 def gf_link(text):
     fams = [f for f in GF if f in text or f.replace(' ', '') in text]
     if not fams: return ''

@@ -15,7 +15,8 @@ L={'Zen Kaku Gothic New':('zenkakugothicnew',['ZenKakuGothicNew-Regular.ttf:400'
 'M PLUS 1p':('mplus1p',['MPLUS1p-Regular.ttf:400','MPLUS1p-Medium.ttf:500','MPLUS1p-Bold.ttf:700']),
 'Marcellus':('marcellus',['Marcellus-Regular.ttf:400']),
 'Dela Gothic One':('delagothicone',['DelaGothicOne-Regular.ttf:400']),
-'Zen Kaku Gothic Antique':('zenkakugothicantique',['ZenKakuGothicAntique-Regular.ttf:400','ZenKakuGothicAntique-Medium.ttf:500','ZenKakuGothicAntique-Bold.ttf:700'])}
+'Zen Kaku Gothic Antique':('zenkakugothicantique',['ZenKakuGothicAntique-Regular.ttf:400','ZenKakuGothicAntique-Medium.ttf:500','ZenKakuGothicAntique-Bold.ttf:700']),
+'M PLUS Rounded 1c':('mplusrounded1c',['MPLUSRounded1c-Medium.ttf:500','MPLUSRounded1c-ExtraBold.ttf:800'])}
 css=[]
 for fam,(d,files) in L.items():
     for f in files:
