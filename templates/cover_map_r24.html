@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:"Noto Sans CJK JP";color:#1F1D1A;background:#F3EFE8}
+.serif{font-family:"Noto Serif CJK JP"}
+.c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.k{font-size:34px;letter-spacing:.26em;color:#8A8276}
+.t{font-size:96px;font-weight:700;line-height:1.35;margin-top:36px}
+.t em{font-style:normal;color:#2F5A45}
+.pair{display:flex;gap:40px;margin:56px 0 0}
+.mini{color:#1F1D1A;width:310px;height:430px;border-radius:38px;border:11px solid #1A1816;overflow:hidden;position:relative;background:#fff;text-align:left}
+.mini .map{position:absolute;left:0;top:0;width:100%;height:80px}
+.mini .pic{position:absolute;left:0;right:0;top:80px;height:110px;overflow:hidden}
+.mini .pic svg{width:100%;height:100%}
+.mini.a .pic svg{filter:grayscale(.85) brightness(.82) contrast(.8)}
+.mini .nm{position:absolute;left:18px;top:202px;font-size:26px;font-weight:700}
+.mini .rw{position:absolute;left:12px;right:12px;font-size:18px;padding:10px 6px;border-top:1.5px solid #EEE8DF;white-space:nowrap}
+.mini .rw .l{display:inline-block;width:78px;color:#8A8276;font-size:16px}
+.mini .none{color:#B8B0A4}.mini .hi{color:#2F5A45;font-weight:700;background:#E5ECE6;border-radius:8px;padding:1px 6px}
+.lb{font-size:30px;font-weight:700;margin-top:16px;letter-spacing:.1em}
+.chips{display:flex;gap:16px;margin-top:50px}
+.chips span{font-size:38px;font-weight:700;background:#2F5A45;color:#F3EFE8;padding:14px 32px;border-radius:999px}
+.logo{font-size:48px;font-weight:700;letter-spacing:.06em;margin-top:52px}
+.pill{display:inline-block;font-size:40px;font-weight:700;padding:24px 54px;border-radius:99px;margin-top:50px;background:#C9A98A;color:#1F1D1A}
+.note{font-size:28px;margin-top:22px;color:#8A8276}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+ <symbol id="map" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice">
+  <rect width="400" height="150" fill="#ECE6DA"/><rect x="0" y="0" width="120" height="60" fill="#DCE6D6"/>
+  <path d="M-10 95 L410 70" stroke="#fff" stroke-width="16"/><path d="M150 -10 L190 160" stroke="#fff" stroke-width="12"/>
+  <path d="M290 -10 L270 160" stroke="#fff" stroke-width="9"/><path d="M-10 30 L160 20" stroke="#fff" stroke-width="7"/>
+  <path d="M232 38 c0-14 22-14 22 0 c0 12-11 24-11 24 s-11-12-11-24z" fill="#2F5A45"/><circle cx="243" cy="38" r="4.5" fill="#fff"/>
+ </symbol>
+ <symbol id="flowers" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+  <rect width="400" height="300" fill="#EFE7DA"/><rect y="210" width="400" height="90" fill="#D9C5A8"/>
+  <g><rect x="40" y="170" width="80" height="70" rx="6" fill="#8C9A8E"/><rect x="160" y="160" width="90" height="80" rx="6" fill="#A2876B"/><rect x="290" y="172" width="78" height="68" rx="6" fill="#8C9A8E"/></g>
+  <g stroke="#5E8C4A" stroke-width="4"><path d="M80 175 L66 120"/><path d="M80 175 L92 112"/><path d="M205 165 L190 100"/><path d="M205 165 L222 96"/><path d="M329 177 L316 126"/><path d="M329 177 L342 120"/></g>
+  <g fill="#D8485A"><circle cx="66" cy="116" r="16"/><circle cx="190" cy="96" r="18"/><circle cx="342" cy="116" r="15"/></g>
+  <g fill="#F4F0EA"><circle cx="92" cy="108" r="15"/><circle cx="222" cy="92" r="17"/><circle cx="316" cy="122" r="14"/></g>
+  <g fill="#E9A23B"><circle cx="80" cy="124" r="12"/><circle cx="205" cy="106" r="13"/></g>
+ </symbol>
+</defs></svg>
+<div class="c" id="cover">
+ <div class="k">地図アプリのお店情報</div>
+ <div class="t serif">年末の前に、<br><em>見直す3つ。</em></div>
+ <div class="pair" id="pair1"></div>
+ <div class="note">※「花屋 そよぎ」は架空のお店です</div>
+ <div class="chips" style="margin-top:36px"><span>お休み</span><span>料金</span><span>写真</span></div>
+ <div class="logo serif">ICHIMAI.</div>
+</div>
+<div class="c" id="story" style="display:none;background:#1F1D1A;color:#F3EFE8">
+ <div class="k" style="color:#C9A98A">NEW REEL</div>
+ <div class="t serif" style="font-size:80px">地図アプリで見つけた、<br>同じ花屋。<br><span style="color:#E08B70">どっちに行きたい？</span></div>
+ <div class="pair" id="pair2"></div>
+ <div class="note" style="font-size:42px;line-height:1.6;margin-top:46px;font-weight:500;color:#F3EFE8">年末の前に見直したい<br>お休み・料金・写真をリールで。</div>
+ <div class="pill">リールで公開中 ▶︎</div>
+ <div class="note" style="color:#9a9186">※「花屋 そよぎ」は架空のお店です ｜ ご相談はDMから</div>
+ <div class="logo serif" style="font-size:44px;margin-top:40px">ICHIMAI.</div>
+</div>
+<script>
+function mini(fresh){
+ const rows=fresh?[['お知らせ','<span class="hi">12/30〜1/3 休み</span>'],['メニュー','花束 ¥3,300〜'],['写真','季節の店先']]
+  :[['お知らせ','<span class="none">なし</span>'],['メニュー','<span class="none">情報なし</span>'],['写真','<span class="none">開店時のまま</span>']];
+ return `<div class="mini ${fresh?'b':'a'}"><svg class="map" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><use href="#map"/></svg>
+ <div class="pic"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#flowers"/></svg></div>
+ <div class="nm">花屋 そよぎ</div>${rows.map((r,i)=>`<div class="rw" style="top:${250+i*52}px"><span class="l">${r[0]}</span>${r[1]}</div>`).join('')}</div>`;
+}
+const dark=(id,lab)=>`<div>${mini(false)}<div class="lb" style="color:${lab[0]}">${lab[1]}</div></div><div>${mini(true)}<div class="lb" style="color:${lab[2]}">${lab[3]}</div></div>`;
+document.getElementById('pair1').innerHTML=dark(1,['#B5452F','BEFORE','#2F5A45','AFTER']);
+document.getElementById('pair2').innerHTML=dark(2,['#C9A98A','A','#C9A98A','B']);
+const m=new URLSearchParams(location.search).get('m')||'cover';
+document.getElementById('cover').style.display=m=='cover'?'flex':'none';
+document.getElementById('story').style.display=m=='story'?'flex':'none';
+window.render=()=>{};
+</script></body></html>
