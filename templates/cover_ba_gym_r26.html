@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:"Noto Sans CJK JP";color:#1F1D1A;background:#F3EFE8}
+.serif{font-family:"Noto Serif CJK JP"}
+.c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.k{font-size:34px;letter-spacing:.3em;color:#8A8276}
+.q{font-size:86px;font-weight:700;line-height:1.3;margin-top:40px;white-space:nowrap}
+.q .r{color:#B5452F}
+.t{font-size:66px;font-weight:700;line-height:1.45;margin-top:20px}
+.t .g{color:#2F5A45}
+.ab{display:flex;align-items:flex-end;gap:40px;margin:50px 0 10px}
+.mini{width:230px;height:420px;border-radius:36px;border:10px solid #1A1816;overflow:hidden;position:relative}
+.mA{background:#f4f4f4}
+.mA .h{height:150px;background:linear-gradient(160deg,#2a2a2a,#4a4a4a)}
+.mA .h b{position:absolute;left:18px;top:40px;color:#fff;font-size:30px;font-style:italic;font-weight:900;line-height:1.05;text-align:left}
+.mA s{display:block;margin:14px 16px 0;height:9px;background:#d4d4d4}
+.mA u{display:block;margin:18px 16px 0;height:48px;background:#ddd}
+.mB{background:#F7F3EC}
+.mB .h{height:120px;background:linear-gradient(155deg,#e3ebe2,#b5c9b8)}
+.mB .bt{margin:14px 14px 0;height:44px;border-radius:99px;background:#2F5A45}
+.mB .p{margin:12px 14px 0;height:92px;border-radius:12px;background:#fff;box-shadow:0 4px 10px rgba(0,0,0,.06)}
+.mB .f{display:flex;gap:6px;margin:12px 14px 0}.mB .f i{flex:1;height:52px;border-radius:8px;background:#ECE6DA}
+.lab{font-family:"Noto Serif CJK JP";font-size:44px;font-weight:700;margin-top:16px}
+.vs{font-size:40px;color:#C9A98A;font-weight:700;padding-bottom:200px}
+.s{font-size:42px;line-height:1.6;font-weight:700}
+.note{font-size:30px;color:#8A8276;margin-top:22px}
+.logo{font-size:48px;font-weight:700;letter-spacing:.06em;margin-top:44px}
+.pill{display:inline-block;font-size:40px;font-weight:700;padding:24px 54px;border-radius:99px;margin-top:44px;background:#C9A98A;color:#1F1D1A}
+</style></head><body>
+<div class="c" id="cover">
+ <div class="k">BEFORE → AFTER</div>
+ <div class="q serif">体験、<span class="r">どっちに</span>申込む？</div>
+ <div class="t serif">パーソナルジムの<br>ホームページ、<span class="g">作り直してみた</span></div>
+ <div class="ab">
+  <div><div class="mini mA"><div class="h"><b>NO PAIN<br>NO GAIN.</b></div><s></s><s></s><s></s><s></s><u></u><s></s><s></s></div><div class="lab" style="color:#6d655b">A</div></div>
+  <div class="vs">or</div>
+  <div><div class="mini mB"><div class="h"></div><div class="bt"></div><div class="p"></div><div class="f"><i></i><i></i><i></i></div></div><div class="lab" style="color:#2F5A45">B</div></div>
+ </div>
+ <div class="s">料金・体験の流れ・予約ボタン</div>
+ <div class="note">※架空のお店です</div>
+ <div class="logo serif">ICHIMAI.</div>
+</div>
+<div class="c" id="story" style="display:none;background:#1F1D1A;color:#F3EFE8">
+ <div class="k" style="color:#C9A98A">NEW REEL</div>
+ <div class="s" style="font-size:54px;margin-top:30px">同じパーソナルジム。</div>
+ <div class="q serif" style="margin-top:10px">体験、<span class="r" style="color:#E08B70">どっちに</span>申込む？</div>
+ <div class="ab">
+  <div><div class="mini mA" style="border-color:#444"><div class="h"><b>NO PAIN<br>NO GAIN.</b></div><s></s><s></s><s></s><s></s><u></u><s></s><s></s></div><div class="lab" style="color:#C9A98A">A</div></div>
+  <div class="vs">or</div>
+  <div><div class="mini mB" style="border-color:#444"><div class="h"></div><div class="bt"></div><div class="p"></div><div class="f"><i></i><i></i><i></i></div></div><div class="lab" style="color:#C9A98A">B</div></div>
+ </div>
+ <div class="s" style="font-size:40px;font-weight:500;margin-top:30px">「いくら？きつい？」に先に答える<br>ホームページの3つのちがいを<br>リールにまとめました。</div>
+ <div class="pill">リールで公開中 ▶︎</div>
+ <div class="note" style="color:#9a9186">※架空のお店です ｜ ご相談はDMからお気軽に</div>
+ <div class="logo serif" style="font-size:44px">ICHIMAI.</div>
+</div>
+<script>
+const m=new URLSearchParams(location.search).get('m')||'cover';
+document.getElementById('cover').style.display=m=='cover'?'flex':'none';
+document.getElementById('story').style.display=m=='story'?'flex':'none';
+window.render=()=>{};
+</script></body></html>

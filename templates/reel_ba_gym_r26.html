@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#F3EFE8}
+body{font-family:"Noto Sans CJK JP",sans-serif;color:#1F1D1A;position:relative}
+.serif{font-family:"Noto Serif CJK JP",serif}
+#glow{position:absolute;inset:0;background:radial-gradient(80% 50% at 50% 45%,rgba(255,255,255,.75),rgba(255,255,255,0))}
+#kick{position:absolute;left:0;right:0;top:140px;text-align:center;font-size:30px;letter-spacing:.2em;color:#8A8276;font-weight:500}
+#kick b{color:#2F5A45;font-weight:600}
+#hl{position:absolute;left:30px;right:30px;top:206px;height:300px}
+.h{position:absolute;left:0;right:0;text-align:center;font-weight:700;line-height:1.38}
+.h .sm{font-size:60px}
+.h .big{font-size:100px;white-space:nowrap}
+.h em{font-style:normal;color:#2F5A45}
+.h .r{color:#B5452F}
+/* phones */
+.ph{position:absolute;top:560px;width:410px;height:790px;border-radius:58px;background:#1A1816;padding:14px;box-shadow:0 30px 60px rgba(40,30,20,.20)}
+#pA{left:85px}#pB{left:585px}
+.scr{position:relative;width:100%;height:100%;border-radius:44px;overflow:hidden;background:#fff}
+.ab{position:absolute;top:-34px;left:50%;width:96px;height:96px;margin-left:-48px;border-radius:50%;font-size:52px;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:center;font-family:"Noto Serif CJK JP";opacity:0;z-index:3}
+#aA{background:#6d655b}#aB{background:#2F5A45}
+.tagz{position:absolute;top:1385px;width:410px;text-align:center;font-size:38px;font-weight:700;line-height:1.5;opacity:0}
+#tA{left:85px;color:#B5452F}#tB{left:585px;color:#2F5A45}
+#fict{position:absolute;left:0;right:0;top:1575px;text-align:center;font-size:28px;color:#8A8276}
+/* BEFORE screen */
+#sA{background:#f4f4f4}
+#sA .top{position:absolute;left:0;right:0;top:0;height:70px;background:#111;color:#ddd;font-size:13px;letter-spacing:.12em;padding:38px 18px 0;display:flex;justify-content:space-between}
+#sA .hero{position:absolute;left:0;right:0;top:70px;height:230px;background:linear-gradient(160deg,#2a2a2a,#4a4a4a 60%,#1c1c1c)}
+#sA .hero .en{position:absolute;left:22px;top:44px;color:#fff;font-size:48px;font-weight:900;font-style:italic;line-height:1.05;letter-spacing:.02em}
+#sA .hero .jp{position:absolute;left:24px;top:168px;color:#bbb;font-size:15px}
+#sA .sec{position:absolute;left:18px;right:18px;font-size:12px;line-height:1.75;color:#666}
+#sA .sec b{display:block;font-size:14px;color:#222;margin-bottom:4px;letter-spacing:.1em}
+#sA .gray{position:absolute;left:18px;right:18px;height:70px;background:#ddd;color:#999;font-size:12px;display:flex;align-items:center;justify-content:center}
+/* AFTER screen */
+#sB{background:#F7F3EC}
+#sB .nav{position:absolute;top:0;left:0;right:0;height:78px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 22px 12px;font-size:12px;letter-spacing:.2em;color:#5e6b60}
+#sB .nav b{font-family:"Noto Serif CJK JP";font-size:22px;letter-spacing:.12em;color:#24382d}
+#sB .hero{position:absolute;top:78px;left:0;right:0;height:176px;background:linear-gradient(155deg,#e3ebe2,#c9d8cb 70%,#b5c9b8)}
+#sB .hero .tg{position:absolute;left:22px;top:22px;font-size:11px;letter-spacing:.32em;color:#4c6a56}
+#sB .hero .cp{position:absolute;left:22px;top:46px;font-family:"Noto Serif CJK JP";font-size:22px;line-height:1.55;font-weight:700;color:#1f3227}
+#sB .hero svg{position:absolute;right:14px;bottom:14px}
+#aBk{position:absolute;left:16px;right:16px;top:268px;background:#2F5A45;color:#fff;border-radius:999px;text-align:center;font-size:19px;font-weight:700;padding:14px 0 12px;box-shadow:0 8px 18px rgba(47,90,69,.28)}
+#aBk small{display:block;font-size:11px;font-weight:500;opacity:.85;margin-top:2px}
+.cd{position:absolute;left:16px;right:16px;background:#fff;border-radius:18px;padding:12px 16px;box-shadow:0 6px 16px rgba(60,50,40,.07)}
+.cd h6{font-size:11px;letter-spacing:.18em;color:#8A8276;font-weight:500;margin-bottom:4px}
+#aPr{top:350px}
+#aPr .r1{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;padding:5px 0;border-bottom:1px solid #eee}
+#aPr .r1:last-child{border:none}
+#aPr .r1 b{font-size:19px;color:#2F5A45}
+#aFl{top:530px}
+#aFl .st{display:flex;gap:6px}
+#aFl .st div{flex:1;background:#F2EEE6;border-radius:10px;text-align:center;padding:8px 2px;font-size:12px;line-height:1.4;font-weight:600}
+#aFl .st div small{display:block;font-size:10.5px;color:#2F5A45;font-weight:700}
+#aFl .ok{margin-top:8px;font-size:11.5px;color:#5d554b;text-align:center}
+#sB .acc{position:absolute;left:16px;right:16px;top:690px;font-size:11.5px;color:#7d776c;text-align:center}
+/* tip panels */
+.panel{position:absolute;inset:0;background:#F3EFE8;display:none;z-index:5}
+.panel .no{position:absolute;left:0;right:0;top:170px;text-align:center;font-size:32px;letter-spacing:.3em;color:#8A8276;font-weight:500}
+.panel .no b{display:inline-block;background:#2F5A45;color:#F3EFE8;font-weight:700;letter-spacing:.1em;padding:6px 22px;border-radius:999px;margin-right:18px}
+.panel .tt{position:absolute;left:0;right:0;top:240px;text-align:center;font-size:84px;white-space:nowrap;font-weight:700;line-height:1.3}
+.panel .tt em{font-style:normal;color:#2F5A45}
+.panel .vis{position:absolute;left:140px;top:470px;width:800px;height:760px;border-radius:44px;background:#fff;overflow:hidden;box-shadow:0 20px 50px rgba(80,60,40,.10)}
+.panel ul{position:absolute;left:130px;right:110px;top:1270px;list-style:none}
+.panel li{font-size:40px;line-height:1.5;padding:20px 0 20px 62px;position:relative;border-bottom:2px solid #E4DCD0;font-weight:500}
+.panel li:last-child{border:none}
+.panel li::before{content:"";position:absolute;left:8px;top:38px;width:26px;height:26px;border-radius:50%;background:#C9A98A}
+.panel li b{color:#2F5A45}
+.cap{position:absolute;left:0;right:0;text-align:center;font-size:26px;color:#8A8276}
+/* tip1 price */
+#bf1{position:absolute;left:60px;right:60px;top:56px;border:3px dashed #D9CFC2;border-radius:22px;padding:22px 28px;color:#9a9186}
+#bf1 .l{font-size:24px;letter-spacing:.2em}
+#bf1 .v{font-size:36px;font-weight:700;margin-top:6px;text-decoration:line-through;text-decoration-color:#B5452F;text-decoration-thickness:4px}
+#dn1{position:absolute;left:0;right:0;top:222px;text-align:center;font-size:46px;color:#C9A98A;font-weight:700}
+#tb1{position:absolute;left:60px;right:60px;top:290px}
+.pr{display:flex;justify-content:space-between;align-items:baseline;padding:22px 8px;border-bottom:2px solid #EEE8DF;font-size:38px;font-weight:600}
+.pr b{font-size:46px;color:#2F5A45}
+.pr small{font-size:26px;color:#8A8276;font-weight:500;margin-left:10px}
+/* tip2 flow */
+#flow{position:absolute;left:70px;right:60px;top:60px}
+.fs{display:flex;align-items:center;margin-bottom:34px;position:relative}
+.fs .c{width:92px;height:92px;border-radius:50%;background:#2F5A45;color:#F3EFE8;font-size:40px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none;font-family:"Noto Serif CJK JP"}
+.fs .tx{margin-left:30px;flex:1;font-size:42px;font-weight:700;line-height:1.3}
+.fs .tx small{display:block;font-size:27px;color:#8A8276;font-weight:500;margin-top:4px}
+.fs .m{font-size:40px;font-weight:700;color:#2F5A45;white-space:nowrap}
+.fs:not(:last-child)::after{content:"";position:absolute;left:44px;top:96px;width:4px;height:30px;background:#D9CFC2}
+#chips{position:absolute;left:40px;right:40px;top:540px;flex-wrap:nowrap!important;display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+#chips span{background:#EADCCB;border-radius:999px;padding:12px 24px;font-size:28px;font-weight:700}
+/* tip3 booking */
+#slots{position:absolute;left:50px;right:50px;top:50px}
+#slots .hd{font-size:30px;letter-spacing:.12em;color:#8A8276;margin-bottom:18px}
+#slots .gr{display:grid;grid-template-columns:150px repeat(3,1fr);gap:12px}
+#slots .gr div{height:84px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:600}
+#slots .dh{background:none!important;font-size:28px!important;color:#5d554b;flex-direction:column;line-height:1.2}
+#slots .dh small{font-size:22px;color:#8A8276}
+#slots .tm{background:none!important;color:#8A8276;font-size:28px!important}
+#slots .o{background:#E5ECE6;color:#2F5A45;font-size:38px!important}
+#slots .x{background:#F4F1EC;color:#C3BBB0;font-size:30px!important}
+#slots .sel{position:relative}
+#ring{position:absolute;width:120px;height:120px;border-radius:50%;border:5px solid #2F5A45;opacity:0;pointer-events:none}
+#done{position:absolute;left:60px;right:60px;top:500px;background:#2F5A45;color:#fff;border-radius:22px;padding:24px;text-align:center;font-size:36px;font-weight:700;opacity:0}
+#done small{display:block;font-size:26px;font-weight:500;opacity:.85;margin-top:6px}
+#bf3{position:absolute;left:60px;right:60px;top:650px;text-align:center;font-size:28px;color:#9a9186}
+#bf3 s{text-decoration-color:#B5452F;text-decoration-thickness:3px}
+/* offer */
+#offer{position:absolute;inset:0;background:#F3EFE8;display:none;flex-direction:column;align-items:center;padding-top:200px;z-index:7}
+#offer .a{font-size:80px;font-weight:700;line-height:1.35;text-align:center}
+#offer .a em{font-style:normal;color:#2F5A45}
+#offer .p{font-size:150px;font-weight:700;line-height:1.1;margin-top:30px}
+#offer .p small{font-size:60px;margin-left:6px}
+#offer .p .y{font-size:72px;margin-right:10px}
+#offer .rows{margin-top:50px;width:920px}
+.row{display:flex;align-items:center;background:#fff;border-radius:26px;padding:28px 34px;margin-bottom:20px;box-shadow:0 8px 22px rgba(80,60,40,.06)}
+.row .n{width:250px;font-size:40px;font-weight:700;white-space:nowrap}
+.row .n small{display:block;font-size:24px;color:#8A8276;font-weight:500;margin-top:4px}
+.row .d{flex:1;font-size:28px;color:#5d554b;line-height:1.5}
+.row .v{font-size:42px;font-weight:700;color:#2F5A45;white-space:nowrap;text-align:right}
+.row.z{border:3px solid #C9A98A}
+#offer .tax{font-size:28px;color:#8A8276;margin-top:16px;text-align:center;line-height:1.6}
+/* end */
+#end{position:absolute;inset:0;background:#1F1D1A;color:#F3EFE8;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-bottom:120px;z-index:8}
+#end .sv{font-size:36px;letter-spacing:.12em;color:#C9A98A;border:2px solid #C9A98A;border-radius:999px;padding:14px 40px}
+#end .tag{font-size:66px;margin-top:56px;line-height:1.5;font-weight:700}
+#end .rule{width:120px;height:3px;background:#C9A98A;margin:56px auto}
+#end .p{font-size:38px;line-height:1.8;color:#E6DED2}
+#end .cta{margin-top:60px;background:#F3EFE8;color:#1F1D1A;border-radius:999px;padding:30px 70px;font-size:40px;font-weight:700}
+#end .fic{margin-top:36px;font-size:26px;color:#9a9186;letter-spacing:.06em}
+#end .logo{font-family:"Noto Serif CJK JP";font-size:76px;font-weight:700;letter-spacing:.06em;margin-top:56px}
+</style></head><body>
+<div id="glow"></div>
+<div id="kick">パーソナルジムのホームページ ｜ <b>※架空のお店です</b></div>
+<div id="hl">
+ <div class="h serif" id="h0"><span class="sm">同じパーソナルジム。</span><br><span class="big" style="font-size:90px">体験、<span class="r">どっちに</span>申込む？</span></div>
+ <div class="h serif" id="h1"><span class="sm">ちがいは、デザインより</span><br><span class="big" style="font-size:94px"><em>不安が先に消えるか。</em></span></div>
+</div>
+<div class="ph" id="pA"><div class="scr" id="sA">
+ <div class="top"><span>BODY MAKE STUDIO</span><span>≡</span></div>
+ <div class="hero"><div class="en">NO PAIN<br>NO GAIN.</div><div class="jp">理想のカラダへ、本気で変わる。</div></div>
+ <div class="sec" style="top:316px"><b>ABOUT</b>当ジムは完全個室のマンツーマン指導で、お客様一人ひとりの目標に合わせたトレーニングと食事指導をご提供いたします。経験豊富なトレーナーが全力でサポートいたします。</div>
+ <div class="sec" style="top:452px"><b>PRICE</b>料金はコース・回数によって異なります。詳しくはお問い合わせください。</div>
+ <div class="gray" style="top:540px">トレーナー紹介（準備中）</div>
+ <div class="sec" style="top:626px"><b>CONTACT</b>体験のお申し込みは、ページ下部のお問い合わせフォームよりお願いいたします。</div>
+</div><div class="ab" id="aA">A</div></div>
+<div class="ph" id="pB"><div class="scr" id="sB">
+ <div class="nav"><b>ひとあし</b><span>MENU ≡</span></div>
+ <div class="hero"><div class="tg">PERSONAL GYM</div><div class="cp">運動が久しぶりの人の、<br>マンツーマンジム。</div>
+  <svg width="96" height="56" viewBox="0 0 96 56"><rect x="10" y="12" width="12" height="32" rx="4" fill="#2F5A45"/><rect x="74" y="12" width="12" height="32" rx="4" fill="#2F5A45"/><rect x="2" y="18" width="10" height="20" rx="3" fill="#4c6a56"/><rect x="84" y="18" width="10" height="20" rx="3" fill="#4c6a56"/><rect x="22" y="25" width="52" height="6" rx="3" fill="#C9A98A"/></svg></div>
+ <div id="aBk">体験を予約する<small>空き枠を見て、そのまま予約</small></div>
+ <div class="cd" id="aPr"><h6>料金（総額・税込）</h6>
+  <div class="r1"><span>体験 60分</span><b>¥3,000</b></div>
+  <div class="r1"><span>月4回コース</span><b>¥29,800</b></div>
+  <div class="r1"><span>入会金</span><b>¥0</b></div>
+ </div>
+ <div class="cd" id="aFl"><h6>体験の流れ（60分）</h6>
+  <div class="st"><div>話を聞く<small>15分</small></div><div>軽く動く<small>30分</small></div><div>プラン相談<small>15分</small></div></div>
+  <div class="ok">手ぶらでOK ・ ウェアとタオルは無料で貸出</div>
+ </div>
+ <div class="acc">駅から徒歩5分 ｜ 22時まで営業</div>
+</div><div class="ab" id="aB">B</div></div>
+<div class="tagz" id="tA">いくら？きつい？<br>…また今度にしよう</div>
+<div class="tagz" id="tB">料金も流れも<br>先にわかる</div>
+<div id="fict">※「パーソナルジム ひとあし」は架空のお店です</div>
+
+<div class="panel" id="p1">
+ <div class="no"><b>01</b>料金</div>
+ <div class="tt serif">料金は、<em>総額で。</em></div>
+ <div class="vis">
+  <div id="bf1"><div class="l">BEFORE</div><div class="v">料金：お問い合わせください</div></div>
+  <div id="dn1">↓</div>
+  <div id="tb1">
+   <div class="pr"><span>体験<small>60分</small></span><b>¥3,000</b></div>
+   <div class="pr"><span>月4回コース<small>1回 ¥7,450</small></span><b>¥29,800</b></div>
+   <div class="pr"><span>入会金・ウェア貸出</span><b>¥0</b></div>
+  </div>
+  <div class="cap" style="top:690px">※架空のお店・架空の料金です（税込）</div>
+ </div>
+ <ul><li>入会金・回数・<b>1回あたり</b>まで</li><li>「ほかにかかる？」に<b>先に答える</b></li></ul>
+</div>
+
+<div class="panel" id="p2">
+ <div class="no"><b>02</b>体験の流れ</div>
+ <div class="tt serif">当日の流れを、<em>先に。</em></div>
+ <div class="vis">
+  <div id="flow">
+   <div class="fs"><div class="c">1</div><div class="tx">話を聞く<small>目標・運動の経験・気になるところ</small></div><div class="m">15分</div></div>
+   <div class="fs"><div class="c">2</div><div class="tx">軽く動く<small>できる強さで、ゆっくり</small></div><div class="m">30分</div></div>
+   <div class="fs"><div class="c">3</div><div class="tx">プラン相談<small>続けるかは、持ち帰ってOK</small></div><div class="m">15分</div></div>
+  </div>
+  <div id="chips"><span>手ぶらでOK</span><span>ウェア貸出</span><span>シャワーあり</span></div>
+  <div class="cap" style="top:690px">※架空のお店の例です</div>
+ </div>
+ <ul><li>何を・何分・<b>持ち物</b>を書く</li><li>「きつそう」の不安を、<b>言葉で減らす</b></li></ul>
+</div>
+
+<div class="panel" id="p3">
+ <div class="no"><b>03</b>予約</div>
+ <div class="tt serif">予約ボタンは、<em>上に。</em></div>
+ <div class="vis">
+  <div id="slots"><div class="hd">体験の空き枠（例）</div>
+   <div class="gr">
+    <div class="tm"></div><div class="dh">12/8<small>火</small></div><div class="dh">12/9<small>水</small></div><div class="dh">12/10<small>木</small></div>
+    <div class="tm">10:00</div><div class="o">◯</div><div class="x">×</div><div class="o">◯</div>
+    <div class="tm">19:00</div><div class="x">×</div><div class="o sel" id="selc">◯</div><div class="x">×</div>
+    <div class="tm">20:30</div><div class="o">◯</div><div class="o">◯</div><div class="x">×</div>
+   </div>
+  </div>
+  <div id="ring"></div>
+  <div id="done">✓ 12/9（水）19:00 で予約しました<small>確認のメールが届きます</small></div>
+  <div id="bf3">BEFORE：<s>フォームを送って、返信を待つ</s></div>
+ </div>
+ <ul><li>空き枠を見て、<b>そのまま予約</b></li><li>フォームなら<b>「返信の目安」</b>も書く</li></ul>
+</div>
+
+<div id="offer">
+ <div class="a serif">この作り直し、<br><em>ICHIMAI. なら</em></div>
+ <div class="p serif"><span class="y">¥</span>49,800<small>〜</small></div>
+ <div class="rows">
+  <div class="row"><div class="n">梅<small>はじめの一枚</small></div><div class="d">1ページ・予約ボタン<br>約2週間</div><div class="v">¥49,800</div></div>
+  <div class="row"><div class="n">竹<small>お店の顔</small></div><div class="d">最大5ページ<br>予約・Instagram連携</div><div class="v">¥98,000</div></div>
+  <div class="row z"><div class="n">初期費用<br>0円プラン</div><div class="d">梅の制作＋保守を月額で<br>（最低24か月）</div><div class="v">月¥9,800</div></div>
+ </div>
+ <div class="tax">表示はすべて税込<br>公開後の更新は、保守 月¥3,980〜（サーバー代込み）</div>
+</div>
+
+<div id="end">
+ <div class="sv">保存して、自分のページと見比べる</div>
+ <div class="tag serif">「いくら？きつい？」に、<br>ページが先に答える。</div>
+ <div class="rule"></div>
+ <div class="p">スマホで伝わるホームページ制作<br>公開後の更新も、まるごとお任せ</div>
+ <div class="cta">ご相談はプロフィール／DMから</div>
+ <div class="fic">※登場するお店・料金は架空です</div>
+ <div class="logo">ICHIMAI.</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>{x=cl(x);return 1-Math.pow(1-x,3)};
+const prog=(t,s,d)=>ease((t-s)/d);
+const out=(t,s,d)=>1-ease((t-s)/d);
+function show(el,p,dy=36,sc=false){el.style.opacity=p;el.style.transform=sc?`scale(${.6+.4*p})`:`translateY(${(1-p)*dy}px)`}
+const T={ab:1.1,h0e:2.9,h1:3.05,tags:3.4,p1:5.6,p2:9.6,p3:13.6,of:17.6,end:22.4};
+function panel(id,s,e,t){const p=$(id);const v=t>=s&&t<e;p.style.display=v?'block':'none';if(!v)return;
+ p.style.opacity=prog(t,s,.35);
+ [...p.querySelectorAll('.no,.tt,.vis,li')].forEach((c,i)=>show(c,prog(t,s+.1+i*.28,.45),30));}
+let laid=false;
+window.render=function(t){
+ if(!laid){ // place ring on selected slot
+  $('p3').style.display='block';
+  const vr=document.querySelector('#p3 .vis').getBoundingClientRect(), r=$('selc').getBoundingClientRect();
+  const R=$('ring'); R.style.left=(r.left-vr.left+r.width/2-60)+'px'; R.style.top=(r.top-vr.top+r.height/2-60)+'px';
+  $('p3').style.display='none'; laid=true; }
+ const s0=1.015-0.015*prog(t,0,1.2);
+ $('pA').style.transform=`scale(${s0})`;$('pB').style.transform=`scale(${s0})`;
+ show($('aA'),prog(t,T.ab,.3),0,true); show($('aB'),prog(t,T.ab+.25,.3),0,true);
+ show($('h0'),out(t,T.h0e,.25),20);
+ show($('h1'),prog(t,T.h1,.35));
+ show($('tA'),prog(t,T.tags,.35),24); show($('tB'),prog(t,T.tags+.35,.35),24);
+ panel('p1',T.p1,T.p2,t); panel('p2',T.p2,T.p3,t); panel('p3',T.p3,T.of,t);
+ // tip1
+ const st=prog(t,T.p1+1.1,.3); $('bf1').querySelector('.v').style.textDecorationColor=`rgba(181,69,47,${st})`;
+ show($('dn1'),prog(t,T.p1+1.4,.3),10);
+ document.querySelectorAll('#tb1 .pr').forEach((m,i)=>show(m,prog(t,T.p1+1.6+i*.32,.4),24));
+ // tip2
+ document.querySelectorAll('#flow .fs').forEach((m,i)=>show(m,prog(t,T.p2+1.0+i*.4,.4),24));
+ document.querySelectorAll('#chips span').forEach((m,i)=>show(m,prog(t,T.p2+2.3+i*.2,.35),0,true));
+ // tip3
+ const tap=prog(t,T.p3+1.6,.35);
+ $('ring').style.opacity=Math.min(tap,out(t,T.p3+2.3,.3)); $('ring').style.transform=`scale(${1.3-.3*tap})`;
+ const sel=$('selc'); const on=t>=T.p3+1.8; sel.style.background=on?'#2F5A45':''; sel.style.color=on?'#fff':''; sel.textContent=on?'✓':'◯';
+ show($('done'),prog(t,T.p3+2.1,.4),20);
+ show($('bf3'),prog(t,T.p3+2.6,.4),12);
+ // offer
+ const op=prog(t,T.of,.4); $('offer').style.display=(t<T.of||t>=T.end)?'none':'flex'; $('offer').style.opacity=op;
+ [...$('offer').querySelectorAll('.a,.p,.row,.tax')].forEach((c,i)=>show(c,prog(t,T.of+.1+i*.3,.45),30));
+ const e=prog(t,T.end,.5); $('end').style.opacity=e; $('end').style.display=t<T.end?'none':'flex';
+ [...$('end').children].forEach((c,i)=>show(c,prog(t,T.end+.15+i*.18,.45),28));
+};
+render(0);
+</script>
+</body></html>
