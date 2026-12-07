@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:"Noto Sans CJK JP";color:#1F1D1A;background:#F3EFE8}
+.serif{font-family:"Noto Serif CJK JP"}
+.c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.k{font-size:34px;letter-spacing:.3em;color:#8A8276}
+.t{font-size:100px;font-weight:700;line-height:1.35;margin-top:36px}
+.t em{font-style:normal;color:#2F5A45}
+.t .r{color:#B5452F}
+.ph{width:300px;height:520px;border-radius:44px;border:12px solid #1A1816;overflow:hidden;position:relative;background:#000;margin-top:56px;box-shadow:0 24px 50px rgba(40,30,20,.18)}
+.ph svg{position:absolute;inset:0;width:100%;height:100%}
+.chips{display:flex;gap:16px;margin-top:54px}
+.chips span{font-size:38px;font-weight:700;background:#2F5A45;color:#F3EFE8;padding:14px 32px;border-radius:999px}
+.logo{font-size:48px;font-weight:700;letter-spacing:.06em;margin-top:50px}
+.pill{display:inline-block;font-size:40px;font-weight:700;padding:24px 54px;border-radius:99px;margin-top:50px;background:#C9A98A;color:#1F1D1A}
+.note{font-size:30px;margin-top:26px}
+</style></head><body>
+<div class="c" id="cover">
+ <div class="k">スマホで撮るコツ その2</div>
+ <div class="t serif">最初の1秒に、<br><em>何が映ってる？</em></div>
+ <div class="ph"><svg class="sv" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid slice"></svg></div>
+ <div class="chips"><span>寄る</span><span>片づける</span><span>完成から</span></div>
+ <div class="logo serif">ICHIMAI.</div>
+</div>
+<div class="c" id="story" style="display:none;background:#1F1D1A;color:#F3EFE8">
+ <div class="k" style="color:#C9A98A">NEW REEL</div>
+ <div class="t serif" style="font-size:76px">お店の動画、最初の1秒。<br><span style="color:#E08B70">何が映ってる？</span></div>
+ <div class="ph" style="border-color:#444"><svg class="sv" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid slice"></svg></div>
+ <div class="note" style="font-size:42px;line-height:1.6;margin-top:46px;font-weight:500">撮る前に見直すのは、3つだけ。<br>寄る・片づける・完成から。</div>
+ <div class="pill">リールで公開中 ▶︎</div>
+ <div class="note" style="color:#9a9186">撮った動画の仕上げは、ICHIMAI.へ ｜ ご相談はDMから</div>
+ <div class="note" style="color:#9a9186;font-size:26px;margin-top:14px">※パンはイラストです</div>
+</div>
+<script>
+const bread=`<rect x="-800" y="-900" width="2000" height="1370" fill="#ebe2d4"/><rect x="-800" y="470" width="2000" height="900" fill="#d6bf9f"/><rect x="-800" y="466" width="2000" height="10" fill="#c4a983"/>
+ <ellipse cx="200" cy="492" rx="128" ry="20" fill="#9c6b3d" opacity=".35"/>
+ <rect x="80" y="470" width="240" height="22" rx="11" fill="#b98652"/><rect x="80" y="468" width="240" height="10" rx="5" fill="#cf9d66"/>
+ <ellipse cx="185" cy="440" rx="80" ry="54" fill="#b0692f"/><ellipse cx="180" cy="428" rx="66" ry="38" fill="#c9843f"/>
+ <path d="M140 420 q22 -26 52 -30" stroke="#efcf9c" stroke-width="7" fill="none" stroke-linecap="round"/>
+ <path d="M150 446 q30 -30 66 -34" stroke="#efcf9c" stroke-width="7" fill="none" stroke-linecap="round"/>
+ <path d="M172 466 q26 -22 54 -22" stroke="#efcf9c" stroke-width="6" fill="none" stroke-linecap="round"/>
+ <ellipse cx="284" cy="462" rx="34" ry="22" fill="#b8763a"/><ellipse cx="281" cy="455" rx="26" ry="13" fill="#d39250"/>`;
+document.querySelectorAll('.sv').forEach(s=>s.innerHTML=`<g transform="translate(200,350) scale(1.7) translate(-190,-438)">${bread}</g>`);
+const m=new URLSearchParams(location.search).get('m')||'cover';
+document.getElementById('cover').style.display=m=='cover'?'flex':'none';
+document.getElementById('story').style.display=m=='story'?'flex':'none';
+window.render=()=>{};
+</script></body></html>

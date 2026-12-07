@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#F3EFE8}
+body{font-family:"Noto Sans CJK JP",sans-serif;color:#1F1D1A;position:relative}
+.serif{font-family:"Noto Serif CJK JP",serif}
+#glow{position:absolute;inset:0;background:radial-gradient(80% 50% at 50% 45%,rgba(255,255,255,.75),rgba(255,255,255,0))}
+#kick{position:absolute;left:0;right:0;top:140px;text-align:center;font-size:30px;letter-spacing:.22em;color:#8A8276;font-weight:500}
+#kick b{color:#2F5A45;font-weight:600}
+#hl{position:absolute;left:30px;right:30px;top:206px;height:300px}
+.h{position:absolute;left:0;right:0;text-align:center;font-weight:700;line-height:1.38}
+.h .sm{font-size:62px}
+.h .big{font-size:108px;white-space:nowrap}
+.h em{font-style:normal;color:#2F5A45}
+.h .r{color:#B5452F}
+/* hook phone */
+#ph{position:absolute;left:260px;top:548px;width:560px;height:1010px;border-radius:66px;background:#1A1816;padding:15px;box-shadow:0 30px 60px rgba(40,30,20,.20)}
+.scr{position:relative;width:100%;height:100%;border-radius:52px;overflow:hidden;background:#000}
+.scr svg{position:absolute;inset:0;width:100%;height:100%}
+#shade{position:absolute;inset:0;background:rgba(40,30,20,.0);pointer-events:none}
+#rec{position:absolute;top:26px;left:50%;transform:translateX(-50%);font-size:26px;color:#fff;background:rgba(0,0,0,.45);padding:6px 20px;border-radius:999px;letter-spacing:.08em}
+#rec i{display:inline-block;width:14px;height:14px;border-radius:50%;background:#e0475d;margin-right:10px;vertical-align:1px}
+.bad{position:absolute;font-size:38px;font-weight:700;color:#B5452F;background:#FBEDE8;padding:12px 30px;border-radius:999px;box-shadow:0 8px 20px rgba(120,50,30,.15);opacity:0;white-space:nowrap;z-index:3}
+#b1{left:120px;top:1040px}
+#b2{left:700px;top:700px}
+#b3{left:440px;top:1150px;transform-origin:center}
+#good{position:absolute;left:0;right:0;top:1598px;text-align:center;opacity:0}
+#good span{display:inline-block;font-size:40px;font-weight:700;color:#2F5A45;background:#E5ECE6;padding:14px 40px;border-radius:999px}
+#fine{position:absolute;left:0;right:0;top:1598px;text-align:center;font-size:26px;color:#8A8276}
+/* tip panels */
+.panel{position:absolute;inset:0;background:#F3EFE8;display:none;z-index:5}
+.panel .no{position:absolute;left:0;right:0;top:170px;text-align:center;font-size:32px;letter-spacing:.3em;color:#8A8276;font-weight:500}
+.panel .no b{display:inline-block;background:#2F5A45;color:#F3EFE8;font-weight:700;letter-spacing:.1em;padding:6px 22px;border-radius:999px;margin-right:18px}
+.panel .tt{position:absolute;left:0;right:0;top:240px;text-align:center;font-size:84px;white-space:nowrap;font-weight:700;line-height:1.3}
+.panel .tt em{font-style:normal;color:#2F5A45}
+.panel .vis{position:absolute;left:140px;top:470px;width:800px;height:760px;border-radius:44px;background:#fff;overflow:hidden;box-shadow:0 20px 50px rgba(80,60,40,.10)}
+.panel .vis>svg.sc{position:absolute;inset:0;width:100%;height:100%}
+.panel ul{position:absolute;left:140px;right:140px;top:1270px;list-style:none}
+.panel li{font-size:40px;line-height:1.5;padding:20px 0 20px 62px;position:relative;border-bottom:2px solid #E4DCD0;font-weight:500}
+.panel li:last-child{border:none}
+.panel li::before{content:"";position:absolute;left:8px;top:38px;width:26px;height:26px;border-radius:50%;background:#C9A98A}
+.panel li b{color:#2F5A45}
+.st{position:absolute;left:40px;top:40px;font-size:34px;font-weight:700;padding:10px 28px;border-radius:999px;z-index:2}
+.corner{position:absolute;width:70px;height:70px;border:0 solid #fff;z-index:2}
+.corner.tl{left:34px;top:110px;border-left-width:8px;border-top-width:8px}
+.corner.tr{right:34px;top:110px;border-right-width:8px;border-top-width:8px}
+.corner.bl{left:34px;bottom:34px;border-left-width:8px;border-bottom-width:8px}
+.corner.br{right:34px;bottom:34px;border-right-width:8px;border-bottom-width:8px}
+/* tip3 rows */
+.rowlab{position:absolute;left:50px;font-size:32px;font-weight:700}
+.thumbs{position:absolute;left:0;right:0;display:flex;gap:14px;align-items:flex-start;justify-content:center}
+.th{width:150px;text-align:center}
+.th .bx{width:150px;height:170px;border-radius:22px;overflow:hidden;background:#EFE6D8;position:relative;box-shadow:0 6px 16px rgba(80,60,40,.08)}
+.th .bx svg{position:absolute;inset:0;width:100%;height:100%}
+.th .cap{font-size:28px;font-weight:700;margin-top:10px;color:#5d554b}
+.th .sec{font-size:24px;color:#8A8276}
+.arr{font-size:34px;color:#C9A98A;align-self:center;margin-top:-50px}
+#rA{top:70px}#tA{top:120px}
+#rB{top:410px}#tB{top:460px}
+#rB,#tB .cap{color:#2F5A45}
+#tA .th{opacity:.75}
+#hiB{position:absolute;left:38px;top:452px;width:166px;height:186px;border-radius:28px;border:6px solid #2F5A45;opacity:0}
+/* offer */
+#offer{position:absolute;inset:0;background:#F3EFE8;display:none;flex-direction:column;align-items:center;padding-top:200px;z-index:7}
+#offer .a{font-size:84px;font-weight:700;line-height:1.35;text-align:center}
+#offer .a em{font-style:normal;color:#2F5A45}
+#offer .k{font-size:34px;letter-spacing:.12em;color:#8A8276;margin-top:56px}
+#offer .rows{margin-top:30px;width:920px}
+.row{display:flex;align-items:center;background:#fff;border-radius:26px;padding:26px 36px;margin-bottom:20px;box-shadow:0 8px 22px rgba(80,60,40,.06)}
+.row .n{width:260px;font-size:40px;font-weight:700}
+.row .d{flex:1;font-size:32px;color:#5d554b}
+.row .v{font-size:46px;font-weight:700;color:#2F5A45;white-space:nowrap}
+.row .v small{font-size:28px;margin-right:4px;color:#5d554b;font-weight:500}
+#offer .set{margin-top:16px;font-size:36px;font-weight:700;color:#1F1D1A;background:#EADCCB;padding:18px 40px;border-radius:999px}
+#offer .tax{font-size:28px;color:#8A8276;margin-top:22px}
+/* end */
+#end{position:absolute;inset:0;background:#1F1D1A;color:#F3EFE8;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-bottom:140px;z-index:8}
+#end .sv{font-size:34px;letter-spacing:.1em;color:#C9A98A;border:2px solid #C9A98A;border-radius:999px;padding:14px 40px}
+#end .tag{font-size:70px;margin-top:56px;line-height:1.45;font-weight:700}
+#end .rule{width:120px;height:3px;background:#C9A98A;margin:60px auto}
+#end .p{font-size:38px;line-height:1.8;color:#E6DED2}
+#end .cta{margin-top:64px;background:#F3EFE8;color:#1F1D1A;border-radius:999px;padding:30px 70px;font-size:40px;font-weight:700}
+#end .logo{font-family:"Noto Serif CJK JP";font-size:76px;font-weight:700;letter-spacing:.06em;margin-top:70px}
+</style></head><body>
+<div id="glow"></div>
+<div id="kick">お店のショート動画 ｜ <b>スマホで撮るコツ その2</b></div>
+<div id="hl">
+ <div class="h serif" id="h0"><span class="sm">お店の動画、最初の1秒。</span><br><span class="big"><span class="r">何が</span>映ってる？</span></div>
+ <div class="h serif" id="h1"><span class="sm">撮る前に見直すのは、</span><br><span class="big"><em>3つだけ。</em></span></div>
+</div>
+<div id="ph"><div class="scr"><svg id="hookSvg" viewBox="0 0 400 760" preserveAspectRatio="xMidYMid slice"></svg><div id="shade"></div><div id="rec"><i></i>0:01</div></div></div>
+<div class="bad" id="b1">段ボール</div>
+<div class="bad" id="b2">コード</div>
+<div class="bad" id="b3">パンが小さい</div>
+<div id="fine">※パンはイラストです</div>
+<div id="good"><span>✓ 寄って・片づけて・完成から</span></div>
+
+<div class="panel" id="p1">
+ <div class="no"><b>01</b>近さ</div>
+ <div class="tt serif">一歩、<em>寄る。</em></div>
+ <div class="vis">
+  <svg class="sc" id="s1" viewBox="0 0 400 380" preserveAspectRatio="xMidYMid slice"></svg>
+  <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+  <div class="st" id="st1">遠い…</div>
+ </div>
+ <ul><li>主役が<b>画面の半分</b>くらいになるまで</li><li>背景は、<b>少し入る</b>くらいでいい</li></ul>
+</div>
+
+<div class="panel" id="p2">
+ <div class="no"><b>02</b>背景</div>
+ <div class="tt serif">背景を、<em>片づける。</em></div>
+ <div class="vis">
+  <svg class="sc" id="s2" viewBox="0 0 400 380" preserveAspectRatio="xMidYMid slice"></svg>
+  <div class="corner tl" id="k1"></div><div class="corner tr" id="k2"></div><div class="corner bl" id="k3"></div><div class="corner br" id="k4"></div>
+  <div class="st" id="st2">片づけ 0/3</div>
+ </div>
+ <ul><li>段ボール・コード・洗剤は、<b>画面の外へ</b></li><li>録画の前に、<b>四すみ</b>をひと目</li></ul>
+</div>
+
+<div class="panel" id="p3">
+ <div class="no"><b>03</b>順番</div>
+ <div class="tt serif">最初の1秒に、<em>完成品。</em></div>
+ <div class="vis" style="background:#F7F3EC">
+  <div class="rowlab" id="rA" style="color:#8A8276">よくある順番</div>
+  <div class="thumbs" id="tA"></div>
+  <div class="rowlab" id="rB">おすすめの順番</div>
+  <div id="hiB"></div>
+  <div class="thumbs" id="tB"></div>
+ </div>
+ <ul><li>生地や焼く様子は、<b>そのあと</b>で</li><li>最後にもう一度、<b>完成品</b>で終わる</li></ul>
+</div>
+
+<div id="offer">
+ <div class="a serif">撮った動画は、<br><em>送るだけで大丈夫。</em></div>
+ <div class="k">ショート動画サブスク（編集・文字・BGM・投稿文）</div>
+ <div class="rows">
+  <div class="row"><div class="n">お試し</div><div class="d">リール月2本</div><div class="v"><small>月</small>¥6,980</div></div>
+  <div class="row"><div class="n">ベーシック</div><div class="d">リール月4本</div><div class="v"><small>月</small>¥9,800</div></div>
+  <div class="row"><div class="n">しっかり</div><div class="d">月8本＋ストーリー</div><div class="v"><small>月</small>¥17,800</div></div>
+ </div>
+ <div class="set">ホームページ保守とセットで 毎月¥2,000引き</div>
+ <div class="tax">表示はすべて税込</div>
+</div>
+
+<div id="end">
+ <div class="sv">保存しておくと、撮る前に見返せます</div>
+ <div class="tag serif">寄って、片づけて、<br>完成から。</div>
+ <div class="rule"></div>
+ <div class="p">文字・BGM・投稿文は、<br>ICHIMAI.が仕上げます。</div>
+ <div class="cta">ご相談はプロフィール／DMから</div>
+ <div class="logo">ICHIMAI.</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>{x=cl(x);return 1-Math.pow(1-x,3)};
+const prog=(t,s,d)=>ease((t-s)/d);
+const out=(t,s,d)=>1-ease((t-s)/d);
+const lerp=(a,b,p)=>a+(b-a)*p;
+function show(el,p,dy=36,sc=false){el.style.opacity=p;el.style.transform=sc?`scale(${.6+.4*p})`:`translateY(${(1-p)*dy}px)`}
+
+/* ---- illustrated scene (bread on a counter + clutter) ---- */
+function bread(){return `
+ <ellipse cx="200" cy="492" rx="128" ry="20" fill="#9c6b3d" opacity=".35"/>
+ <rect x="80" y="470" width="240" height="22" rx="11" fill="#b98652"/>
+ <rect x="80" y="468" width="240" height="10" rx="5" fill="#cf9d66"/>
+ <ellipse cx="185" cy="440" rx="80" ry="54" fill="#b0692f"/>
+ <ellipse cx="180" cy="428" rx="66" ry="38" fill="#c9843f"/>
+ <path d="M140 420 q22 -26 52 -30" stroke="#efcf9c" stroke-width="7" fill="none" stroke-linecap="round"/>
+ <path d="M150 446 q30 -30 66 -34" stroke="#efcf9c" stroke-width="7" fill="none" stroke-linecap="round"/>
+ <path d="M172 466 q26 -22 54 -22" stroke="#efcf9c" stroke-width="6" fill="none" stroke-linecap="round"/>
+ <ellipse cx="284" cy="462" rx="34" ry="22" fill="#b8763a"/>
+ <ellipse cx="281" cy="455" rx="26" ry="13" fill="#d39250"/>
+ <g fill="#f3e2c2" opacity=".8"><circle cx="160" cy="432" r="2"/><circle cx="196" cy="410" r="2"/><circle cx="210" cy="440" r="2"/><circle cx="176" cy="452" r="2"/></g>`}
+function scene(p){return `
+ <rect x="-800" y="-900" width="2000" height="1370" fill="#ebe2d4"/>
+ <rect x="-800" y="196" width="2000" height="8" fill="#ddd1bf"/>
+ <rect x="-800" y="470" width="2000" height="900" fill="#d6bf9f"/>
+ <rect x="-800" y="466" width="2000" height="10" fill="#c4a983"/>
+ <g id="${p}c1">
+  <rect x="-40" y="312" width="132" height="158" fill="#b88d5a"/><rect x="-40" y="312" width="132" height="14" fill="#a47a49"/>
+  <rect x="18" y="312" width="16" height="158" fill="#d9c08f" opacity=".8"/>
+  <rect x="-24" y="240" width="96" height="74" fill="#a97e4d"/><rect x="16" y="240" width="14" height="74" fill="#d9c08f" opacity=".8"/>
+ </g>
+ <g id="${p}c2">
+  <path d="M440 120 C 360 180, 420 260, 350 300 S 330 420, 372 470" stroke="#2a2723" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <rect x="356" y="462" width="34" height="20" rx="4" fill="#3a3632"/>
+ </g>
+ <g id="${p}c3">
+  <rect x="318" y="374" width="50" height="96" rx="10" fill="#79aec6"/>
+  <rect x="330" y="350" width="26" height="28" fill="#e9eef0"/>
+  <path d="M330 350 h38 l-6 -12 h-32z" fill="#f2f2f2"/><rect x="362" y="352" width="18" height="8" fill="#f2f2f2"/>
+  <rect x="326" y="400" width="34" height="34" rx="4" fill="#fff" opacity=".7"/>
+ </g>
+ ${bread()}`}
+$('hookSvg').innerHTML=`<g id="hg">${scene('h')}</g>`;
+$('s1').innerHTML=`<g id="g1">${scene('a')}</g>`;
+$('s2').innerHTML=`<g id="g2">${scene('b')}</g>`;
+/* zoom helper: center point (cx,cy) of the scene shown at the view center (vx,vy) with scale s */
+function cam(g,vx,vy,cx,cy,s,rot=0){g.setAttribute('transform',`translate(${vx},${vy}) rotate(${rot}) scale(${s}) translate(${-cx},${-cy})`)}
+
+/* thumbs for tip 3 */
+const TH={
+ dough:`<rect width="160" height="200" fill="#EFE6D8"/><rect x="0" y="130" width="160" height="70" fill="#d6bf9f"/><ellipse cx="80" cy="128" rx="52" ry="30" fill="#f4e6cc"/><ellipse cx="76" cy="120" rx="36" ry="16" fill="#fbf1de"/><g fill="#fff" opacity=".7"><circle cx="40" cy="160" r="3"/><circle cx="118" cy="170" r="3"/><circle cx="96" cy="182" r="2"/></g>`,
+ oven:`<rect width="160" height="200" fill="#3b3631"/><rect x="18" y="40" width="124" height="118" rx="10" fill="#26221f"/><rect x="30" y="54" width="100" height="72" rx="6" fill="#e58a3a"/><rect x="30" y="54" width="100" height="72" rx="6" fill="url(#gl)"/><ellipse cx="80" cy="108" rx="34" ry="14" fill="#9a5a26"/><rect x="40" y="140" width="80" height="8" rx="4" fill="#8a8276"/><defs><radialGradient id="gl"><stop offset="0" stop-color="#ffd38a"/><stop offset="1" stop-color="#e58a3a" stop-opacity="0"/></radialGradient></defs>`,
+ done:`<svg viewBox="80 330 240 200" preserveAspectRatio="xMidYMid slice">${'<rect x="-800" y="-900" width="2000" height="1370" fill="#ebe2d4"/><rect x="-800" y="470" width="2000" height="900" fill="#d6bf9f"/>'+bread()}</svg>`
+};
+function thumb(k,cap,sec){const inner=k=='done'?TH.done:`<svg viewBox="0 5 160 190" preserveAspectRatio="xMidYMid slice">${TH[k]}</svg>`;return `<div class="th"><div class="bx">${inner}</div><div class="cap">${cap}</div><div class="sec">${sec}</div></div>`}
+$('tA').innerHTML=thumb('dough','生地','0秒')+'<div class="arr">›</div>'+thumb('oven','焼く','')+'<div class="arr">›</div>'+thumb('done','完成','最後にやっと');
+$('tB').innerHTML=thumb('done','完成','0秒')+'<div class="arr">›</div>'+thumb('dough','生地','')+'<div class="arr">›</div>'+thumb('oven','焼く','')+'<div class="arr">›</div>'+thumb('done','完成','');
+$('tB').style.gap='8px';
+
+const T={lab:1.0,h0e:2.8,h1:2.95,fix:3.3,ok:4.4,p1:5.4,p2:9.3,p3:13.2,of:17.1,end:21.3};
+function panel(id,s,e,t){const p=$(id);const v=t>=s&&t<e;p.style.display=v?'block':'none';if(!v)return;
+ p.style.opacity=prog(t,s,.35);
+ [...p.querySelectorAll('.no,.tt,.vis,li')].forEach((c,i)=>show(c,prog(t,s+.1+i*.28,.45),30));}
+window.render=function(t){
+ /* hook: wide messy shot -> close clean shot */
+ const z=prog(t,T.fix,1.0);
+ const s=lerp(.62,1.75,z)*(1.0+0.012*Math.sin(t*1.3)*(1-z));
+ cam($('hg'),200,lerp(380,390,z),lerp(150,190,z),lerp(390,438,z),s,lerp(-5,0,z));
+ const cf=out(t,T.fix+.1,.5); ['hc1','hc2','hc3'].forEach(i=>$(i).style.opacity=cf);
+ $('hookSvg').style.filter=`brightness(${lerp(.78,1.04,z)}) saturate(${lerp(.75,1.05,z)})`;
+ $('rec').textContent='';$('rec').innerHTML='<i></i>0:0'+(t<T.fix?'1':'1');
+ $('ph').style.transform=`scale(${1.01-0.01*prog(t,0,1.2)})`;
+ ['b1','b2','b3'].forEach((b,i)=>{const p=prog(t,T.lab+i*.28,.3)*out(t,T.fix-.1,.3);show($(b),p,0,true)});
+ show($('h0'),out(t,T.h0e,.25),20);
+ show($('h1'),prog(t,T.h1,.35));
+ $('fine').style.opacity=out(t,T.ok-.3,.3);
+ show($('good'),prog(t,T.ok,.4),24);
+ /* panels */
+ panel('p1',T.p1,T.p2,t); panel('p2',T.p2,T.p3,t); panel('p3',T.p3,T.of,t);
+ const z1=prog(t,T.p1+1.3,1.2);
+ cam($('g1'),200,lerp(200,195,z1),lerp(190,190,z1),lerp(380,440,z1),lerp(.62,1.65,z1));
+ ['ac1','ac2','ac3'].forEach(i=>$(i).style.opacity=1-z1);
+ const st1=$('st1'); const ok1=z1>.85; st1.textContent=ok1?'✓ 主役が大きい':'遠い…'; st1.style.color=ok1?'#2F5A45':'#B5452F'; st1.style.background=ok1?'#E5ECE6':'#FBEDE8';
+ cam($('g2'),200,190,180,400,.95);
+ let n=0;['bc1','bc2','bc3'].forEach((c,i)=>{const p=out(t,T.p2+1.4+i*.55,.4);$(c).style.opacity=p;$(c).setAttribute('transform',`translate(0,${-(1-p)*30})`);if(p<.5)n++;});
+ const st2=$('st2'); st2.textContent=n<3?`片づけ ${n}/3`:'✓ 主役だけ'; st2.style.color=n<3?'#B5452F':'#2F5A45'; st2.style.background=n<3?'#FBEDE8':'#E5ECE6';
+ const kp=prog(t,T.p2+3.2,.3); ['k1','k2','k3','k4'].forEach(k=>$(k).style.borderColor=`rgba(${Math.round(lerp(255,47,kp))},${Math.round(lerp(255,90,kp))},${Math.round(lerp(255,69,kp))},1)`);
+ /* tip3 rows */
+ show($('rA'),prog(t,T.p3+.9,.4),20); show($('tA'),prog(t,T.p3+1.0,.45),24);
+ show($('rB'),prog(t,T.p3+1.9,.4),20); show($('tB'),prog(t,T.p3+2.0,.45),24);
+ const hp=prog(t,T.p3+2.6,.35); $('hiB').style.opacity=hp; $('hiB').style.transform=`scale(${1+.04*Math.sin(Math.max(0,t-T.p3-2.6)*5)*hp})`;
+ /* offer */
+ const op=prog(t,T.of,.4); $('offer').style.display=(t<T.of||t>=T.end)?'none':'flex'; $('offer').style.opacity=op;
+ [...$('offer').querySelectorAll('.a,.k,.row,.set,.tax')].forEach((c,i)=>show(c,prog(t,T.of+.1+i*.3,.45),30));
+ const e=prog(t,T.end,.5); $('end').style.opacity=e; $('end').style.display=t<T.end?'none':'flex';
+ [...$('end').children].forEach((c,i)=>show(c,prog(t,T.end+.15+i*.2,.45),28));
+};
+render(0);
+</script>
+</body></html>
