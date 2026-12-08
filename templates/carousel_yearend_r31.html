@@ -1,0 +1,299 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;font-family:"Noto Sans CJK JP";color:#1F1D1A;background:#F3EFE8}
+.serif{font-family:"Noto Serif CJK JP"}
+em{font-style:normal;color:#2F5A45}
+.pg{position:absolute;left:0;top:0;width:1080px;height:1350px;display:none;padding:88px 96px 80px;background:#F3EFE8;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:25px;letter-spacing:.28em;color:#8A8276}
+.top b{display:inline-block;width:48px;height:2px;background:#C9A98A;vertical-align:middle;margin-right:20px}
+.top .no{letter-spacing:.12em;font-family:"Noto Serif CJK JP"}
+.foot{position:absolute;left:96px;right:96px;bottom:62px;display:flex;justify-content:space-between;align-items:flex-end;font-size:22px;color:#8A8276}
+.foot .logo{font-size:32px;font-weight:700;color:#1F1D1A;letter-spacing:.05em;font-family:"Noto Serif CJK JP"}
+.cap{position:absolute;left:96px;bottom:62px;font-size:21px;color:#8A8276}
+
+/* phone */
+.phone{width:380px;border-radius:48px;background:#1F1D1A;padding:14px;position:relative;box-shadow:0 26px 54px rgba(60,40,20,.17)}
+.scr{width:100%;height:660px;border-radius:36px;background:#FFFDF9;overflow:hidden;position:relative}
+.bar{height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid #eee5d8}
+.bar .nm{font-family:"Noto Serif CJK JP";font-size:21px;letter-spacing:.1em;color:#3a352f}
+.bar .mn{width:26px;height:16px;border-top:3px solid #8A8276;border-bottom:3px solid #8A8276;position:relative}
+.bar .mn:after{content:"";position:absolute;left:0;right:0;top:3.5px;height:3px;background:#8A8276}
+.notice{background:#2F5A45;color:#F3EFE8;padding:12px 20px 13px;font-size:18px;line-height:1.45;font-weight:700;letter-spacing:.02em}
+.notice small{display:block;font-size:15px;font-weight:400;color:#d9e2da}
+.hero{height:210px;position:relative;overflow:hidden;background:linear-gradient(160deg,#ece0cf,#d8c1a6)}
+.tray{position:absolute;left:50%;top:34px;width:270px;height:142px;margin-left:-135px;border-radius:18px;background:#a57f5e;box-shadow:inset 0 0 0 6px #b48d6b}
+.tray i{position:absolute;border-radius:50%}
+.tray .rice{width:86px;height:86px;left:24px;top:40px;background:#fffaf1;box-shadow:0 0 0 7px #3d3a36}
+.tray .soup{width:78px;height:78px;left:132px;top:46px;background:#b9773f;box-shadow:0 0 0 7px #7a2f24}
+.tray .dish{width:96px;height:62px;left:168px;top:10px;border-radius:50%;background:#efe7da;transform:rotate(-8deg)}
+.tray .fish{width:62px;height:24px;left:186px;top:28px;border-radius:50%;background:#c98d55;transform:rotate(-8deg)}
+.tray .pk{width:40px;height:40px;left:96px;top:8px;background:#e9e1c9;box-shadow:0 0 0 4px #6c7b4a}
+.cp{padding:18px 24px 0;font-size:23px;line-height:1.5;font-weight:700;font-family:"Noto Serif CJK JP"}
+.ad{margin:10px 24px 0;font-size:18px;color:#4a453e;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.ad .pin{width:15px;height:15px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#2F5A45;flex:none}
+.ln{height:12px;border-radius:6px;background:#ece4d8;margin:14px 24px 0}
+.ln.s{width:55%}
+.btns{position:absolute;left:18px;right:18px;bottom:16px;display:flex;gap:10px}
+.btns div{height:62px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;letter-spacing:.04em}
+.btns .r{flex:1.6;background:#2F5A45;color:#fff}
+.btns .t{flex:1;border:2px solid #2F5A45;color:#2F5A45;background:#FFFDF9}
+.ring{position:absolute;border:5px solid #C9A98A;border-radius:14px;z-index:4}
+
+/* section pages inside phone */
+.sec{padding:22px 24px 0}
+.sec h4{font-family:"Noto Serif CJK JP";font-size:22px;letter-spacing:.12em;padding-bottom:10px;border-bottom:2px solid #1F1D1A}
+.hr{display:flex;justify-content:space-between;font-size:18px;padding:13px 0;border-bottom:1px solid #eee5d8;color:#3a352f}
+.hr span:first-child{color:#8A8276}
+.news{display:flex;flex-direction:column}
+.news div{padding:13px 0;border-bottom:1px solid #eee5d8;font-size:17px;color:#3a352f;line-height:1.4}
+.news div small{display:block;font-size:14px;color:#a39a8d}
+
+/* ============ cover ============ */
+#s1 .eyebrow{margin-top:70px;font-size:34px;color:#4a453e;letter-spacing:.04em}
+#s1 .eyebrow b{color:#2F5A45}
+#s1 h1{margin-top:20px;font-size:94px;line-height:1.3;font-weight:700;letter-spacing:.01em}
+#s1 h1 em{border-bottom:10px solid #C9A98A;padding:0 2px}
+#s1 .cal{position:absolute;left:96px;top:700px;width:500px;background:#FFFDF9;border-radius:28px;padding:30px 30px 34px;box-shadow:0 18px 40px rgba(60,40,20,.09)}
+#s1 .cal .m{display:flex;justify-content:space-between;font-family:"Noto Serif CJK JP";font-size:26px;font-weight:700;margin-bottom:18px}
+#s1 .cal .m span:last-child{color:#8A8276;font-weight:400;font-size:22px;font-family:"Noto Sans CJK JP"}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;text-align:center}
+.grid .w{font-size:17px;color:#8A8276;padding-bottom:4px}
+.grid .d{height:72px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:26px;font-weight:700;color:#3a352f;background:#f4eee5;line-height:1.1}
+.grid .d small{font-size:14px;font-weight:700;margin-top:4px}
+.grid .d.off{background:#2F5A45;color:#F3EFE8}
+.grid .d.op{background:#FFFDF9;box-shadow:inset 0 0 0 3px #C9A98A;color:#1F1D1A}
+.grid .d.op small{color:#8a6a4c}
+.grid .d.mo{color:#8A8276;font-weight:400}
+#s1 .cal .q{margin-top:22px;font-size:25px;line-height:1.55;color:#4a453e}
+#s1 .cal .q b{color:#1F1D1A}
+#s1 .ph{position:absolute;right:64px;top:668px;transform:rotate(4deg) scale(.8);transform-origin:top right}
+#s1 .fk{position:absolute;left:96px;top:1140px;font-size:22px;line-height:1.6;color:#8A8276}
+
+/* ============ slide 2 (ありがち) ============ */
+#s2 h2{margin-top:56px;font-size:74px;line-height:1.3;font-weight:700}
+#s2 .lead{margin-top:24px;font-size:31px;line-height:1.7;color:#4a453e}
+#s2 .row{position:absolute;left:96px;right:96px;top:540px;display:flex;justify-content:space-between;align-items:flex-start}
+#s2 .col{width:420px;display:flex;flex-direction:column;align-items:center}
+#s2 .phone{width:340px}
+#s2 .scr{height:470px}
+#s2 .hero{height:170px}
+#s2 .tray{top:16px;transform:scale(.9)}
+#s2 .lbl{font-size:25px;font-weight:700;letter-spacing:.12em;color:#8a6a4c;border:2px solid #C9A98A;border-radius:999px;padding:6px 24px;margin-bottom:20px}
+#s2 .note{margin-top:22px;font-size:26px;line-height:1.55;text-align:center;color:#4a453e}
+#s2 .note b{color:#1F1D1A}
+#s2 .arrow{position:absolute;left:50%;top:300px;margin-left:-28px;font-size:52px;color:#C9A98A}
+
+/* ============ place slides ============ */
+.pl .head{margin-top:50px;display:flex;align-items:flex-end;gap:26px}
+.pl .head .n{font-family:"Noto Serif CJK JP";font-size:150px;line-height:.82;color:#2F5A45;font-weight:700}
+.pl .head small{display:block;font-size:24px;letter-spacing:.3em;color:#8A8276;margin-bottom:10px}
+.pl .head h2{font-size:64px;line-height:1.28;font-weight:700}
+.pl .body{position:absolute;left:96px;right:96px;top:470px;display:flex;gap:56px;align-items:flex-start}
+.pl .phone{flex:none;width:380px}
+.pl .txt{flex:1;padding-top:12px}
+.pl .k{font-size:24px;letter-spacing:.24em;color:#8A8276;margin-bottom:18px}
+.pl .it{display:flex;gap:18px;align-items:flex-start;margin-bottom:28px}
+.pl .it span{flex:none;width:46px;height:46px;border-radius:50%;background:#2F5A45;color:#F3EFE8;font-family:"Noto Serif CJK JP";font-size:25px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.pl .it p{font-size:33px;font-weight:700;line-height:1.4}
+.pl .it p small{display:block;font-size:24px;font-weight:400;color:#4a453e;line-height:1.55;margin-top:6px}
+.pl .tip{margin-top:20px;font-size:26px;line-height:1.65;color:#4a453e;padding-left:22px;border-left:6px solid #C9A98A}
+
+/* ============ checklist ============ */
+#s6 h2{margin-top:48px;font-size:70px;line-height:1.34;font-weight:700}
+#s6 .list{margin-top:36px;display:flex;flex-direction:column;gap:14px}
+#s6 .it{display:flex;align-items:center;gap:30px;background:#FFFDF9;border-radius:24px;padding:20px 36px}
+#s6 .box{flex:none;width:54px;height:54px;border:4px solid #2F5A45;border-radius:12px}
+#s6 .it p{font-size:36px;font-weight:700;line-height:1.35}
+#s6 .it small{display:block;font-size:24px;font-weight:400;color:#8A8276;margin-top:4px}
+
+/* ============ cta ============ */
+#s7{background:#1F1D1A;color:#F3EFE8}
+#s7 .top{color:#C9A98A}
+#s7 h2{margin-top:100px;font-size:62px;line-height:1.5;font-weight:700}
+#s7 h2 em{color:#C9A98A}
+#s7 .s{margin-top:28px;font-size:30px;line-height:1.75;color:#E6DED2}
+#s7 .pr{margin-top:50px;display:flex;flex-direction:column;gap:20px}
+#s7 .p{display:flex;align-items:center;justify-content:space-between;border:2px solid #4a443c;border-radius:22px;padding:26px 36px}
+#s7 .p .n{font-size:30px;line-height:1.5;font-weight:700}
+#s7 .p .n small{display:block;font-size:22px;color:#b5ab9d;font-weight:400}
+#s7 .p .v{font-family:"Noto Serif CJK JP";font-size:44px;font-weight:700;color:#C9A98A;white-space:nowrap}
+#s7 .p .v small{font-size:22px;color:#E6DED2;font-weight:400;margin-left:2px}
+#s7 .tax{margin-top:16px;font-size:21px;color:#9a9186}
+#s7 .pills{margin-top:44px;display:flex;gap:20px}
+#s7 .pill{border:2px solid #C9A98A;border-radius:999px;padding:20px 34px;font-size:28px;font-weight:700;white-space:nowrap}
+#s7 .pill.f{background:#C9A98A;color:#1F1D1A}
+#s7 .foot{color:#9a9186}
+#s7 .foot .logo{color:#F3EFE8}
+</style></head><body>
+
+<!-- ===== 1 cover ===== -->
+<div class="pg" id="s1">
+ <div class="top"><span><b></b>年末年始の準備</span><span class="no">01 / 07</span></div>
+ <div class="eyebrow"><b>12/30〜1/3</b>、お店を休むなら。</div>
+ <h1 class="serif">そのお知らせ、<br>ホームページの<br><em>どこ</em>に書きますか？</h1>
+ <div class="cal">
+  <div class="m"><span>12月 → 1月</span><span>例</span></div>
+  <div class="grid">
+   <div class="w">月</div><div class="w">火</div><div class="w">水</div><div class="w">木</div><div class="w">金</div><div class="w">土</div><div class="w">日</div>
+   <div class="d mo">28</div><div class="d mo">29</div><div class="d off">30<small>休</small></div><div class="d off">31<small>休</small></div><div class="d off">1<small>休</small></div><div class="d off">2<small>休</small></div><div class="d off">3<small>休</small></div>
+   <div class="d op">4<small>営業</small></div><div class="d mo">5</div><div class="d mo">6</div><div class="d mo">7</div><div class="d mo">8</div><div class="d mo">9</div><div class="d mo">10</div>
+  </div>
+  <div class="q">書く場所は、<b>3か所</b>あります。</div>
+ </div>
+ <div class="ph">
+  <div class="phone"><div class="scr">
+   <div class="bar"><span class="nm">ごはん処 つきみ</span><span class="mn"></span></div>
+   <div class="notice">12/30（水）〜1/3（日）はお休み<small>1/4（月）から通常営業です</small></div>
+   <div class="hero"><div class="tray"><i class="rice"></i><i class="soup"></i><i class="dish"></i><i class="fish"></i><i class="pk"></i></div></div>
+   <div class="cp">日替わり定食と、<br>炊きたてのごはん</div>
+   <div class="ad"><i class="pin"></i>立川駅から徒歩7分</div>
+   <div class="ln"></div><div class="ln s"></div>
+   <div class="btns"><div class="r">電話で予約</div><div class="t">地図</div></div>
+  </div></div>
+ </div>
+ <div class="fk">※日付は例です。画面はイメージ・架空のお店です</div>
+ <div class="foot"><span>立川・多摩のWeb制作</span><span class="logo">ICHIMAI.</span></div>
+</div>
+
+<!-- ===== 2 ありがち ===== -->
+<div class="pg" id="s2">
+ <div class="top"><span><b></b>よくある書き方</span><span class="no">02 / 07</span></div>
+ <h2 class="serif">「お知らせ」に書いて、<br>おしまい？</h2>
+ <div class="lead">トップには何も出ていないので、<br>一覧を開いた人しか気づけません。</div>
+ <div class="row">
+  <div class="col"><div class="lbl">トップ</div>
+   <div class="phone"><div class="scr">
+    <div class="bar"><span class="nm">ごはん処 つきみ</span><span class="mn"></span></div>
+    <div class="hero"><div class="tray"><i class="rice"></i><i class="soup"></i><i class="dish"></i><i class="fish"></i><i class="pk"></i></div></div>
+    <div class="cp">日替わり定食と、<br>炊きたてのごはん</div>
+    <div class="ad"><i class="pin"></i>立川駅から徒歩7分</div>
+    <div class="ln"></div><div class="ln s"></div>
+   </div></div>
+   <div class="note">お休みのことは<br><b>どこにも見えない</b></div></div>
+  <div class="col"><div class="lbl">お知らせ一覧</div>
+   <div class="phone"><div class="scr">
+    <div class="bar"><span class="nm">ごはん処 つきみ</span><span class="mn"></span></div>
+    <div class="sec"><h4>お知らせ</h4>
+     <div class="news">
+      <div><small>12.01</small>冬の定食をはじめました</div>
+      <div><small>11.20</small>ランチの時間が変わります</div>
+      <div style="position:relative"><small>11.10</small>年末年始の営業について</div>
+      <div><small>10.02</small>秋の新メニュー</div>
+     </div></div>
+    <div class="ring" style="left:12px;right:12px;top:264px;height:72px"></div>
+   </div></div>
+   <div class="note">3つ目に、<br><b>うもれている</b></div></div>
+ </div>
+ <div class="cap">※画面はイメージ・架空のお店です</div>
+</div>
+
+<!-- ===== 3 場所1 ===== -->
+<div class="pg pl" id="s3">
+ <div class="top"><span><b></b>書く場所</span><span class="no">03 / 07</span></div>
+ <div class="head"><div class="n">1</div><div><small>開いてすぐ</small><h2 class="serif">最初の画面の、<br>いちばん上に1行</h2></div></div>
+ <div class="body">
+  <div class="phone"><div class="scr">
+   <div class="bar"><span class="nm">ごはん処 つきみ</span><span class="mn"></span></div>
+   <div class="notice">12/30（水）〜1/3（日）はお休み<small>1/4（月）から通常営業です</small></div>
+   <div class="hero"><div class="tray"><i class="rice"></i><i class="soup"></i><i class="dish"></i><i class="fish"></i><i class="pk"></i></div></div>
+   <div class="cp">日替わり定食と、<br>炊きたてのごはん</div>
+   <div class="ad"><i class="pin"></i>立川駅から徒歩7分</div>
+   <div class="ln"></div><div class="ln s"></div>
+   <div class="btns"><div class="r">電話で予約</div><div class="t">地図</div></div>
+   <div class="ring" style="left:6px;right:6px;top:62px;height:76px"></div>
+  </div></div>
+  <div class="txt">
+   <div class="k">入れるのは2つだけ</div>
+   <div class="it"><span>1</span><p>休む期間<small>曜日もつけると、<br>カレンダーと照らしやすい</small></p></div>
+   <div class="it"><span>2</span><p>いつから<br>通常営業か<small>「休み明け」を<br>探させない</small></p></div>
+   <div class="tip">くわしい説明は、<br>お知らせのページへ。</div>
+  </div>
+ </div>
+ <div class="cap">※日付は例です。画面はイメージ・架空のお店です</div>
+</div>
+
+<!-- ===== 4 場所2 ===== -->
+<div class="pg pl" id="s4">
+ <div class="top"><span><b></b>書く場所</span><span class="no">04 / 07</span></div>
+ <div class="head"><div class="n">2</div><div><small>行く前に見る</small><h2 class="serif">営業時間・定休日の<br>すぐ下に</h2></div></div>
+ <div class="body">
+  <div class="phone"><div class="scr">
+   <div class="bar"><span class="nm">ごはん処 つきみ</span><span class="mn"></span></div>
+   <div class="sec"><h4>営業時間</h4>
+    <div class="hr"><span>昼</span><span>11:30〜14:00</span></div>
+    <div class="hr"><span>夜</span><span>17:30〜21:00</span></div>
+    <div class="hr"><span>定休日</span><span>火曜</span></div>
+    <div class="hr" style="color:#2F5A45;font-weight:700;border-bottom:none;position:relative"><span style="color:#2F5A45">年末年始</span><span>12/30〜1/3 休み</span></div>
+   </div>
+   <div class="sec" style="padding-top:26px"><h4>アクセス</h4>
+    <div class="ad" style="margin:14px 0 0"><i class="pin"></i>立川駅から徒歩7分</div>
+    <div class="ln" style="margin:16px 0 0"></div><div class="ln s" style="margin:14px 0 0"></div>
+   </div>
+   <div class="ring" style="left:12px;right:12px;top:276px;height:64px"></div>
+  </div></div>
+  <div class="txt">
+   <div class="k">ここだけ見る人も</div>
+   <div class="it"><span>!</span><p>「定休日：火曜」<br>のままだと<small>水曜に来ようとした人が、<br>お休みに気づけない</small></p></div>
+   <div class="tip">いつもの定休日の、<br>すぐ下に1行足すだけ。</div>
+  </div>
+ </div>
+ <div class="cap">※日付は例です。画面はイメージ・架空のお店です</div>
+</div>
+
+<!-- ===== 5 場所3 ===== -->
+<div class="pg pl" id="s5">
+ <div class="top"><span><b></b>書く場所</span><span class="no">05 / 07</span></div>
+ <div class="head"><div class="n">3</div><div><small>押す直前に</small><h2 class="serif">予約・電話の<br>ボタンのそばに</h2></div></div>
+ <div class="body">
+  <div class="phone"><div class="scr">
+   <div class="bar"><span class="nm">ごはん処 つきみ</span><span class="mn"></span></div>
+   <div class="hero"><div class="tray"><i class="rice"></i><i class="soup"></i><i class="dish"></i><i class="fish"></i><i class="pk"></i></div></div>
+   <div class="cp">日替わり定食と、<br>炊きたてのごはん</div>
+   <div class="ad"><i class="pin"></i>立川駅から徒歩7分</div>
+   <div class="ln"></div><div class="ln s"></div>
+   <div style="position:absolute;left:18px;right:18px;bottom:92px;font-size:16px;line-height:1.5;color:#2F5A45;font-weight:700;text-align:center;background:#eef2ec;border-radius:10px;padding:8px 6px">お休み中のお電話・ご予約は<br>1/4（月）からうけたまわります</div>
+   <div class="btns"><div class="r">電話で予約</div><div class="t">地図</div></div>
+   <div class="ring" style="left:6px;right:6px;bottom:6px;height:156px"></div>
+  </div></div>
+  <div class="txt">
+   <div class="k">休みの間はどうなる？</div>
+   <div class="it"><span>1</span><p>電話は<br>つながる？<small>出られないなら、<br>いつから受けるか</small></p></div>
+   <div class="it"><span>2</span><p>予約は<br>できる？<small>休み明けの日なら<br>受けるのか、止めるのか</small></p></div>
+   <div class="tip">押す前に分かれば、<br>つながらない電話を<br>かけさせずにすみます。</div>
+  </div>
+ </div>
+ <div class="cap">※日付は例です。画面はイメージ・架空のお店です</div>
+</div>
+
+<!-- ===== 6 checklist ===== -->
+<div class="pg" id="s6">
+ <div class="top"><span><b></b>CHECKLIST</span><span class="no">06 / 07</span></div>
+ <h2 class="serif">保存して、<br><em>年末の前</em>にチェック</h2>
+ <div class="list">
+  <div class="it"><div class="box"></div><p>最初の画面に、期間と曜日<small>お知らせ一覧の中だけになっていない？</small></p></div>
+  <div class="it"><div class="box"></div><p>いつから通常営業か<small>休み明けの日が書いてある？</small></p></div>
+  <div class="it"><div class="box"></div><p>営業時間の欄にも1行<small>「定休日：◯曜」のままになっていない？</small></p></div>
+  <div class="it"><div class="box"></div><p>休み中の電話・予約の扱い<small>ボタンのそばに書いてある？</small></p></div>
+  <div class="it"><div class="box"></div><p>Googleマップも同じ日付に<small>「特別営業時間」で日ごとに入れられます</small></p></div>
+  <div class="it"><div class="box"></div><p>年が明けたら、外す<small>1月半ばまで残っていない？</small></p></div>
+ </div>
+</div>
+
+<!-- ===== 7 cta ===== -->
+<div class="pg" id="s7">
+ <div class="top"><span><b></b>CONTACT</span><span class="no">07 / 07</span></div>
+ <h2 class="serif">お休みのお知らせ、<br><em>書き換えもお任せ</em>ください。</h2>
+ <div class="s">公開したあとの文章の差し替えは、<br>保守プランの中でお引き受けします。</div>
+ <div class="pr">
+  <div class="p"><div class="n">保守 ライト<small>月1回の軽い更新・サーバー代込み<br>毎月の成果レポート</small></div><div class="v">月¥3,980</div></div>
+  <div class="p"><div class="n">保守 スタンダード<small>月3回まで更新・季節のお知らせ文の作成<br>Googleマップ（ビジネスプロフィール）の更新</small></div><div class="v">月¥7,980</div></div>
+ </div>
+ <div class="tax">※表示はすべて税込です</div>
+ <div class="pills"><div class="pill f">ご相談は DM から</div><div class="pill">料金はプロフィールのリンクへ</div></div>
+ <div class="foot"><span>立川・多摩のWeb制作</span><span class="logo">ICHIMAI.</span></div>
+</div>
+
+<script>
+window.render=n=>{n=Math.max(1,Math.round(n));document.querySelectorAll('.pg').forEach((e,i)=>e.style.display=(i+1===n)?'block':'none')};
+render(1);
+</script></body></html>
