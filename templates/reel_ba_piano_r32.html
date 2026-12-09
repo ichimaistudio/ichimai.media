@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#F3EFE8}
+body{font-family:"Noto Sans CJK JP",sans-serif;color:#1F1D1A;position:relative}
+.serif{font-family:"Noto Serif CJK JP",serif}
+#glow{position:absolute;inset:0;background:radial-gradient(80% 50% at 40% 50%,rgba(255,255,255,.75),rgba(255,255,255,0))}
+#kick{position:absolute;left:0;right:0;top:140px;text-align:center;font-size:30px;letter-spacing:.2em;color:#8A8276;font-weight:500}
+#kick b{color:#2F5A45;font-weight:600}
+#hl{position:absolute;left:30px;right:30px;top:206px;height:300px}
+.h{position:absolute;left:0;right:0;text-align:center;font-weight:700;line-height:1.38}
+.h .sm{font-size:60px}
+.h .big{font-size:104px;white-space:nowrap}
+.h em{font-style:normal;color:#2F5A45}
+.h .r{color:#B5452F}
+/* phone */
+#ph{position:absolute;left:80px;top:540px;width:480px;height:930px;border-radius:64px;background:#1A1816;padding:15px;box-shadow:0 30px 60px rgba(40,30,20,.20)}
+.scr{position:absolute;inset:15px;border-radius:50px;overflow:hidden;background:#fff}
+/* BEFORE screen */
+#sA{background:#f6f4f7}
+#sA .top{position:absolute;left:0;right:0;top:0;height:84px;background:#fff;display:flex;align-items:flex-end;justify-content:space-between;padding:0 22px 14px;border-bottom:1px solid #e6e1ea}
+#sA .top i{font-family:"Noto Serif CJK JP";font-size:19px;color:#5b4d6a;letter-spacing:.04em}
+#sA .top span{font-size:18px;color:#999}
+#sA .hero{position:absolute;left:0;right:0;top:84px;height:230px;background:linear-gradient(160deg,#cfc6d8,#a99cb7 60%,#8e80a0)}
+#sA .hero .en{position:absolute;left:24px;top:60px;color:#fff;font-size:30px;font-style:italic;font-family:"Noto Serif CJK JP";line-height:1.3}
+#sA .hero svg{position:absolute;right:20px;bottom:18px;opacity:.75}
+#sA .sec{position:absolute;left:22px;right:22px;font-size:13px;line-height:1.8;color:#777}
+#sA .sec b{display:block;font-size:15px;color:#333;margin-bottom:4px;letter-spacing:.1em}
+#sA .gray{position:absolute;left:22px;right:22px;height:78px;background:#e3dfe6;color:#a49cab;font-size:13px;display:flex;align-items:center;justify-content:center}
+#sA .tiny{position:absolute;left:22px;right:22px;top:830px;font-size:13px;color:#888;text-align:center;border-top:1px solid #e3dfe6;padding-top:10px}
+#hlA{position:absolute;left:60px;right:60px;top:832px;height:42px;border:3px solid #B5452F;border-radius:10px;opacity:0}
+/* AFTER screen */
+#sB{background:#F7F3EC;opacity:0}
+#sB .nav{position:absolute;top:0;left:0;right:0;height:84px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 24px 14px;font-size:13px;letter-spacing:.2em;color:#5e6b60}
+#sB .nav b{font-family:"Noto Serif CJK JP";font-size:24px;letter-spacing:.12em;color:#24382d}
+#sB .nav b small{font-size:12px;letter-spacing:.2em;margin-left:8px;color:#6d7d71;font-family:"Noto Sans CJK JP";font-weight:500}
+#sB .hero{position:absolute;top:84px;left:0;right:0;height:176px;background:linear-gradient(155deg,#e3ebe2,#c9d8cb 70%,#b5c9b8)}
+#sB .hero .tg{position:absolute;left:24px;top:24px;font-size:12px;letter-spacing:.32em;color:#4c6a56}
+#sB .hero .cp{position:absolute;left:24px;top:48px;font-family:"Noto Serif CJK JP";font-size:23px;line-height:1.6;font-weight:700;color:#1f3227}
+#sB .hero svg{position:absolute;right:16px;bottom:16px}
+#aBk{position:absolute;left:18px;right:18px;top:276px;background:#2F5A45;color:#fff;border-radius:999px;text-align:center;font-size:21px;font-weight:700;padding:15px 0 13px;box-shadow:0 8px 18px rgba(47,90,69,.28)}
+#aBk small{display:block;font-size:12px;font-weight:500;opacity:.85;margin-top:2px}
+.cd{position:absolute;left:18px;right:18px;background:#fff;border-radius:18px;padding:14px 18px;box-shadow:0 6px 16px rgba(60,50,40,.07)}
+.cd h6{font-size:12px;letter-spacing:.18em;color:#8A8276;font-weight:500;margin-bottom:6px}
+#aPr{top:372px}
+#aPr .r1{display:flex;justify-content:space-between;align-items:baseline;font-size:16px;padding:6px 0;border-bottom:1px solid #eee}
+#aPr .r1:last-child{border:none}
+#aPr .r1 b{font-size:20px;color:#2F5A45}
+#aWk{top:570px}
+#aWk .wk{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;text-align:center}
+#aWk .wk span{font-size:13px;color:#5d554b}
+#aWk .wk i{font-style:normal;height:40px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:700}
+.o{background:#E5ECE6;color:#2F5A45}.t{background:#F3EBDD;color:#A07850}.x{background:#F4F1EC;color:#C3BBB0}
+#aWk .lg{margin-top:8px;font-size:11.5px;color:#7d776c;text-align:center}
+#sB .acc{position:absolute;left:18px;right:18px;top:780px;font-size:13px;color:#7d776c;text-align:center;line-height:1.7}
+/* side labels */
+.lb{position:absolute;left:600px;width:420px;font-size:38px;font-weight:700;line-height:1.4;padding:18px 0 18px 26px;opacity:0}
+.lb.r{border-left:8px solid #B5452F;color:#B5452F}
+.lb.g{border-left:8px solid #2F5A45;color:#2F5A45}
+.lb small{display:block;font-size:26px;font-weight:500;color:#8A8276;margin-top:4px}
+#fict{position:absolute;left:0;right:0;top:1530px;text-align:center;font-size:28px;color:#8A8276}
+/* tip panels */
+.panel{position:absolute;inset:0;background:#F3EFE8;display:none;z-index:5}
+.panel .no{position:absolute;left:0;right:0;top:170px;text-align:center;font-size:32px;letter-spacing:.3em;color:#8A8276;font-weight:500}
+.panel .no b{display:inline-block;background:#2F5A45;color:#F3EFE8;font-weight:700;letter-spacing:.1em;padding:6px 22px;border-radius:999px;margin-right:18px}
+.panel .tt{position:absolute;left:0;right:0;top:240px;text-align:center;font-size:84px;white-space:nowrap;font-weight:700;line-height:1.3}
+.panel .tt em{font-style:normal;color:#2F5A45}
+.panel .vis{position:absolute;left:140px;top:470px;width:800px;height:760px;border-radius:44px;background:#fff;overflow:hidden;box-shadow:0 20px 50px rgba(80,60,40,.10)}
+.panel ul{position:absolute;left:130px;right:110px;top:1270px;list-style:none}
+.panel li{font-size:40px;line-height:1.5;padding:20px 0 20px 62px;position:relative;border-bottom:2px solid #E4DCD0;font-weight:500}
+.panel li:last-child{border:none}
+.panel li::before{content:"";position:absolute;left:8px;top:38px;width:26px;height:26px;border-radius:50%;background:#C9A98A}
+.panel li b{color:#2F5A45}
+.cap{position:absolute;left:0;right:0;text-align:center;font-size:26px;color:#8A8276}
+/* tip1 fee */
+#bf1{position:absolute;left:60px;right:60px;top:56px;border:3px dashed #D9CFC2;border-radius:22px;padding:22px 28px;color:#9a9186}
+#bf1 .l{font-size:24px;letter-spacing:.2em}
+#bf1 .v{font-size:36px;font-weight:700;margin-top:6px;text-decoration:line-through;text-decoration-color:rgba(181,69,47,0);text-decoration-thickness:4px}
+#dn1{position:absolute;left:0;right:0;top:222px;text-align:center;font-size:46px;color:#C9A98A;font-weight:700}
+#tb1{position:absolute;left:60px;right:60px;top:290px}
+.pr{display:flex;justify-content:space-between;align-items:baseline;padding:22px 8px;border-bottom:2px solid #EEE8DF;font-size:38px;font-weight:600}
+.pr b{font-size:46px;color:#2F5A45}
+.pr small{font-size:26px;color:#8A8276;font-weight:500;margin-left:10px}
+/* tip2 week */
+#wk2{position:absolute;left:50px;right:50px;top:56px}
+#wk2 .hd{font-size:30px;letter-spacing:.12em;color:#8A8276;margin-bottom:18px}
+#wk2 .gr{display:grid;grid-template-columns:120px repeat(6,1fr);gap:10px}
+#wk2 .gr div{height:84px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:700}
+#wk2 .gr .dh{background:none;font-size:30px;color:#5d554b;font-weight:600}
+#wk2 .gr .tm{background:none;color:#8A8276;font-size:26px;font-weight:500}
+#col{position:absolute;width:104px;border:5px solid #2F5A45;border-radius:22px;opacity:0}
+#bub{position:absolute;left:0;right:0;top:520px;text-align:center;opacity:0}
+#bub span{display:inline-block;background:#2F5A45;color:#fff;font-size:36px;font-weight:700;padding:18px 40px;border-radius:999px}
+#lgd2{position:absolute;left:0;right:0;top:640px;text-align:center;font-size:26px;color:#7d776c}
+/* tip3 apply */
+#ap{position:absolute;left:90px;right:90px;top:50px}
+#ap .bt{background:#2F5A45;color:#fff;border-radius:999px;text-align:center;font-size:36px;font-weight:700;padding:24px 0 20px;position:relative}
+#ap .bt small{display:block;font-size:22px;font-weight:500;opacity:.85;margin-top:4px}
+#ring{position:absolute;left:50%;top:50%;width:130px;height:130px;margin:-65px 0 0 -65px;border-radius:50%;border:5px solid #C9A98A;opacity:0}
+.fd{margin-top:22px;border:2px solid #E4DCD0;border-radius:16px;padding:14px 22px;display:flex;justify-content:space-between;align-items:center;font-size:28px;opacity:0}
+.fd span{color:#8A8276;font-size:24px}
+.fd b{font-weight:700}
+#done{position:absolute;left:60px;right:60px;top:500px;background:#2F5A45;color:#fff;border-radius:22px;padding:22px;text-align:center;font-size:34px;font-weight:700;opacity:0}
+#done small{display:block;font-size:25px;font-weight:500;opacity:.85;margin-top:6px}
+#bf3{position:absolute;left:40px;right:40px;top:650px;text-align:center;font-size:27px;color:#9a9186}
+#bf3 s{text-decoration-color:#B5452F;text-decoration-thickness:3px}
+/* offer */
+#offer{position:absolute;inset:0;background:#F3EFE8;display:none;flex-direction:column;align-items:center;padding-top:200px;z-index:7}
+#offer .a{font-size:80px;font-weight:700;line-height:1.35;text-align:center}
+#offer .a em{font-style:normal;color:#2F5A45}
+#offer .p{font-size:150px;font-weight:700;line-height:1.1;margin-top:30px}
+#offer .p small{font-size:60px;margin-left:6px}
+#offer .p .y{font-size:72px;margin-right:10px}
+#offer .rows{margin-top:50px;width:920px}
+.row{display:flex;align-items:center;background:#fff;border-radius:26px;padding:28px 34px;margin-bottom:20px;box-shadow:0 8px 22px rgba(80,60,40,.06)}
+.row .n{width:250px;font-size:40px;font-weight:700;white-space:nowrap}
+.row .n small{display:block;font-size:24px;color:#8A8276;font-weight:500;margin-top:4px}
+.row .d{flex:1;font-size:28px;color:#5d554b;line-height:1.5}
+.row .v{font-size:42px;font-weight:700;color:#2F5A45;white-space:nowrap;text-align:right}
+.row.z{border:3px solid #C9A98A}
+#offer .tax{font-size:28px;color:#8A8276;margin-top:16px;text-align:center;line-height:1.6}
+/* end */
+#end{position:absolute;inset:0;background:#1F1D1A;color:#F3EFE8;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-bottom:120px;z-index:8}
+#end .sv{font-size:36px;letter-spacing:.12em;color:#C9A98A;border:2px solid #C9A98A;border-radius:999px;padding:14px 40px}
+#end .tag{font-size:72px;margin-top:56px;line-height:1.5;font-weight:700}
+#end .rule{width:120px;height:3px;background:#C9A98A;margin:56px auto}
+#end .p{font-size:38px;line-height:1.8;color:#E6DED2}
+#end .cta{margin-top:60px;background:#F3EFE8;color:#1F1D1A;border-radius:999px;padding:30px 70px;font-size:40px;font-weight:700}
+#end .fic{margin-top:36px;font-size:26px;color:#9a9186;letter-spacing:.06em}
+#end .logo{font-family:"Noto Serif CJK JP";font-size:76px;font-weight:700;letter-spacing:.06em;margin-top:56px}
+</style></head><body>
+<div id="glow"></div>
+<div id="kick">ピアノ教室のホームページ ｜ <b>※架空のお店です</b></div>
+<div id="hl">
+ <div class="h serif" id="h0"><span class="sm">ピアノ教室のホームページ。</span><br><span class="big" style="font-size:88px">月謝、<span class="r">どこ</span>に書いてある？</span></div>
+ <div class="h serif" id="h1"><span class="sm">習い事を探す人が知りたいのは</span><br><span class="big"><em>月謝・曜日・体験。</em></span></div>
+</div>
+
+<div id="ph">
+ <div class="scr" id="sA">
+  <div class="top"><i>Otonoha Piano School</i><span>≡</span></div>
+  <div class="hero"><div class="en">Welcome to<br>my piano room.</div>
+   <svg width="110" height="90" viewBox="0 0 110 90"><g fill="#fff"><ellipse cx="22" cy="72" rx="14" ry="10"/><rect x="33" y="14" width="5" height="58"/><ellipse cx="78" cy="62" rx="14" ry="10"/><rect x="89" y="4" width="5" height="58"/><rect x="33" y="4" width="61" height="10"/></g></svg></div>
+  <div class="sec" style="top:336px"><b>ごあいさつ</b>はじめまして。講師の◯◯です。私がピアノと出会ったのは5歳のときでした。それから音楽大学へ進み、たくさんの先生方との出会いを通して、音楽の楽しさを…</div>
+  <div class="gray" style="top:500px">教室の様子（準備中）</div>
+  <div class="sec" style="top:600px"><b>レッスンについて</b>お一人おひとりのペースに合わせて、ていねいにレッスンいたします。曜日・時間はご相談ください。体験レッスンはお電話にてお申し込みください。</div>
+  <div class="tiny">月謝：お問い合わせください</div>
+  <div id="hlA"></div>
+ </div>
+ <div class="scr" id="sB">
+  <div class="nav"><b>おとのは<small>ピアノ教室</small></b><span>≡</span></div>
+  <div class="hero"><div class="tg">PIANO LESSON</div><div class="cp">4歳から大人まで。<br>はじめてでも、<br>ゆっくり弾ける教室。</div>
+   <svg width="120" height="56" viewBox="0 0 120 56"><rect x="0" y="0" width="120" height="56" rx="6" fill="#fff"/><g fill="#1f3227"><rect x="12" y="0" width="9" height="32"/><rect x="29" y="0" width="9" height="32"/><rect x="63" y="0" width="9" height="32"/><rect x="80" y="0" width="9" height="32"/><rect x="97" y="0" width="9" height="32"/></g><g stroke="#cfcfcf" stroke-width="1.5"><line x1="17" y1="32" x2="17" y2="56"/><line x1="34" y1="32" x2="34" y2="56"/><line x1="51" y1="0" x2="51" y2="56"/><line x1="68" y1="32" x2="68" y2="56"/><line x1="85" y1="32" x2="85" y2="56"/><line x1="102" y1="32" x2="102" y2="56"/></g></svg></div>
+  <div id="aBk">体験レッスンを申し込む<small>30分 ¥1,000 ・ 2日以内にお返事</small></div>
+  <div class="cd" id="aPr"><h6>月謝（月3回・税込）</h6>
+   <div class="r1"><span>30分コース</span><b>¥7,500</b></div>
+   <div class="r1"><span>45分コース</span><b>¥10,500</b></div>
+   <div class="r1"><span>入会金</span><b>¥5,500</b></div>
+  </div>
+  <div class="cd" id="aWk"><h6>空いている曜日（15〜18時）</h6>
+   <div class="wk"><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span>
+    <i class="x">×</i><i class="t">△</i><i class="o">◯</i><i class="x">×</i><i class="o">◯</i><i class="t">△</i></div>
+   <div class="lg">◯ 空きあり　△ 残りわずか　× 満席</div>
+  </div>
+  <div class="acc">駅から歩いて6分 ｜ 駐車場2台<br>見学だけでもどうぞ</div>
+ </div>
+</div>
+
+<div class="lb r" id="lr1" style="top:600px">最初の画面は<br>あいさつの長文<small>月謝も曜日も出てこない</small></div>
+<div class="lb r" id="lr2" style="top:900px">月謝は<br>いちばん下に<small>「お問い合わせください」</small></div>
+<div class="lb r" id="lr3" style="top:1180px">体験は<br>電話だけ<small>レッスン中は出られない</small></div>
+<div class="lb g" id="lg1" style="top:600px">✓ 体験の<br>ボタンが上に</div>
+<div class="lb g" id="lg2" style="top:900px">✓ 月謝は<br>表で先に</div>
+<div class="lb g" id="lg3" style="top:1180px">✓ 空いている<br>曜日が見える</div>
+<div id="fict">※「ピアノ教室 おとのは」は架空のお店です</div>
+
+<div class="panel" id="p1">
+ <div class="no"><b>01</b>月謝</div>
+ <div class="tt serif">月謝は、<em>表で先に。</em></div>
+ <div class="vis">
+  <div id="bf1"><div class="l">BEFORE</div><div class="v">月謝：お問い合わせください</div></div>
+  <div id="dn1">↓</div>
+  <div id="tb1">
+   <div class="pr"><span>30分コース<small>月3回</small></span><b>¥7,500</b></div>
+   <div class="pr"><span>45分コース<small>月3回</small></span><b>¥10,500</b></div>
+   <div class="pr"><span>入会金<small>はじめだけ</small></span><b>¥5,500</b></div>
+  </div>
+  <div class="cap" style="top:690px">※架空のお店・架空の料金です（税込）</div>
+ </div>
+ <ul><li><b>回数と1回の時間</b>まで書く</li><li>発表会費など、<b>年に1回の費用</b>も</li></ul>
+</div>
+
+<div class="panel" id="p2">
+ <div class="no"><b>02</b>曜日</div>
+ <div class="tt serif">空いている曜日を、<em>見せる。</em></div>
+ <div class="vis">
+  <div id="wk2"><div class="hd">12月の空き（例）</div>
+   <div class="gr" id="gr2">
+    <div class="tm"></div><div class="dh">月</div><div class="dh">火</div><div class="dh">水</div><div class="dh">木</div><div class="dh">金</div><div class="dh">土</div>
+    <div class="tm">15時</div><div class="x">×</div><div class="o">◯</div><div class="o">◯</div><div class="x">×</div><div class="t">△</div><div class="x">×</div>
+    <div class="tm">16時</div><div class="x">×</div><div class="x">×</div><div class="o">◯</div><div class="x">×</div><div class="o">◯</div><div class="t">△</div>
+    <div class="tm">17時</div><div class="t">△</div><div class="x">×</div><div class="o">◯</div><div class="x">×</div><div class="x">×</div><div class="o">◯</div>
+   </div>
+  </div>
+  <div id="col"></div>
+  <div id="bub"><span>水曜なら、通えそう</span></div>
+  <div id="lgd2">◯ 空きあり　△ 残りわずか　× 満席</div>
+ </div>
+ <ul><li>習い事は、<b>曜日が合うか</b>で決まる</li><li>空きが変わったら、<b>書き換える</b></li></ul>
+</div>
+
+<div class="panel" id="p3">
+ <div class="no"><b>03</b>体験</div>
+ <div class="tt serif">体験の申込みは、<em>上に。</em></div>
+ <div class="vis">
+  <div id="ap">
+   <div class="bt" id="apb">体験レッスンを申し込む<small>30分 ¥1,000</small><div id="ring"></div></div>
+   <div class="fd"><span>年齢・学年</span><b>小学2年生</b></div>
+   <div class="fd"><span>通いたい曜日</span><b>水曜</b></div>
+   <div class="fd"><span>連絡先</span><b>メール</b></div>
+  </div>
+  <div id="done">✓ 送りました<small>2日以内にお返事します</small></div>
+  <div id="bf3">BEFORE：<s>体験はお電話のみ（レッスン中は出られません）</s></div>
+ </div>
+ <ul><li>レッスン中でも<b>受け付けられる</b>形に</li><li>聞くのは<b>3つだけ</b>（年齢・曜日・連絡先）</li></ul>
+</div>
+
+<div id="offer">
+ <div class="a serif">この作り直し、<br><em>ICHIMAI. なら</em></div>
+ <div class="p serif"><span class="y">¥</span>49,800<small>〜</small></div>
+ <div class="rows">
+  <div class="row"><div class="n">梅<small>はじめの一枚</small></div><div class="d">1ページ・申込みボタン<br>約2週間</div><div class="v">¥49,800</div></div>
+  <div class="row z"><div class="n">初期費用<br>0円プラン</div><div class="d">梅の制作＋保守を月額で<br>（最低24か月）</div><div class="v">月¥9,800</div></div>
+  <div class="row"><div class="n">保守<small>ライト</small></div><div class="d">月1回の更新・サーバー代込み<br>毎月の成果レポート</div><div class="v">月¥3,980</div></div>
+ </div>
+ <div class="tax">表示はすべて税込</div>
+</div>
+
+<div id="end">
+ <div class="sv">保存して、自分のページと見比べる</div>
+ <div class="tag serif">聞かれる前に、<br>ページに書いておく。</div>
+ <div class="rule"></div>
+ <div class="p">スマホで伝わるホームページ制作<br>公開後の更新も、まるごとお任せ</div>
+ <div class="cta">ご相談はプロフィール／DMから</div>
+ <div class="fic">※登場するお店・料金は架空です</div>
+ <div class="logo">ICHIMAI.</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>{x=cl(x);return 1-Math.pow(1-x,3)};
+const prog=(t,s,d)=>ease((t-s)/d);
+const out=(t,s,d)=>1-ease((t-s)/d);
+function show(el,p,dy=36,sc=false){el.style.opacity=p;el.style.transform=sc?`scale(${.6+.4*p})`:`translateY(${(1-p)*dy}px)`}
+function showX(el,p,dx=30){el.style.opacity=p;el.style.transform=`translateX(${(1-p)*dx}px)`}
+const T={lr:0.6,h0e:2.9,h1:3.05,sw:3.2,lg:3.7,p1:5.6,p2:9.6,p3:13.6,of:17.6,end:21.8};
+function panel(id,s,e,t){const p=$(id);const v=t>=s&&t<e;p.style.display=v?'block':'none';if(!v)return;
+ p.style.opacity=prog(t,s,.35);
+ [...p.querySelectorAll('.no,.tt,.vis,li')].forEach((c,i)=>show(c,prog(t,s+.1+i*.28,.45),30));}
+let laid=false;
+window.render=function(t){
+ if(!laid){ $('p2').style.display='block';
+  const vr=document.querySelector('#p2 .vis').getBoundingClientRect(); const cells=[...document.querySelectorAll('#gr2 > div')];
+  const top=cells[3].getBoundingClientRect(), bot=cells[cells.length-4].getBoundingClientRect();
+  const C=$('col'); C.style.left=(top.left-vr.left-8)+'px'; C.style.top=(top.top-vr.top-8)+'px'; C.style.height=(bot.bottom-top.top+16)+'px'; C.style.width=(top.width+16)+'px';
+  $('p2').style.display='none'; laid=true; }
+ const s0=1.015-0.015*prog(t,0,1.2); $('ph').style.transform=`scale(${s0})`;
+ // hook labels
+ ['lr1','lr2','lr3'].forEach((k,i)=>showX($(k),Math.min(prog(t,T.lr+i*.35,.3),out(t,T.sw,.3))));
+ $('hlA').style.opacity=Math.min(prog(t,T.lr+.35,.25),out(t,T.sw,.3));
+ show($('h0'),out(t,T.h0e,.25),20);
+ show($('h1'),prog(t,T.h1,.35));
+ $('sB').style.opacity=prog(t,T.sw,.45);
+ ['lg1','lg2','lg3'].forEach((k,i)=>showX($(k),prog(t,T.lg+i*.3,.35)));
+ panel('p1',T.p1,T.p2,t); panel('p2',T.p2,T.p3,t); panel('p3',T.p3,T.of,t);
+ // tip1
+ const st=prog(t,T.p1+1.1,.3); $('bf1').querySelector('.v').style.textDecorationColor=`rgba(181,69,47,${st})`;
+ show($('dn1'),prog(t,T.p1+1.4,.3),10);
+ document.querySelectorAll('#tb1 .pr').forEach((m,i)=>show(m,prog(t,T.p1+1.6+i*.32,.4),24));
+ // tip2
+ $('col').style.opacity=prog(t,T.p2+1.5,.35);
+ show($('bub'),prog(t,T.p2+1.9,.4),16);
+ // tip3
+ const tap=prog(t,T.p3+1.3,.35);
+ $('ring').style.opacity=Math.min(tap,out(t,T.p3+1.9,.3)); $('ring').style.transform=`scale(${1.3-.3*tap})`;
+ document.querySelectorAll('#ap .fd').forEach((m,i)=>show(m,prog(t,T.p3+1.7+i*.3,.35),16));
+ show($('done'),prog(t,T.p3+2.8,.4),20);
+ show($('bf3'),prog(t,T.p3+3.1,.4),12);
+ // offer
+ const op=prog(t,T.of,.4); $('offer').style.display=(t<T.of||t>=T.end)?'none':'flex'; $('offer').style.opacity=op;
+ [...$('offer').querySelectorAll('.a,.p,.row,.tax')].forEach((c,i)=>show(c,prog(t,T.of+.1+i*.3,.45),30));
+ const e=prog(t,T.end,.5); $('end').style.opacity=e; $('end').style.display=t<T.end?'none':'flex';
+ [...$('end').children].forEach((c,i)=>show(c,prog(t,T.end+.15+i*.18,.45),28));
+};
+render(0);
+</script>
+</body></html>
