@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:"Noto Sans CJK JP";color:#1F1D1A;background:#F3EFE8}
+.serif{font-family:"Noto Serif CJK JP"}
+.c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.k{font-size:34px;letter-spacing:.24em;color:#8A8276}
+.q{font-size:96px;font-weight:700;line-height:1.32;margin-top:30px}
+.q em{font-style:normal;color:#2F5A45}
+.card{width:600px;margin-top:50px;background:#FFFDF9;border-radius:36px;padding:34px 38px 30px;text-align:left;box-shadow:0 20px 50px rgba(60,40,20,.10)}
+.card .tp{display:flex;justify-content:space-between;align-items:center}
+.card .lab{font-size:18px;letter-spacing:.28em;color:#8A8276}
+.card .lg{font-family:"Noto Serif CJK JP";font-size:26px;font-weight:700}.card .lg span{color:#D2643C}
+.card h3{font-family:"Noto Serif CJK JP";font-size:40px;font-weight:700;margin-top:10px}
+.card .sh{font-size:19px;color:#6B645A}
+.kp{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:20px}
+.kp div{background:#F3EFE8;border-radius:18px;padding:14px 14px}
+.kp span{display:block;font-size:16px;color:#6B645A;white-space:nowrap}
+.kp b{font-size:42px;white-space:nowrap}.kp b small{font-size:18px;margin-left:2px}
+.kp .hi{background:#2F5A45}.kp .hi span{color:#E6DED2}.kp .hi b{color:#fff}
+.ln{margin-top:18px;height:12px;border-radius:9px;background:#EDE6DA}
+.ln.s{width:70%}
+.s1{font-size:42px;line-height:1.6;font-weight:700;margin-top:50px}
+.note{font-size:30px;color:#8A8276;margin-top:20px}
+.logo{font-size:48px;font-weight:700;letter-spacing:.06em;margin-top:36px}
+.pill{display:inline-block;font-size:40px;font-weight:700;padding:24px 54px;border-radius:99px;margin-top:40px;background:#C9A98A;color:#1F1D1A}
+#story{background:#1F1D1A;color:#F3EFE8}
+#story .k{color:#C9A98A}
+#story .q em{color:#9CC3AC}
+#story .card{color:#1F1D1A}
+</style></head><body>
+<div class="c" id="cover">
+ <div class="k">ホームページの保守</div>
+ <div class="q serif">毎月1日、<br><em>こんなレポートが<br>届きます</em></div>
+ <div class="card">
+  <div class="tp"><div class="lab">MONTHLY REPORT</div><div class="lg">ICHIMAI<span>.</span></div></div>
+  <h3>11月の成果レポート</h3><div class="sh">hair salon ことり 様（※架空）</div>
+  <div class="kp"><div><span>閲覧数</span><b>1,240<small>回</small></b></div><div class="hi"><span>電話ボタン</span><b>18<small>回</small></b></div><div><span>予約ボタン</span><b>46<small>回</small></b></div></div>
+  <div class="ln"></div><div class="ln s"></div>
+ </div>
+ <div class="s1">閲覧数・押された回数・その月の更新</div>
+ <div class="note">※見本です。お店の名前・数字はすべて架空です</div>
+ <div class="logo serif">ICHIMAI.</div>
+</div>
+<div class="c" id="story" style="display:none">
+ <div class="k">NEW REEL</div>
+ <div class="s1" style="font-size:52px;margin-top:30px">ホームページの電話ボタン、</div>
+ <div class="q serif" style="font-size:92px;margin-top:6px">先月は<em>何回</em>押された？</div>
+ <div class="card" style="margin-top:60px">
+  <div class="tp"><div class="lab">MONTHLY REPORT</div><div class="lg">ICHIMAI<span>.</span></div></div>
+  <h3>11月の成果レポート</h3><div class="sh">hair salon ことり 様（※架空）</div>
+  <div class="kp"><div><span>閲覧数</span><b>1,240<small>回</small></b></div><div class="hi"><span>電話ボタン</span><b>18<small>回</small></b></div><div><span>予約ボタン</span><b>46<small>回</small></b></div></div>
+  <div class="ln"></div><div class="ln s"></div>
+ </div>
+ <div class="s1" style="font-size:40px;font-weight:500;margin-top:50px">保守プランには、毎月の成果レポートが<br>付いています。中身をリールで紹介中。</div>
+ <div class="pill">リールで公開中 ▶︎</div>
+ <div class="note" style="color:#9a9186">※見本・数字は架空です ｜ ご相談はDMからお気軽に</div>
+ <div class="logo serif" style="font-size:44px">ICHIMAI.</div>
+</div>
+<script>
+const m=new URLSearchParams(location.search).get('m')||'cover';
+document.getElementById('cover').style.display=m=='cover'?'flex':'none';
+document.getElementById('story').style.display=m=='story'?'flex':'none';
+window.render=()=>{};
+</script></body></html>

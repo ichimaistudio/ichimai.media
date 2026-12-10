@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#F3EFE8}
+body{font-family:"Noto Sans CJK JP",sans-serif;color:#1F1D1A;position:relative}
+.serif{font-family:"Noto Serif CJK JP",serif}
+#glow{position:absolute;inset:0;background:radial-gradient(80% 50% at 40% 50%,rgba(255,255,255,.75),rgba(255,255,255,0))}
+#kick{position:absolute;left:0;right:0;top:140px;text-align:center;font-size:30px;letter-spacing:.16em;color:#8A8276;font-weight:500}
+#kick b{color:#2F5A45;font-weight:600}
+#hl{position:absolute;left:30px;right:30px;top:206px;height:300px}
+.h{position:absolute;left:0;right:0;text-align:center;font-weight:700;line-height:1.38}
+.h .sm{font-size:60px}
+.h .big{font-size:104px;white-space:nowrap}
+.h em{font-style:normal;color:#2F5A45}
+.h .r{color:#B5452F}
+/* phone */
+#ph{position:absolute;left:80px;top:540px;width:480px;height:930px;border-radius:64px;background:#1A1816;padding:15px;box-shadow:0 30px 60px rgba(40,30,20,.20)}
+.scr{position:absolute;inset:15px;border-radius:50px;overflow:hidden;background:#FFFDF9}
+.rp{position:absolute;left:0;right:0;top:0;padding:110px 24px 0}
+.rp .tp{display:flex;justify-content:space-between;align-items:center}
+.rp .lab{font-size:15px;letter-spacing:.28em;color:#8A8276}
+.rp .lg{font-family:"Noto Serif CJK JP";font-size:22px;font-weight:700}
+.rp .lg span{color:#D2643C}
+.rp h3{font-family:"Noto Serif CJK JP";font-size:38px;font-weight:700;margin-top:14px}
+.rp .sh{font-size:17px;color:#6B645A;margin-top:2px}
+.rp .kp{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:22px}
+.rp .k{background:#F3EFE8;border-radius:16px;padding:14px 10px 12px;position:relative}
+.rp .k .t{font-size:14px;color:#6B645A;white-space:nowrap}
+.rp .k .n{font-size:36px;font-weight:700;margin-top:2px;white-space:nowrap}
+.rp .k .n small{font-size:15px;font-weight:500;margin-left:2px}
+.rp .k .d{font-size:12.5px;color:#2F5A45}
+.rp .se{font-size:18px;font-weight:700;color:#2F5A45;letter-spacing:.08em;margin-top:30px;margin-bottom:6px}
+.rp .rk div{display:flex;justify-content:space-between;font-size:19px;padding:11px 0;border-bottom:1px solid #E6DED2}
+.rp .rk b{color:#8A8276;font-weight:500;margin-right:10px}
+.rp .up div{font-size:17.5px;line-height:1.45;padding:7px 0 7px 26px;position:relative}
+.rp .up div:before{content:"";position:absolute;left:2px;top:14px;width:11px;height:6px;border-left:3px solid #2F5A45;border-bottom:3px solid #2F5A45;transform:rotate(-45deg)}
+.rp .ft{margin-top:22px;font-size:14px;color:#8A8276}
+#ring{position:absolute;border:4px solid #B5452F;border-radius:18px;opacity:0}
+/* notification */
+#nt{position:absolute;left:14px;right:14px;top:16px;background:rgba(255,255,255,.96);border-radius:22px;padding:12px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 24px rgba(40,30,20,.18);z-index:3}
+#nt i{width:44px;height:44px;border-radius:12px;background:#1F1D1A;color:#F3EFE8;font-style:normal;font-family:"Noto Serif CJK JP";font-weight:700;font-size:22px;display:flex;align-items:center;justify-content:center;flex:none}
+#nt div{font-size:14px;line-height:1.4;color:#1F1D1A}
+#nt div small{display:block;font-size:12px;color:#8A8276}
+/* side labels */
+.lb{position:absolute;left:600px;width:420px;font-size:34px;font-weight:700;line-height:1.35;padding:16px 0 16px 26px;opacity:0}
+.lb.w{border-left:8px solid #C9A98A;color:#1F1D1A}
+.lb.w.r{border-left-color:#B5452F}
+.lb.w big{display:block;font-size:76px;line-height:1.15;font-weight:700}
+.lb.w big small{font-size:34px;margin-left:4px}
+.lb.w.r big{color:#B5452F}
+.lb.g{border-left:8px solid #2F5A45;color:#2F5A45;font-size:40px;line-height:1.4}
+#fict{position:absolute;left:0;right:0;top:1530px;text-align:center;font-size:28px;color:#8A8276}
+/* panels */
+.panel{position:absolute;inset:0;background:#F3EFE8;display:none;z-index:5}
+.panel .no{position:absolute;left:0;right:0;top:170px;text-align:center;font-size:32px;letter-spacing:.3em;color:#8A8276;font-weight:500}
+.panel .no b{display:inline-block;background:#2F5A45;color:#F3EFE8;font-weight:700;letter-spacing:.1em;padding:6px 22px;border-radius:999px;margin-right:18px}
+.panel .tt{position:absolute;left:0;right:0;top:244px;text-align:center;font-size:76px;white-space:nowrap;font-weight:700;line-height:1.3}
+.panel .tt em{font-style:normal;color:#2F5A45}
+.panel .vis{position:absolute;left:140px;top:470px;width:800px;height:760px;border-radius:44px;background:#fff;overflow:hidden;box-shadow:0 20px 50px rgba(80,60,40,.10)}
+.panel ul{position:absolute;left:130px;right:110px;top:1270px;list-style:none}
+.panel li{font-size:40px;line-height:1.5;padding:20px 0 20px 62px;position:relative;border-bottom:2px solid #E4DCD0;font-weight:500}
+.panel li:last-child{border:none}
+.panel li::before{content:"";position:absolute;left:8px;top:38px;width:26px;height:26px;border-radius:50%;background:#C9A98A}
+.panel li b{color:#2F5A45}
+.cap{position:absolute;left:0;right:0;text-align:center;font-size:26px;color:#8A8276}
+/* p1 numbers */
+.kc{position:absolute;left:60px;right:60px;height:170px;border-radius:28px;background:#F3EFE8;display:flex;align-items:center;justify-content:space-between;padding:0 44px}
+.kc .t{font-size:36px;font-weight:600;color:#5d554b}
+.kc .n{font-size:92px;font-weight:700;white-space:nowrap;line-height:1}
+.kc .n small{font-size:38px;margin-left:6px}
+.kc .d{font-size:26px;color:#2F5A45;text-align:right;margin-top:8px}
+.kc.hi{background:#2F5A45}.kc.hi .t{color:#E6DED2}.kc.hi .n{color:#fff}.kc.hi .d{color:#C9A98A}
+/* p2 ranking */
+#rk2{position:absolute;left:60px;right:60px;top:70px}
+#rk2 .hd{font-size:30px;letter-spacing:.12em;color:#8A8276;margin-bottom:26px}
+.bar{margin-bottom:40px}
+.bar .tl{display:flex;justify-content:space-between;font-size:36px;font-weight:600;margin-bottom:14px}
+.bar .tl b{color:#8A8276;font-weight:500;margin-right:16px}
+.bar .tl span:last-child{color:#2F5A45;font-weight:700}
+.bar .tr{height:34px;border-radius:999px;background:#F3EFE8;overflow:hidden}
+.bar .tr i{display:block;height:100%;border-radius:999px;background:#C9A98A;width:0}
+.bar.a .tr i{background:#2F5A45}
+/* p3 updates */
+#up3{position:absolute;left:60px;right:60px;top:70px}
+#up3 .hd{font-size:30px;letter-spacing:.12em;color:#8A8276;margin-bottom:20px}
+.ui{display:flex;gap:26px;align-items:flex-start;padding:28px 0;border-bottom:2px solid #EEE8DF}
+.ui:last-child{border:none}
+.ui .ck{flex:none;width:58px;height:58px;border-radius:50%;background:#2F5A45;position:relative;margin-top:4px}
+.ui .ck:after{content:"";position:absolute;left:17px;top:17px;width:22px;height:12px;border-left:5px solid #fff;border-bottom:5px solid #fff;transform:rotate(-45deg)}
+.ui .tx{font-size:36px;font-weight:600;line-height:1.45}
+.ui .tx small{display:inline-block;font-size:24px;font-weight:600;color:#A07850;background:#F3EBDD;border-radius:999px;padding:4px 16px;margin-top:8px}
+/* offer */
+#offer{position:absolute;inset:0;background:#F3EFE8;display:none;flex-direction:column;align-items:center;padding-top:330px;z-index:7}
+#offer .a{font-size:78px;font-weight:700;line-height:1.35;text-align:center}
+#offer .a em{font-style:normal;color:#2F5A45}
+#offer .rows{margin-top:90px;width:940px}
+.row{display:flex;align-items:center;background:#fff;border-radius:26px;padding:36px 28px;margin-bottom:26px;box-shadow:0 8px 22px rgba(80,60,40,.06)}
+.row .n{width:250px;font-size:38px;font-weight:700;white-space:nowrap}
+.row .d{flex:1;font-size:26px;color:#5d554b;line-height:1.5}
+.row .v{font-size:44px;font-weight:700;color:#2F5A45;white-space:nowrap;text-align:right}
+.row .v small{font-size:28px}
+#offer .tax{font-size:28px;color:#8A8276;margin-top:20px;text-align:center;line-height:1.6}
+/* end */
+#end{position:absolute;inset:0;background:#1F1D1A;color:#F3EFE8;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-bottom:120px;z-index:8}
+#end .sv{font-size:36px;letter-spacing:.12em;color:#C9A98A;border:2px solid #C9A98A;border-radius:999px;padding:14px 40px}
+#end .tag{font-size:76px;margin-top:56px;line-height:1.5;font-weight:700}
+#end .rule{width:120px;height:3px;background:#C9A98A;margin:56px auto}
+#end .p{font-size:38px;line-height:1.8;color:#E6DED2}
+#end .cta{margin-top:60px;background:#F3EFE8;color:#1F1D1A;border-radius:999px;padding:30px 70px;font-size:40px;font-weight:700}
+#end .fic{margin-top:36px;font-size:26px;color:#9a9186;letter-spacing:.04em}
+#end .logo{font-family:"Noto Serif CJK JP";font-size:76px;font-weight:700;letter-spacing:.06em;margin-top:56px}
+</style></head><body>
+<div id="glow"></div>
+<div id="kick">公開したあとのホームページ ｜ <b>※見本・架空のお店です</b></div>
+<div id="hl">
+ <div class="h serif" id="h0"><span class="sm">ホームページの電話ボタン、</span><br><span class="big">先月は<span class="r">何回</span>押された？</span></div>
+ <div class="h serif" id="h1"><span class="sm">毎月1日ごろ、</span><br><span class="big"><em>1枚で届きます。</em></span></div>
+</div>
+
+<div id="ph">
+ <div class="scr">
+  <div class="rp" id="rp">
+   <div class="tp"><div class="lab">MONTHLY REPORT</div><div class="lg">ICHIMAI<span>.</span></div></div>
+   <h3>11月の成果レポート</h3>
+   <div class="sh">hair salon ことり 様（※架空のお店）</div>
+   <div class="kp">
+    <div class="k"><div class="t">ページの閲覧数</div><div class="n">1,240<small>回</small></div><div class="d">前の月より＋180</div></div>
+    <div class="k" id="kTel"><div class="t">電話ボタン</div><div class="n">18<small>回</small></div><div class="d">前の月より＋3</div></div>
+    <div class="k"><div class="t">予約ボタン</div><div class="n">46<small>回</small></div><div class="d">前の月より＋9</div></div>
+   </div>
+   <div class="se">よく見られたページ</div>
+   <div class="rk"><div><span><b>1</b>トップページ</span><span>620回</span></div><div><span><b>2</b>メニューと料金</span><span>340回</span></div><div><span><b>3</b>アクセス・駐車場</span><span>150回</span></div></div>
+   <div class="se">今月おこなった更新</div>
+   <div class="up"><div>お知らせ「年末年始の営業について」を掲載</div><div>Googleマップの営業時間を年末年始に合わせて変更</div><div>よくある質問に「駐車場はありますか？」を追加</div></div>
+   <div class="ft">※見本です。お店の名前・数字はすべて架空です。</div>
+  </div>
+  <div id="ring"></div>
+  <div id="nt"><i>I.</i><div><small>ICHIMAI. ・ 12月1日</small>11月の成果レポートが届きました</div></div>
+ </div>
+</div>
+
+<div class="lb w" id="lw1" style="top:610px">ページの閲覧数<big>1,240<small>回</small></big></div>
+<div class="lb w r" id="lw2" style="top:880px">電話ボタン<big>18<small>回</small></big></div>
+<div class="lb w" id="lw3" style="top:1150px">予約ボタン<big>46<small>回</small></big></div>
+<div class="lb g" id="lg1" style="top:640px">✓ 見られた<br>回数</div>
+<div class="lb g" id="lg2" style="top:900px">✓ 押された<br>回数</div>
+<div class="lb g" id="lg3" style="top:1160px">✓ その月の<br>更新</div>
+<div id="fict">※見本です。お店の名前・数字はすべて架空です</div>
+
+<div class="panel" id="p1">
+ <div class="no"><b>01</b>数字</div>
+ <div class="tt serif">押された回数が、<em>わかる。</em></div>
+ <div class="vis">
+  <div class="kc" style="top:70px"><div class="t">ページの閲覧数</div><div><div class="n" data-v="1240">1,240<small>回</small></div><div class="d">前の月より ＋180</div></div></div>
+  <div class="kc hi" style="top:270px"><div class="t">電話ボタン</div><div><div class="n" data-v="18">18<small>回</small></div><div class="d">前の月より ＋3</div></div></div>
+  <div class="kc" style="top:470px"><div class="t">予約ボタン</div><div><div class="n" data-v="46">46<small>回</small></div><div class="d">前の月より ＋9</div></div></div>
+  <div class="cap" style="top:680px">※見本・数字はすべて架空です</div>
+ </div>
+ <ul><li>電話・予約ボタンが<b>押された回数</b></li><li>書くのは<b>計測した数字だけ</b></li></ul>
+</div>
+
+<div class="panel" id="p2">
+ <div class="no"><b>02</b>ページ</div>
+ <div class="tt serif">どのページが<em>見られたか。</em></div>
+ <div class="vis">
+  <div id="rk2"><div class="hd">よく見られたページ（見本）</div>
+   <div class="bar a"><div class="tl"><span><b>1</b>トップページ</span><span>620回</span></div><div class="tr"><i data-w="100"></i></div></div>
+   <div class="bar"><div class="tl"><span><b>2</b>メニューと料金</span><span>340回</span></div><div class="tr"><i data-w="55"></i></div></div>
+   <div class="bar"><div class="tl"><span><b>3</b>アクセス・駐車場</span><span>150回</span></div><div class="tr"><i data-w="24"></i></div></div>
+  </div>
+  <div class="cap" style="top:680px">※見本・数字はすべて架空です</div>
+ </div>
+ <ul><li>見られているページから<b>手を入れる</b></li><li>数字をもとにした改善提案は<b>プラス</b>で</li></ul>
+</div>
+
+<div class="panel" id="p3">
+ <div class="no"><b>03</b>更新</div>
+ <div class="tt serif">済んだ更新も、<em>書いて届く。</em></div>
+ <div class="vis">
+  <div id="up3"><div class="hd">今月おこなった更新（見本）</div>
+   <div class="ui"><div class="ck"></div><div class="tx">お知らせ「年末年始の営業について」を掲載</div></div>
+   <div class="ui"><div class="ck"></div><div class="tx">Googleマップの営業時間を変更<br><small>スタンダードから</small></div></div>
+   <div class="ui"><div class="ck"></div><div class="tx">よくある質問に「駐車場はありますか？」を追加<br><small>スタンダードから</small></div></div>
+  </div>
+ </div>
+ <ul><li>頼んだ更新が<b>済んだか</b>わかる</li><li>画面の数字は<b>見本</b>（実際はお店の実数）</li></ul>
+</div>
+
+<div id="offer">
+ <div class="a serif">成果レポートは、<br><em>全プランに付いています。</em></div>
+ <div class="rows">
+  <div class="row"><div class="n">ライト</div><div class="d">サーバー・ドメイン・SSL込み<br>月1回の更新・成果レポート</div><div class="v">月¥3,980</div></div>
+  <div class="row"><div class="n">スタンダード</div><div class="d">＋Googleマップの情報更新<br>＋「よくある質問」の整備</div><div class="v">月¥7,980</div></div>
+  <div class="row"><div class="n">プラス</div><div class="d">＋レポートをもとにした<br>毎月の改善提案・リール月2本</div><div class="v">月¥14,800</div></div>
+ </div>
+ <div class="tax">表示はすべて税込</div>
+</div>
+
+<div id="end">
+ <div class="sv">保存して、あとで見返す</div>
+ <div class="tag serif">作ったあとも、<br>数字で見える。</div>
+ <div class="rule"></div>
+ <div class="p">スマホで伝わるホームページ制作<br>公開後の更新も、まるごとお任せ</div>
+ <div class="cta">ご相談はプロフィール／DMから</div>
+ <div class="fic">※レポートは見本です。お店の名前・数字はすべて架空です</div>
+ <div class="logo">ICHIMAI.</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>{x=cl(x);return 1-Math.pow(1-x,3)};
+const prog=(t,s,d)=>ease((t-s)/d);
+const out=(t,s,d)=>1-ease((t-s)/d);
+function show(el,p,dy=36){el.style.opacity=p;el.style.transform=`translateY(${(1-p)*dy}px)`}
+function showX(el,p,dx=30){el.style.opacity=p;el.style.transform=`translateX(${(1-p)*dx}px)`}
+const T={nt:0.15,lw:0.55,h0e:2.9,h1:3.05,lg:3.4,p1:5.6,p2:9.6,p3:13.6,of:17.6,end:21.8};
+function panel(id,s,e,t){const p=$(id);const v=t>=s&&t<e;p.style.display=v?'block':'none';if(!v)return;
+ p.style.opacity=prog(t,s,.35);
+ [...p.querySelectorAll('.no,.tt,.vis,li')].forEach((c,i)=>show(c,prog(t,s+.1+i*.28,.45),30));}
+let laid=false;
+const fmt=n=>n.toLocaleString('ja-JP');
+window.render=function(t){
+ if(!laid){const sr=document.querySelector('.scr').getBoundingClientRect(), k=$('kTel').getBoundingClientRect(), R=$('ring');
+  R.style.left=(k.left-sr.left-6)+'px';R.style.top=(k.top-sr.top-6)+'px';R.style.width=(k.width+12)+'px';R.style.height=(k.height+12)+'px';laid=true;}
+ const s0=1.015-0.015*prog(t,0,1.2); $('ph').style.transform=`scale(${s0})`;
+ // notification slides in then fades
+ const np=prog(t,T.nt,.35); $('nt').style.transform=`translateY(${(1-np)*-120}px)`; $('nt').style.opacity=Math.min(np,out(t,2.4,.4));
+ // hook labels
+ ['lw1','lw2','lw3'].forEach((k,i)=>showX($(k),Math.min(prog(t,T.lw+i*.35,.3),out(t,T.h1,.3))));
+ $('ring').style.opacity=Math.min(prog(t,T.lw+.35,.25),out(t,T.h1,.3));
+ show($('h0'),out(t,T.h0e,.25),20);
+ show($('h1'),prog(t,T.h1,.35));
+ ['lg1','lg2','lg3'].forEach((k,i)=>showX($(k),prog(t,T.lg+i*.3,.35)));
+ panel('p1',T.p1,T.p2,t); panel('p2',T.p2,T.p3,t); panel('p3',T.p3,T.of,t);
+ // p1 count up
+ document.querySelectorAll('#p1 .kc').forEach((c,i)=>{const p=prog(t,T.p1+1.0+i*.3,.5);show(c,p,24);
+  const n=c.querySelector('.n'),v=+n.dataset.v,cp=prog(t,T.p1+1.0+i*.3,1.1);n.firstChild.nodeValue=fmt(Math.round(v*cp));});
+ // p2 bars
+ document.querySelectorAll('#rk2 .bar').forEach((b,i)=>{show(b,prog(t,T.p2+1.0+i*.3,.4),20);const w=+b.querySelector('i').dataset.w;b.querySelector('i').style.width=(w*prog(t,T.p2+1.2+i*.3,.8))+'%';});
+ // p3 checks
+ document.querySelectorAll('#up3 .ui').forEach((u,i)=>showX(u,prog(t,T.p3+1.0+i*.45,.4),24));
+ // offer
+ const op=prog(t,T.of,.4); $('offer').style.display=(t<T.of||t>=T.end)?'none':'flex'; $('offer').style.opacity=op;
+ [...$('offer').querySelectorAll('.a,.row,.tax')].forEach((c,i)=>show(c,prog(t,T.of+.1+i*.3,.45),30));
+ const e=prog(t,T.end,.5); $('end').style.opacity=e; $('end').style.display=t<T.end?'none':'flex';
+ [...$('end').children].forEach((c,i)=>show(c,prog(t,T.end+.15+i*.18,.45),28));
+};
+render(0);
+</script>
+</body></html>
