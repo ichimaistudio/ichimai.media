@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:"Noto Sans CJK JP";color:#1F1D1A;background:#F3EFE8}
+.serif{font-family:"Noto Serif CJK JP"}
+.c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.k{font-size:34px;letter-spacing:.24em;color:#8A8276}
+.q{font-size:104px;font-weight:700;line-height:1.32;margin-top:30px}
+.q em{font-style:normal;color:#B5452F}
+.tel{position:relative;margin-top:64px;width:660px;height:150px;border-radius:20px;background:linear-gradient(90deg,#5B3A26,#7A5236);display:flex;align-items:center;justify-content:center;gap:22px;color:#F6E7CF;box-shadow:0 20px 50px rgba(60,40,20,.14)}
+.tel .t{font-family:"Noto Serif CJK JP";font-size:34px;border:3px solid #F6E7CF;border-radius:8px;padding:0 12px;font-weight:700}
+.tel .n{font-family:"Noto Serif CJK JP";font-size:60px;font-weight:700}
+.tel .ring{position:absolute;right:120px;top:50%;width:120px;height:120px;margin-top:-60px;border-radius:50%;border:7px solid #B5452F}
+.tel .x{position:absolute;right:-26px;top:-30px;width:76px;height:76px;border-radius:50%;background:#B5452F;color:#fff;font-size:46px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.s1{font-size:44px;line-height:1.6;font-weight:700;margin-top:60px}
+.s1 em{font-style:normal;color:#2F5A45}
+.note{font-size:30px;color:#8A8276;margin-top:20px}
+.logo{font-size:48px;font-weight:700;letter-spacing:.06em;margin-top:36px}
+.pill{display:inline-block;font-size:40px;font-weight:700;padding:24px 54px;border-radius:99px;margin-top:40px;background:#C9A98A;color:#1F1D1A}
+#story{background:#1F1D1A;color:#F3EFE8}
+#story .k{color:#C9A98A}
+#story .q em{color:#E08A72}
+#story .s1 em{color:#9CC3AC}
+</style></head><body>
+<div class="c" id="cover">
+ <div class="k">ホームページの小ワザ</div>
+ <div class="q serif">その電話番号、<br><em>押したら<br>かかりますか？</em></div>
+ <div class="tel"><span class="t">TEL</span><span class="n">042-000-0000</span><div class="ring"></div><div class="x">×</div></div>
+ <div class="s1">直すのは、<em>3つだけ</em></div>
+ <div class="note">※架空のお店・架空の番号です</div>
+ <div class="logo serif">ICHIMAI.</div>
+</div>
+<div class="c" id="story" style="display:none">
+ <div class="k">NEW REEL</div>
+ <div class="s1" style="font-size:52px;margin-top:30px;font-weight:500">お店のホームページの電話番号。</div>
+ <div class="q serif" style="font-size:100px;margin-top:6px"><em>押しても、</em><br>かからない？</div>
+ <div class="tel"><span class="t">TEL</span><span class="n">042-000-0000</span><div class="ring"></div><div class="x">×</div></div>
+ <div class="s1" style="font-size:40px;font-weight:500;margin-top:70px">番号が「画像」だと、押してもかかりません。<br>直すのは<em>3つだけ</em>。リールで紹介中。</div>
+ <div class="pill">リールで公開中 ▶︎</div>
+ <div class="note" style="color:#9a9186">※架空のお店・架空の番号です ｜ ご相談はDMからお気軽に</div>
+ <div class="logo serif" style="font-size:44px">ICHIMAI.</div>
+</div>
+<script>
+const m=new URLSearchParams(location.search).get('m')||'cover';
+document.getElementById('cover').style.display=m=='cover'?'flex':'none';
+document.getElementById('story').style.display=m=='story'?'flex':'none';
+window.render=()=>{};
+</script></body></html>

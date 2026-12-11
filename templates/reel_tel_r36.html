@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#F3EFE8}
+body{font-family:"Noto Sans CJK JP",sans-serif;color:#1F1D1A;position:relative}
+.serif{font-family:"Noto Serif CJK JP",serif}
+#glow{position:absolute;inset:0;background:radial-gradient(80% 50% at 40% 50%,rgba(255,255,255,.75),rgba(255,255,255,0))}
+#kick{position:absolute;left:0;right:0;top:140px;text-align:center;font-size:30px;letter-spacing:.16em;color:#8A8276;font-weight:500}
+#kick b{color:#2F5A45;font-weight:600}
+#hl{position:absolute;left:30px;right:30px;top:206px;height:300px}
+.h{position:absolute;left:0;right:0;text-align:center;font-weight:700;line-height:1.38}
+.h .sm{font-size:60px}
+.h .big{font-size:90px;white-space:nowrap}
+.h em{font-style:normal;color:#2F5A45}
+.h .r{color:#B5452F}
+/* phone */
+#ph{position:absolute;left:80px;top:540px;width:480px;height:930px;border-radius:64px;background:#1A1816;padding:15px;box-shadow:0 30px 60px rgba(40,30,20,.20)}
+.scr{position:absolute;inset:15px;border-radius:50px;overflow:hidden;background:#FFFDF9}
+.sp{position:absolute;left:0;right:0;top:0;padding:64px 26px 0}
+.sp .nav{display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;border-bottom:1px solid #EEE6DA}
+.sp .nm{font-family:"Noto Serif CJK JP";font-size:25px;font-weight:700;letter-spacing:.04em}
+.sp .mn{width:30px;height:18px;border-top:3px solid #1F1D1A;border-bottom:3px solid #1F1D1A;position:relative}
+.sp .mn:after{content:"";position:absolute;left:0;right:0;top:4.5px;border-top:3px solid #1F1D1A}
+.hero{margin-top:20px;height:300px;border-radius:22px;background:linear-gradient(160deg,#E9DDCB,#D8C3A5);position:relative;overflow:hidden}
+.hero .cp{position:absolute;left:24px;top:22px;font-family:"Noto Serif CJK JP";font-size:29px;font-weight:700;line-height:1.45;color:#3A2E22}
+/* soba bowl illustration */
+.bowl{position:absolute;left:50%;bottom:26px;width:250px;height:125px;margin-left:-125px;background:#3B2A20;border-radius:0 0 125px 125px}
+.bowl:before{content:"";position:absolute;left:-6px;right:-6px;top:-14px;height:28px;border-radius:50%;background:#7A5236}
+.bowl i{position:absolute;left:22px;right:22px;top:-10px;height:18px;border-radius:50%;background:repeating-linear-gradient(100deg,#C8AE86 0 5px,#B59A72 5px 9px)}
+.bowl b{position:absolute;left:150px;top:-26px;width:56px;height:20px;border-radius:50%;background:#7DA36B}
+.chop{position:absolute;right:46px;bottom:150px;width:190px;height:7px;background:#A57B52;border-radius:4px;transform:rotate(-18deg)}
+.chop.c2{bottom:136px;right:40px}
+.sp .hd{font-size:22px;font-weight:700;margin-top:30px;letter-spacing:.06em}
+.sp .tx{font-size:18px;color:#6B645A;line-height:1.7;margin-top:8px}
+#telimg{position:relative;margin-top:18px;height:96px;border-radius:12px;background:linear-gradient(90deg,#5B3A26,#7A5236);display:flex;align-items:center;justify-content:center;gap:14px;color:#F6E7CF;box-shadow:inset 0 0 0 4px rgba(255,255,255,.18)}
+#telimg .t{font-family:"Noto Serif CJK JP";font-size:22px;border:2px solid #F6E7CF;border-radius:6px;padding:0 8px;font-weight:700}
+#telimg .n{font-family:"Noto Serif CJK JP";font-size:38px;font-weight:700;letter-spacing:.03em}
+#imgtag{position:absolute;right:8px;top:6px;font-size:12px;color:rgba(246,231,207,.8);letter-spacing:.1em}
+.sp .ln{height:12px;border-radius:8px;background:#EEE6DA;margin-top:14px}
+.sp .ln.s{width:62%}
+.sp .map{margin-top:14px;height:150px;border-radius:16px;background:repeating-linear-gradient(35deg,#EDE6DA 0 14px,#F4EEE4 14px 40px)}
+.tap{position:absolute;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;border:5px solid rgba(181,69,47,.9);opacity:0;pointer-events:none}
+.fing{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(31,29,26,.28);opacity:0}
+#nope{position:absolute;left:50%;transform:translateX(-50%);top:0;background:#1F1D1A;color:#fff;font-size:20px;padding:10px 22px;border-radius:999px;white-space:nowrap;opacity:0}
+/* side labels */
+.lb{position:absolute;left:600px;width:420px;font-size:40px;font-weight:700;line-height:1.35;padding:16px 0 16px 26px;opacity:0}
+.lb.r{border-left:8px solid #B5452F;color:#B5452F}
+.lb.w{border-left:8px solid #C9A98A;color:#1F1D1A}
+.lb small{display:block;font-size:28px;font-weight:500;color:#6B645A;margin-top:6px}
+.lb.g{border-left:8px solid #2F5A45;color:#2F5A45;font-size:40px;line-height:1.4}
+#fict{position:absolute;left:0;right:0;top:1530px;text-align:center;font-size:28px;color:#8A8276}
+/* panels */
+.panel{position:absolute;inset:0;background:#F3EFE8;display:none;z-index:5}
+.panel .no{position:absolute;left:0;right:0;top:170px;text-align:center;font-size:32px;letter-spacing:.3em;color:#8A8276;font-weight:500}
+.panel .no b{display:inline-block;background:#2F5A45;color:#F3EFE8;font-weight:700;letter-spacing:.1em;padding:6px 22px;border-radius:999px;margin-right:18px}
+.panel .tt{position:absolute;left:0;right:0;top:244px;text-align:center;font-size:76px;white-space:nowrap;font-weight:700;line-height:1.3}
+.panel .tt em{font-style:normal;color:#2F5A45}
+.panel .vis{position:absolute;left:140px;top:470px;width:800px;height:760px;border-radius:44px;background:#fff;overflow:hidden;box-shadow:0 20px 50px rgba(80,60,40,.10)}
+.panel ul{position:absolute;left:130px;right:110px;top:1270px;list-style:none}
+.panel li{font-size:40px;line-height:1.5;padding:20px 0 20px 62px;position:relative;border-bottom:2px solid #E4DCD0;font-weight:500}
+.panel li:last-child{border:none}
+.panel li::before{content:"";position:absolute;left:8px;top:38px;width:26px;height:26px;border-radius:50%;background:#C9A98A}
+.panel li b{color:#2F5A45}
+.cap{position:absolute;left:0;right:0;text-align:center;font-size:26px;color:#8A8276}
+/* p1 */
+.tbtn{position:absolute;left:90px;right:90px;height:150px;border-radius:999px;background:#2F5A45;color:#fff;display:flex;align-items:center;justify-content:center;gap:24px}
+.tbtn .ic{width:64px;height:64px;border-radius:50%;background:#F3EFE8;color:#2F5A45;font-size:26px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.tbtn .n{font-size:52px;font-weight:700;letter-spacing:.03em}
+#sheet{position:absolute;left:30px;right:30px;bottom:30px;border-radius:30px;background:#F3EFE8;padding:30px 0 20px;text-align:center}
+#sheet .q{font-size:30px;color:#6B645A}
+#sheet .n{font-size:56px;font-weight:700;margin-top:4px}
+#sheet .a{margin:22px 30px 0;border-radius:20px;background:#2F5A45;color:#fff;font-size:38px;font-weight:700;padding:20px 0}
+#sheet .c{font-size:32px;color:#8A8276;margin-top:14px}
+/* p2 mini phone */
+#mp{position:absolute;left:220px;top:50px;width:360px;height:660px;border-radius:50px;background:#1A1816;padding:12px}
+#mp .s{position:absolute;inset:12px;border-radius:40px;overflow:hidden;background:#FFFDF9}
+#mp .cn{position:absolute;left:22px;right:22px;top:40px}
+#mp .cn .blk{border-radius:16px;background:#EEE6DA;margin-bottom:18px}
+#mp .cn .tl{height:14px;border-radius:7px;background:#E6DED2;margin-bottom:12px}
+#mp .bar{position:absolute;left:0;right:0;bottom:0;height:110px;background:#FFFDF9;border-top:1px solid #E6DED2;display:flex;gap:12px;padding:18px 16px 22px}
+#mp .bar div{flex:1;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:27px;font-weight:700}
+#mp .bar .a{background:#2F5A45;color:#fff;flex:1.4}
+#mp .bar .b{border:3px solid #2F5A45;color:#2F5A45}
+#pin{position:absolute;left:600px;top:540px;font-size:28px;font-weight:700;color:#2F5A45;line-height:1.4}
+/* p3 */
+#hours{position:absolute;left:70px;right:70px;top:80px}
+#hours .tbtn{position:relative;left:auto;right:auto;height:140px}
+#hours .tm{margin-top:34px;border-radius:26px;background:#F3EFE8;padding:30px 36px}
+#hours .tm .l{font-size:28px;color:#8A8276;letter-spacing:.1em}
+#hours .tm .v{font-size:40px;font-weight:700;margin-top:6px;white-space:nowrap}
+#hours .tm .v + .l{margin-top:22px}
+/* check */
+#chk{position:absolute;inset:0;background:#F3EFE8;display:none;flex-direction:column;align-items:center;padding-top:300px;z-index:6}
+#chk .s{font-size:46px;font-weight:600;color:#5d554b}
+#chk .a{font-size:84px;font-weight:700;line-height:1.35;text-align:center;margin-top:14px}
+#chk .a em{font-style:normal;color:#2F5A45}
+#chk .list{margin-top:90px;width:900px}
+.ci{display:flex;align-items:center;gap:30px;background:#fff;border-radius:26px;padding:38px 36px;margin-bottom:26px;box-shadow:0 8px 22px rgba(80,60,40,.06);font-size:42px;font-weight:600}
+.ci .bx{flex:none;width:58px;height:58px;border-radius:12px;border:5px solid #2F5A45;position:relative}
+.ci .bx i{position:absolute;left:12px;top:6px;width:24px;height:36px;border-right:7px solid #2F5A45;border-bottom:7px solid #2F5A45;transform:rotate(40deg) scale(0);transform-origin:50% 60%}
+#chk .sv{font-size:34px;color:#8A8276;margin-top:40px}
+/* end */
+#end{position:absolute;inset:0;background:#1F1D1A;color:#F3EFE8;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-bottom:120px;z-index:8}
+#end .sv{font-size:36px;letter-spacing:.12em;color:#C9A98A;border:2px solid #C9A98A;border-radius:999px;padding:14px 40px}
+#end .tag{font-size:84px;margin-top:56px;line-height:1.5;font-weight:700}
+#end .rule{width:120px;height:3px;background:#C9A98A;margin:56px auto}
+#end .p{font-size:38px;line-height:1.8;color:#E6DED2}
+#end .cta{margin-top:60px;background:#F3EFE8;color:#1F1D1A;border-radius:999px;padding:30px 70px;font-size:40px;font-weight:700}
+#end .fic{margin-top:36px;font-size:26px;color:#9a9186;letter-spacing:.04em}
+#end .logo{font-family:"Noto Serif CJK JP";font-size:76px;font-weight:700;letter-spacing:.06em;margin-top:56px}
+</style></head><body>
+<div id="glow"></div>
+<div id="kick">スマホで見るホームページ ｜ <b>※架空のお店です</b></div>
+<div id="hl">
+ <div class="h serif" id="h0"><span class="sm">お店のホームページの電話番号。</span><br><span class="big"><span class="r">押しても、</span>かからない。</span></div>
+ <div class="h serif" id="h1"><span class="sm">番号が「画像」だと、押せません。</span><br><span class="big">直すのは、<em>3つだけ。</em></span></div>
+</div>
+
+<div id="ph">
+ <div class="scr">
+  <div class="sp">
+   <div class="nav"><div class="nm">手打ちそば やまぶき</div><div class="mn"></div></div>
+   <div class="hero"><div class="cp">季節のそばと、<br>揚げたての天ぷら。</div><div class="chop"></div><div class="chop c2"></div><div class="bowl"><i></i><b></b></div></div>
+   <div class="hd">ご予約・お問い合わせ</div>
+   <div class="tx">ご予約はお電話で承ります。</div>
+   <div id="telimg"><span id="imgtag">画像</span><span class="t">TEL</span><span class="n">042-000-0000</span></div>
+   <div class="ln" style="margin-top:70px"></div><div class="ln s"></div>
+   <div class="hd" style="margin-top:34px">アクセス</div>
+   <div class="map"></div>
+  </div>
+  <div class="fing" id="f1"></div><div class="tap" id="t1"></div>
+  <div id="nope">……何も起きない</div>
+ </div>
+</div>
+
+<div class="lb r" id="lr1" style="top:700px">番号が「画像」<small>見た目は電話番号</small></div>
+<div class="lb r" id="lr2" style="top:960px">押しても<br>反応なし<small>メモして打ち直し</small></div>
+<div class="lb g" id="lg1" style="top:640px">① 押せる<br>番号に</div>
+<div class="lb g" id="lg2" style="top:900px">② ボタンは<br>画面の下に</div>
+<div class="lb g" id="lg3" style="top:1160px">③ 受付時間<br>をそばに</div>
+<div id="fict">※架空のお店です。電話番号も架空です</div>
+
+<div class="panel" id="p1">
+ <div class="no"><b>01</b>番号</div>
+ <div class="tt serif">押したら、<em>かかる番号に。</em></div>
+ <div class="vis">
+  <div class="tbtn" style="top:90px"><div class="ic">TEL</div><div class="n">042-000-0000</div></div>
+  <div class="fing" id="f2" style="left:400px;top:165px"></div><div class="tap" id="t2" style="left:400px;top:165px"></div>
+  <div id="sheet"><div class="q">この番号に電話をかけますか？</div><div class="n">042-000-0000</div><div class="a">発信</div><div class="c">キャンセル</div></div>
+ </div>
+ <ul><li>番号は画像ではなく<b>文字</b>で</li><li>押すと<b>電話アプリが開く</b>設定に</li></ul>
+</div>
+
+<div class="panel" id="p2">
+ <div class="no"><b>02</b>ボタン</div>
+ <div class="tt serif">どこまで読んでも、<em>下に。</em></div>
+ <div class="vis">
+  <div id="mp"><div class="s">
+   <div class="cn" id="cn"></div>
+   <div class="bar"><div class="a">電話する</div><div class="b">地図</div></div>
+  </div></div>
+ </div>
+ <ul><li>画面の下に<b>ずっと出ている</b>ボタン</li><li>電話の横に<b>地図</b>も並べる</li></ul>
+</div>
+
+<div class="panel" id="p3">
+ <div class="no"><b>03</b>時間</div>
+ <div class="tt serif">かけていい時間を、<em>そばに。</em></div>
+ <div class="vis">
+  <div id="hours">
+   <div class="tbtn"><div class="ic">TEL</div><div class="n">電話する</div></div>
+   <div class="tm"><div class="l">電話の受付</div><div class="v">11:00〜14:00 ／ 17:00〜20:00</div><div class="l">定休日</div><div class="v">水曜日</div></div>
+  </div>
+  <div class="cap" style="top:690px">※架空のお店の例です</div>
+ </div>
+ <ul><li>いまかけていいか、<b>押す前にわかる</b></li><li>定休日も<b>ボタンのそば</b>に</li></ul>
+</div>
+
+<div id="chk">
+ <div class="s">自分のお店のホームページ、</div>
+ <div class="a serif">いま、スマホで<br><em>押してみてください。</em></div>
+ <div class="list">
+  <div class="ci"><div class="bx"><i></i></div>番号を押すと、電話がかかる</div>
+  <div class="ci"><div class="bx"><i></i></div>画面の下に、電話のボタン</div>
+  <div class="ci"><div class="bx"><i></i></div>ボタンのそばに、受付時間</div>
+ </div>
+ <div class="sv">保存して、あとでチェック</div>
+</div>
+
+<div id="end">
+ <div class="sv">ホームページの小ワザ</div>
+ <div class="tag serif">押したら、<br>つながる。</div>
+ <div class="rule"></div>
+ <div class="p">スマホで伝わるホームページ制作<br>公開後の更新も、まるごとお任せ</div>
+ <div class="cta">ご相談はプロフィール／DMから</div>
+ <div class="fic">※架空のお店です。電話番号も架空です</div>
+ <div class="logo">ICHIMAI.</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>{x=cl(x);return 1-Math.pow(1-x,3)};
+const prog=(t,s,d)=>ease((t-s)/d);
+const out=(t,s,d)=>1-ease((t-s)/d);
+function show(el,p,dy=36){el.style.opacity=p;el.style.transform=`translateY(${(1-p)*dy}px)`}
+function showX(el,p,dx=30){el.style.opacity=p;el.style.transform=`translateX(${(1-p)*dx}px)`}
+const T={tap1:0.2,tap2:1.15,lr:0.45,h0e:2.75,h1:2.9,lg:3.25,p1:5.5,p2:9.3,p3:13.1,ck:16.9,end:20.7};
+const TAPS=[0.2,1.15];
+function tapFx(f,r,t,s){const a=(t-s);const v=a>=0&&a<.7;
+ f.style.opacity=v?Math.min(1,a/.08)*(1-cl((a-.35)/.3)):0;
+ r.style.opacity=v?(1-cl(a/.6))*.95:0; const sc=.5+cl(a/.6)*1.1; r.style.transform=`scale(${sc})`;}
+function panel(id,s,e,t){const p=$(id);const v=t>=s&&t<e;p.style.display=v?'block':'none';if(!v)return;
+ p.style.opacity=prog(t,s,.35);
+ [...p.querySelectorAll('.no,.tt,.vis,li')].forEach((c,i)=>show(c,prog(t,s+.1+i*.25,.45),30));}
+let laid=false;
+// mini phone contents
+(function(){const cn=$('cn');let h='';for(let i=0;i<5;i++){h+='<div class="blk" style="height:'+(i%2?150:200)+'px"></div><div class="tl"></div><div class="tl" style="width:70%"></div><div class="tl" style="width:85%;margin-bottom:26px"></div>';}cn.innerHTML=h;})();
+window.render=function(t){
+ if(!laid){const sr=document.querySelector('.scr').getBoundingClientRect(), k=$('telimg').getBoundingClientRect();
+  const x=(k.left-sr.left)+k.width*0.62, y=(k.top-sr.top)+k.height/2;
+  ['f1','t1'].forEach(id=>{$(id).style.left=x+'px';$(id).style.top=y+'px'});
+  $('nope').style.top=(k.bottom-sr.top+18)+'px'; laid=true;}
+ const s0=1.015-0.015*prog(t,0,1.2); $('ph').style.transform=`scale(${s0})`;
+ // two failed taps
+ let ft=-9; TAPS.forEach(s=>{if(t>=s)ft=s}); tapFx($('f1'),$('t1'),t,ft);
+ // number image shakes after each tap
+ let sh=0; TAPS.forEach(s=>{const a=t-s-.12; if(a>0&&a<.4) sh=Math.sin(a*60)*10*(1-a/.4)}); $('telimg').style.transform=`translateX(${sh}px)`;
+ const np=Math.min(prog(t,.4,.25),out(t,2.5,.3)); $('nope').style.opacity=np; $('nope').style.transform=`translateX(-50%) translateY(${(1-np)*10}px)`;
+ // hook labels
+ ['lr1','lr2'].forEach((k,i)=>showX($(k),Math.min(prog(t,T.lr+i*.55,.3),out(t,T.h1,.3))));
+ show($('h0'),out(t,T.h0e,.25),20);
+ show($('h1'),prog(t,T.h1,.35));
+ ['lg1','lg2','lg3'].forEach((k,i)=>showX($(k),prog(t,T.lg+i*.3,.35)));
+ panel('p1',T.p1,T.p2,t); panel('p2',T.p2,T.p3,t); panel('p3',T.p3,T.ck,t);
+ // p1 tap -> sheet
+ tapFx($('f2'),$('t2'),t,T.p1+1.4);
+ const sp=prog(t,T.p1+1.75,.45); $('sheet').style.transform=`translateY(${(1-sp)*420}px)`; $('sheet').style.opacity=sp>0?1:0;
+ // p2 scroll
+ const sc=ease((t-(T.p2+1.2))/2.4); $('cn').style.transform=`translateY(${-sc*820}px)`;
+ const bp=prog(t,T.p2+.9,.4); document.querySelector('#mp .bar').style.transform=`translateY(${(1-bp)*110}px)`;
+ // p3 rows
+ [...document.querySelectorAll('#hours .tm .l, #hours .tm .v')].forEach((c,i)=>show(c,prog(t,T.p3+1.0+i*.2,.4),18));
+ // check
+ const cp=prog(t,T.ck,.4); $('chk').style.display=(t<T.ck||t>=T.end)?'none':'flex'; $('chk').style.opacity=cp;
+ [...$('chk').querySelectorAll('.s,.a,.ci,.sv')].forEach((c,i)=>show(c,prog(t,T.ck+.1+i*.22,.45),30));
+ document.querySelectorAll('#chk .bx i').forEach((c,i)=>{const p=prog(t,T.ck+1.6+i*.4,.3);c.style.transform=`rotate(40deg) scale(${p})`});
+ const e=prog(t,T.end,.5); $('end').style.opacity=e; $('end').style.display=t<T.end?'none':'flex';
+ [...$('end').children].forEach((c,i)=>show(c,prog(t,T.end+.15+i*.18,.45),28));
+};
+render(0);
+</script>
+</body></html>
