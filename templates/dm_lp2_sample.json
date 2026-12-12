@@ -1,0 +1,103 @@
+{
+ "id": "joch-kanuma",
+ "name": "joch",
+ "logo": "joch",
+ "logoSub": "ヨッホ",
+ "cta": "今月の営業日",
+ "nav": [
+  "営業日",
+  "補給メニュー",
+  "アクセス"
+ ],
+ "colors": {
+  "paper": "#F3F0E8",
+  "paper2": "#E9E4D8",
+  "ink": "#171615",
+  "muted": "#5B5852",
+  "accent": "#C8401C"
+ },
+ "jpFont": "Zen Kaku Gothic New",
+ "latFont": "Archivo Black",
+ "kicker": "鹿沼市上石川の補給所",
+ "word": "AID<br>STATION",
+ "h1": "目的地に向かう途中、<br>帰り道の途中に。",
+ "lead": "jochは、エイドステーション＝補給所。ふらっと訪れて、一息つける場所です。お菓子とコーヒーで、ひと休みしていってください。",
+ "chips": [
+  [
+   "水・木・金",
+   ""
+  ],
+  [
+   "たまに土曜",
+   "dashed"
+  ],
+  [
+   "11:00 – 16:00",
+   "ink"
+  ]
+ ],
+ "motifSvg": "<svg viewBox=\"0 0 520 300\" role=\"img\" aria-label=\"行きと帰りの途中にあるjochのコース図\"><path d=\"M14 270 C 110 270, 120 170, 230 160 S 340 110, 330 70 S 400 26, 506 22\" fill=\"none\" stroke=\"#171615\" stroke-width=\"3\" stroke-dasharray=\"2 10\" stroke-linecap=\"round\"/><circle cx=\"14\" cy=\"270\" r=\"7\" fill=\"#171615\"/><text x=\"28\" y=\"294\" font-family=\"Archivo Black,sans-serif\" font-size=\"13\" fill=\"#171615\" letter-spacing=\"2\">FROM</text><circle cx=\"506\" cy=\"22\" r=\"7\" fill=\"#171615\"/><text x=\"436\" y=\"58\" font-family=\"Archivo Black,sans-serif\" font-size=\"13\" fill=\"#171615\" letter-spacing=\"2\">TO</text><circle cx=\"258\" cy=\"150\" r=\"28\" fill=\"#C8401C\"/><text x=\"258\" y=\"156\" text-anchor=\"middle\" font-family=\"Archivo Black,sans-serif\" font-size=\"14\" fill=\"#fff\">AID</text><line x1=\"258\" y1=\"122\" x2=\"258\" y2=\"70\" stroke=\"#171615\" stroke-width=\"2\"/><rect x=\"258\" y=\"52\" width=\"70\" height=\"20\" fill=\"#171615\"/><text x=\"265\" y=\"67\" font-family=\"Archivo Black,sans-serif\" font-size=\"12\" fill=\"#F3F0E8\">joch</text></svg>",
+ "badge": {
+  "top": "JOCH AID STATION",
+  "big": "1527",
+  "bottom": "鹿沼市上石川1527-6"
+ },
+ "photo": "お店の写真（Instagramの写真に差し替え）",
+ "photoCap": "PHOTO — joch, 鹿沼市上石川",
+ "photoCap2": "KM 1527",
+ "schedule": {
+  "label": "SCHEDULE",
+  "h": "開いている日を、<br>先に確かめてから。",
+  "p": "基本の営業日は水・木・金。たまに土曜も開けています。毎月の営業予定は、お店がInstagramで出しているものを、ここにそのまま載せます。",
+  "hours": "11:00 – 16:00",
+  "note": "毎月の予定はInstagramで発表",
+  "open": [
+   3,
+   4,
+   5
+  ],
+  "some": [
+   6
+  ]
+ },
+ "menu": {
+  "label": "REFUEL",
+  "h": "補給メニュー",
+  "items": [
+   [
+    "DRINK",
+    "アイスラテ",
+    "[ ¥ — ]"
+   ],
+   [
+    "SWEETS",
+    "チーズケーキ",
+    "[ ¥ — ]"
+   ],
+   [
+    "SWEETS",
+    "マフィン",
+    "[ ¥ — ]"
+   ]
+  ]
+ },
+ "access": {
+  "label": "ACCESS",
+  "h": "来る前に、2つだけ。",
+  "rules": [
+   "駐車場へは、県道6号（インター通り）側から入ってください。",
+   "お席のご予約・お取り置きはしていません。"
+  ],
+  "info": [
+   "栃木県鹿沼市上石川1527-6",
+   "水・木・金（たまに土）11:00〜16:00"
+  ],
+  "mapSvg": "<svg viewBox=\"0 0 480 300\" role=\"img\" aria-label=\"駐車場の入り方の略図：県道6号インター通り側から入る\"><rect width=\"480\" height=\"300\" fill=\"#fff\"/><rect x=\"0\" y=\"206\" width=\"480\" height=\"44\" fill=\"#E9E4D8\"/><line x1=\"0\" y1=\"228\" x2=\"480\" y2=\"228\" stroke=\"#171615\" stroke-width=\"2\" stroke-dasharray=\"14 10\"/><text x=\"14\" y=\"282\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#171615\">県道6号（インター通り）</text><rect x=\"190\" y=\"48\" width=\"150\" height=\"104\" fill=\"#171615\"/><text x=\"265\" y=\"108\" text-anchor=\"middle\" font-family=\"Archivo Black,sans-serif\" font-size=\"22\" fill=\"#F3F0E8\">joch</text><rect x=\"190\" y=\"152\" width=\"150\" height=\"54\" fill=\"none\" stroke=\"#171615\" stroke-width=\"2\" stroke-dasharray=\"4 6\"/><text x=\"265\" y=\"184\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#171615\">駐車場</text><path d=\"M265 270 L265 218\" stroke=\"#C8401C\" stroke-width=\"5\"/><path d=\"M253 228 L265 210 L277 228\" fill=\"none\" stroke=\"#C8401C\" stroke-width=\"5\"/><text x=\"284\" y=\"268\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"900\" fill=\"#C8401C\">ここから入る</text></svg>"
+ },
+ "end": {
+  "word": "SEE YOU<br>ON THE WAY.",
+  "line": "行きでも、帰りでも。ふらっと寄ってください。",
+  "b1": "今月の営業予定を見る",
+  "b2": "Instagram @joch_aidstation"
+ }
+}
