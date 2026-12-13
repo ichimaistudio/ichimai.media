@@ -57,8 +57,8 @@ def build(s):
         n += 1
         cells = ''.join(f'<div class="dh">{d}</div>' for d in DAYS)
         st = {i: 'on' for i in sc.get('open', [])}; st.update({i: 'some' for i in sc.get('some', [])})
-        cells += ''.join(f'<div class="dc {st.get(i,"off")}">{"営業" if st.get(i)=="on" else ("たまに" if st.get(i)=="some" else "")}</div>' for i in range(7))
-        legend = '<div class="lg"><span><i class="on"></i>営業日</span>' + ('<span><i class="some"></i>たまに営業</span>' if sc.get('some') else '') + '</div>'
+        cells += ''.join(f'<div class="dc {st.get(i,"off")}">{"営業" if st.get(i)=="on" else (sc.get("someCell","たまに") if st.get(i)=="some" else "")}</div>' for i in range(7))
+        legend = '<div class="lg"><span><i class="on"></i>営業日</span>' + ('<span><i class="some"></i>' + E(sc.get("someLabel","たまに営業")) + '</span>' if sc.get('some') else '') + '</div>'
         o.append(f'''<section class="alt" id="s{n}"><div class="wrap pad two">
 <div class="tx"><div class="no">0{n} — {E(sc.get("label","SCHEDULE"))}</div><h2>{sc["h"]}</h2><p>{sc["p"]}</p>{legend}</div>
 <div class="box"><div class="bh"><span class="hours">{E(sc["hours"])}</span><span class="muted">{E(sc.get("note",""))}</span></div>
