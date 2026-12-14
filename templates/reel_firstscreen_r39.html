@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#F3EFE8}
+body{font-family:"Noto Sans CJK JP",sans-serif;color:#1F1D1A;position:relative}
+.serif{font-family:"Noto Serif CJK JP",serif}
+#kick{position:absolute;left:0;right:0;top:132px;text-align:center;font-size:30px;letter-spacing:.2em;color:#8A8276;font-weight:500}
+#kick b{display:inline-block;width:56px;height:2px;background:#C9A98A;vertical-align:middle;margin:0 20px}
+#hl{position:absolute;left:30px;right:30px;top:196px;height:330px}
+.h{position:absolute;left:0;right:0;text-align:center;font-weight:700;line-height:1.36}
+.h .sm{font-size:56px}
+.h .big{font-size:88px;white-space:nowrap}
+.h em{font-style:normal;color:#2F5A45;border-bottom:8px solid #C9A98A;padding:0 4px}
+/* paper */
+#paper{position:absolute;left:50px;top:560px;width:980px;height:800px;border-radius:30px;background:#FBF8F3;
+ background-image:linear-gradient(#ECE5DA 1.5px,transparent 1.5px),linear-gradient(90deg,#ECE5DA 1.5px,transparent 1.5px);
+ background-size:40px 40px;background-position:-1px -1px;box-shadow:0 20px 44px rgba(31,29,26,.10);transform:rotate(-1deg)}
+#sk{position:absolute;left:40px;top:30px}
+#pen{position:absolute;left:0;top:0;width:0;height:0;opacity:0}
+#pen i{position:absolute;left:0;top:-14px;width:150px;height:28px;border-radius:6px;background:#2F5A45;transform-origin:0 50%;transform:rotate(-38deg)}
+#pen i:before{content:"";position:absolute;left:-30px;top:0;border-right:30px solid #C9A98A;border-top:14px solid transparent;border-bottom:14px solid transparent}
+#pen i:after{content:"";position:absolute;left:-30px;top:10px;width:9px;height:8px;border-radius:2px;background:#1F1D1A}
+#pen i b{position:absolute;right:0;top:0;width:24px;height:28px;border-radius:0 6px 6px 0;background:#C9A98A}
+.note{position:absolute;left:552px;width:380px;opacity:0}
+.note .row{display:flex;align-items:center;gap:14px}
+.note .n{flex:none;display:inline-flex;width:52px;height:52px;border-radius:50%;background:#2F5A45;color:#F3EFE8;font-family:"Noto Serif CJK JP";font-weight:700;font-size:29px;align-items:center;justify-content:center}
+.note h3{font-size:36px;font-weight:700;line-height:1.3;white-space:nowrap}
+.note p{font-size:28px;line-height:1.5;color:#6B645A;margin-top:4px;padding-left:66px}
+#lead{position:absolute;left:570px;top:118px;width:360px;font-size:36px;line-height:1.5;color:#2F5A45;font-weight:700;opacity:0}
+#fict{position:absolute;left:0;right:0;top:1410px;text-align:center;font-size:28px;color:#8A8276}
+/* panel */
+#chk{position:absolute;inset:0;background:#F3EFE8;display:none;flex-direction:column;align-items:center;padding-top:250px;z-index:6}
+#chk .s{font-size:34px;font-weight:700;color:#2F5A45;letter-spacing:.14em;border:2px solid #2F5A45;border-radius:999px;padding:10px 34px}
+#chk .a{font-size:84px;font-weight:700;line-height:1.38;text-align:center;margin-top:40px}
+#chk .a em{font-style:normal;color:#2F5A45;border-bottom:8px solid #C9A98A;padding:0 4px}
+#chk .list{margin-top:80px;width:880px}
+.ci{display:flex;align-items:center;gap:30px;background:#fff;border-radius:26px;padding:34px 38px;margin-bottom:26px;box-shadow:0 8px 22px rgba(80,60,40,.06)}
+.ci .bx{flex:none;width:58px;height:58px;border-radius:12px;border:5px solid #2F5A45;position:relative}
+.ci .bx i{position:absolute;left:12px;top:4px;width:24px;height:36px;border-right:7px solid #2F5A45;border-bottom:7px solid #2F5A45;transform:rotate(40deg) scale(0);transform-origin:50% 60%}
+.ci .t{font-size:44px;font-weight:700}
+.ci .t small{display:block;font-size:30px;font-weight:500;color:#6B645A;margin-top:4px}
+#chk .sv{font-size:34px;color:#8A8276;margin-top:36px}
+/* end */
+#end{position:absolute;inset:0;background:#1F1D1A;color:#F3EFE8;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-bottom:120px;z-index:8}
+#end .sv{font-size:34px;letter-spacing:.14em;color:#C9A98A;border:2px solid #C9A98A;border-radius:999px;padding:14px 40px}
+#end .tag{font-size:80px;margin-top:56px;line-height:1.5;font-weight:700}
+#end .rule{width:120px;height:3px;background:#C9A98A;margin:52px auto}
+#end .p{font-size:38px;line-height:1.8;color:#E6DED2}
+#end .cta{margin-top:58px;background:#F3EFE8;color:#1F1D1A;border-radius:999px;padding:30px 70px;font-size:40px;font-weight:700}
+#end .fic{margin-top:34px;font-size:26px;color:#9a9186;letter-spacing:.04em}
+#end .logo{font-family:"Noto Serif CJK JP";font-size:76px;font-weight:700;letter-spacing:.06em;margin-top:52px}
+</style></head><body>
+<div id="kick">ICHIMAI.<b></b>制作の裏側</div>
+<div id="hl">
+ <div class="h serif" id="h0"><span class="sm">ホームページを作るとき、</span><br><span class="big">最初に描くのは、</span><br><span class="big"><em>この1画面</em>。</span></div>
+ <div class="h serif" id="h1" style="top:40px"><span class="sm">スマホで開いて、すぐ見える所に</span><br><span class="big">知りたいことを<em>3つ</em>。</span></div>
+</div>
+
+<div id="paper">
+ <svg id="sk" width="520" height="740" viewBox="0 0 520 740" fill="none" stroke="#4A453E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" font-family="Noto Sans CJK JP">
+  <path class="d" data-s="-0.25" data-d="1.75" d="M52 8 C20 9 8 24 8 56 L9 684 C9 716 24 731 56 731 L384 732 C416 731 431 716 431 684 L432 56 C431 24 416 9 384 8 Z"/>
+  <path class="d" data-s="1.5" data-d=".2" d="M175 34 L265 34" stroke-width="10"/>
+  <path class="d" data-s="1.7" data-d=".3" d="M44 84 L176 84" stroke-width="9"/>
+  <path class="d" data-s="2.0" data-d=".3" d="M352 76 L394 76 M352 88 L394 88 M352 100 L394 100"/>
+  <path class="d" data-s="2.3" data-d=".7" d="M44 128 L396 127 L397 338 L43 339 Z"/>
+  <path class="d" data-s="3.0" data-d=".4" d="M44 128 L397 338 M396 127 L43 339" stroke="#C9A98A" stroke-width="3"/>
+  <g class="f" data-s="3.3"><rect x="160" y="212" width="120" height="44" rx="8" fill="#FBF8F3" stroke="none"/>
+   <text x="220" y="243" text-anchor="middle" font-size="26" fill="#9A9288" stroke="none">写真1枚</text></g>
+  <!-- 1 -->
+  <rect class="bx" data-s="3.9" x="36" y="362" width="368" height="92" rx="14" stroke="#2F5A45" stroke-width="4" stroke-dasharray="12 10"/>
+  <path class="d" data-s="4.2" data-d=".5" d="M58 392 L300 392" stroke-width="12"/>
+  <path class="d" data-s="4.6" data-d=".5" d="M58 428 L360 428" stroke-width="5" stroke="#9A9288"/>
+  <path class="d" data-l="1" data-s="5.0" data-d=".35" d="M410 400 C440 400 450 397 505 397" stroke="#C9A98A" stroke-width="3"/>
+  <!-- 2 -->
+  <rect class="bx" data-s="6.7" x="36" y="478" width="368" height="92" rx="14" stroke="#2F5A45" stroke-width="4" stroke-dasharray="12 10"/>
+  <circle class="d" data-s="7.0" data-d=".4" cx="78" cy="524" r="18" stroke-width="4"/>
+  <path class="d" data-s="7.4" data-d=".2" d="M78 512 L78 524 L88 532" stroke-width="4"/>
+  <path class="d" data-s="7.6" data-d=".5" d="M114 510 L330 510 M114 540 L260 540" stroke-width="5" stroke="#9A9288"/>
+  <path class="d" data-l="1" data-s="8.0" data-d=".35" d="M410 516 C440 516 450 513 505 513" stroke="#C9A98A" stroke-width="3"/>
+  <!-- 3 -->
+  <rect class="bx" data-s="9.5" x="36" y="604" width="368" height="104" rx="14" stroke="#2F5A45" stroke-width="4" stroke-dasharray="12 10"/>
+  <rect class="d" data-s="9.8" data-d=".5" x="54" y="622" width="160" height="68" rx="34" stroke="#2F5A45"/>
+  <rect class="fill" data-s="10.3" x="54" y="622" width="160" height="68" rx="34" fill="#2F5A45" stroke="none"/>
+  <rect class="d" data-s="10.3" data-d=".5" x="226" y="622" width="160" height="68" rx="34" stroke="#2F5A45"/>
+  <g class="f" data-s="10.5"><text x="134" y="666" text-anchor="middle" font-size="28" font-weight="700" fill="#F3EFE8" stroke="none">電話</text>
+   <text x="306" y="666" text-anchor="middle" font-size="28" font-weight="700" fill="#2F5A45" stroke="none">予約</text></g>
+  <path class="d" data-l="1" data-s="10.8" data-d=".35" d="M410 648 C440 648 450 645 505 645" stroke="#C9A98A" stroke-width="3"/>
+ </svg>
+ <div id="pen"><i><b></b></i></div>
+ <div class="note" id="n1" style="top:398px"><div class="row"><span class="n">1</span><h3>何のお店か</h3></div><p>店名と、ひとこと</p></div>
+ <div class="note" id="n2" style="top:514px"><div class="row"><span class="n">2</span><h3>いつ開いているか</h3></div><p>営業時間・定休日</p></div>
+ <div class="note" id="n3" style="top:646px"><div class="row"><span class="n">3</span><h3>どう連絡するか</h3></div><p>電話・予約のボタン</p></div>
+</div>
+<div id="fict">※図はイメージです</div>
+
+<div id="chk">
+ <div class="s">スクロールする前に</div>
+ <div class="a serif">指を動かさなくても、<br><em>3つ</em>がわかる。</div>
+ <div class="list">
+  <div class="ci"><div class="bx"><i></i></div><div class="t">何のお店か<small>店名と、ひとこと</small></div></div>
+  <div class="ci"><div class="bx"><i></i></div><div class="t">いつ開いているか<small>営業時間・定休日</small></div></div>
+  <div class="ci"><div class="bx"><i></i></div><div class="t">どう連絡するか<small>電話・予約のボタン</small></div></div>
+ </div>
+ <div class="sv">保存して、自分のお店のページで確かめる</div>
+</div>
+
+<div id="end">
+ <div class="sv">制作の裏側</div>
+ <div class="tag serif">あなたのお店の1画面、<br>一緒に描きます。</div>
+ <div class="rule"></div>
+ <div class="p">スマホで伝わるホームページ制作<br>公開後の更新も、まるごとお任せ</div>
+ <div class="cta">ご相談はプロフィール／DMから</div>
+ <div class="fic">※図はイメージです</div>
+ <div class="logo">ICHIMAI.</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>{x=cl(x);return 1-Math.pow(1-x,3)};
+const lin=(t,s,d)=>cl((t-s)/d);
+const prog=(t,s,d)=>ease((t-s)/d);
+const out=(t,s,d)=>1-ease((t-s)/d);
+function show(el,p,dy=36){el.style.opacity=p;el.style.transform=`translateY(${(1-p)*dy}px)`}
+function showX(el,p,dx=30){el.style.opacity=p;el.style.transform=`translateX(${(1-p)*dx}px)`}
+const T={h0e:3.2,h1:3.35,lead:3.5,n:[5.2,8.2,11.0],ck:12.6,end:16.2};
+const ds=[...document.querySelectorAll('#sk .d')].map(el=>{const L=el.getTotalLength();el.style.strokeDasharray=L;el.style.strokeDashoffset=L;return {el,L,s:+el.dataset.s,d:+el.dataset.d,l:!!el.dataset.l}});
+const sk=$('sk');
+window.render=function(t){
+ // strokes
+ let last=null;
+ ds.forEach(o=>{const p=lin(t,o.s,o.d);o.el.style.strokeDashoffset=o.L*(1-p); if(t>=o.s)last={o,p};});
+ document.querySelectorAll('#sk .f').forEach(g=>g.style.opacity=prog(t,+g.dataset.s,.3));
+ document.querySelectorAll('#sk .fill').forEach(g=>g.style.opacity=prog(t,+g.dataset.s,.35));
+ document.querySelectorAll('#sk .bx').forEach(g=>{const p=prog(t,+g.dataset.s,.35);g.style.opacity=p;});
+ // pen follows the latest stroke, then leaves
+ const pen=$('pen');
+ if(!last){last={o:ds[0],p:0};}
+ const pt=last.o.el.getPointAtLength(last.o.L*last.p);
+ pen.style.left=(40+pt.x)+'px';pen.style.top=(30+pt.y)+'px';
+ let po=out(t,11.3,.4); if(last.o.l) po=Math.min(po,1-cl((last.p-.5)/.4)); pen.style.opacity=po;
+ // headline
+ show($('h0'),out(t,T.h0e,.25),20);
+ show($('h1'),prog(t,T.h1,.35));
+ ['n1','n2','n3'].forEach((k,i)=>showX($(k),prog(t,T.n[i],.4)));
+ // gentle zoom of paper
+ $('paper').style.transform=`rotate(-1deg) scale(${1.0+0.012*lin(t,0,12)})`;
+ // check panel
+ const cp=prog(t,T.ck,.4); $('chk').style.display=(t<T.ck||t>=T.end)?'none':'flex'; $('chk').style.opacity=cp;
+ [...$('chk').querySelectorAll('.s,.a,.ci,.sv')].forEach((c,i)=>show(c,prog(t,T.ck+.1+i*.22,.45),30));
+ document.querySelectorAll('#chk .bx i').forEach((c,i)=>{const p=prog(t,T.ck+1.5+i*.4,.3);c.style.transform=`rotate(40deg) scale(${p})`});
+ const e=prog(t,T.end,.5); $('end').style.opacity=e; $('end').style.display=t<T.end?'none':'flex';
+ [...$('end').children].forEach((c,i)=>show(c,prog(t,T.end+.15+i*.18,.45),28));
+};
+render(0);
+</script>
+</body></html>
