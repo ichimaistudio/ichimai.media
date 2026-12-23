@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ピラティス・ヨガの型（部屋にマット・マシンが置かれて整っていく）。
+"""ピラティス・ヨガの型（スクロールで人の動きと呼吸の円が動く）。
 使い方:  python3 tpl/pilates/build.py shop.json
 shop.json の形と決まりは tpl/_engine/build.py の説明のとおり（cta を省くと「体験レッスンを予約する」）。
 """

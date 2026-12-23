@@ -1,22 +1,19 @@
 {
  "category": ["小さな宿・ゲストハウス","小さな宿・ペンション"],
  "sampleDir": "soyogi",
- "fonts": {"href": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Zen+Old+Mincho:wght@500;700&display=swap", "en": "'Cormorant Garamond',serif", "ja": "'Zen Old Mincho',serif"},
- "nav": [["宿のこと","s2"],["写真","works"],["ご予約","contact"]],
- "headerCta": "予約する",
  "ctaDefault": "空室を問い合わせる",
  "worksLabel": "写真を見る",
  "worksLabelJa": "写真",
  "worksEn": "Photos",
- "footerEn": "See you<br>soon.",
- "imageNote": "宿の写真はAIで作った模型のイメージです",
- "tplClosing": {"lead": "{{AREA}}で、ゆっくり過ごす一日を。", "body": "{{SHOP}}へのご予約・ご相談は、こちらから。"},
- "sample": {"shop": "小さな宿 そよぎ", "shopEn": "SOYOGI INN", "ogTitle": "朝から夜へ、移り変わる宿のLP", "footerBody": "ご予約・お問い合わせはお気軽にどうぞ。", "backLabel": "過ごし方を見る"},
- "steps": [
-  {"img":"dawn.jpg","alt":"朝もやの中に建つ木造の小さな宿の模型","label":"夜明け","kick":"Before Dawn","head":"WAKE TO<br>THE MIST.","lead":"朝もやの中で、目がさめる。","body":"窓をあけると、まだ静かな山の空気。目覚ましのいらない朝を過ごしてほしくて、お部屋は4つだけにしています。","bg":"#A9B8C7","ink":"#1E2430","sub":"#2F3A49","line":"rgba(30,36,48,.18)"},
-  {"img":"morning.jpg","alt":"朝の光に照らされた木造の小さな宿の模型","label":"朝","kick":"Morning","head":"SLOW<br>MORNING.","lead":"土鍋ごはんの、朝ごはん。","body":"地元の野菜と、炊きたての土鍋ごはん。縁側の光の中で、ゆっくり召し上がってください。","bg":"#E4DBCD","ink":"#2A231C","sub":"#5A4C3F","line":"rgba(42,35,28,.14)"},
-  {"img":"noon.jpg","alt":"明るい昼下がりの木造の小さな宿の模型","label":"昼下がり","kick":"Afternoon","head":"STAY<br>A WHILE.","lead":"何もしない、という過ごし方。","body":"本を読んだり、もみじの下で昼寝をしたり。予定を決めずに過ごせるよう、チェックアウトは11時です。","bg":"#F0EBDF","ink":"#2A231C","sub":"#5A4C3F","line":"rgba(42,35,28,.14)"},
-  {"img":"dusk.jpg","alt":"夕日に照らされ提灯がともる小さな宿の模型","label":"夕暮れ","kick":"Dusk","head":"GOLDEN<br>HOUR.","lead":"夕暮れに、提灯がともる。","body":"山の向こうに日が沈むころ、玄関に灯りを入れます。夕食は、その日に届いた食材で。","bg":"#DFC5AA","ink":"#3A2416","sub":"#5A3B27","line":"rgba(58,36,22,.16)"},
-  {"img":"night.jpg","alt":"夜、障子窓から灯りがもれる小さな宿の模型","label":"夜","kick":"Night","head":"GOOD<br>NIGHT.","lead":"灯りの下で、また明日。","body":"静かな夜のための、小さな宿です。ご予約やご相談は、お気軽にどうぞ。","bg":"#1C202B","ink":"#EEE6D6","sub":"#C3BBAB","line":"rgba(238,230,214,.18)"}
- ]
+ "imageNote": "宿の写真はAIで作ったイメージです",
+ "sample": {
+  "shop": "小さな宿 そよぎ", "shopEn": "SOYOGI", "area": "奥多摩町",
+  "catch": "朝もやの庭で、一日がはじまる",
+  "intro": "奥多摩の古民家を改装した、客室三部屋だけの小さな宿。何もしない時間を、ゆっくりお過ごしください。",
+  "facts": [
+   {"title": "土鍋で炊く、朝ごはん", "body": "窓辺のお膳で、炊きたての土鍋ご飯と季節のおかずを。朝の光と一緒に味わえます。"},
+   {"title": "何もしない、昼下がり", "body": "畳の客室で本を読んだり、庭をながめたり。チェックアウトまで、ゆっくりどうぞ。"},
+   {"title": "灯りがともる、夕暮れ", "body": "日が傾くと、玄関の提灯に灯りがともります。お帰りの時間も、宿の楽しみのひとつです。"}
+  ]
+ }
 }

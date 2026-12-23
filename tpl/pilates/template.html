@@ -6,90 +6,148 @@
 <meta name="robots" content="noindex,nofollow">
 <title>{{SHOP}}様 ご提案イメージ｜ICHIMAI.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
-<style>:root{--hd:90px}
-:root{--bg:#CEC7BB;--ink:#26231F;--sub:#544E46;--line:rgba(38,35,31,.14)}
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ECE8E1;--ink:#2E302C;--sub:#5E625B;--acc:#8FA08A;--line:rgba(46,48,44,.13);--hd:64px}
+.prop{--hd:90px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Zen Maru Gothic',sans-serif;transition:background-color .9s,color .9s}
-a{color:inherit;text-decoration:none}a:hover{opacity:.7}
-.en{font-family:'Fraunces',serif}
-.top{position:sticky;top:0;z-index:10}
-.band{height:26px;line-height:26px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;background:#22201c;color:#f1ece2;font-size:11px;letter-spacing:.04em;text-align:center;padding:0 12px}.band .bs{display:none}
-header{height:64px;padding:0 32px;display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--bg);border-bottom:1px solid var(--line);transition:background-color .9s}
-.logo{display:flex;align-items:baseline;gap:10px}.logo b{font-size:19px;letter-spacing:.08em}.logo small{font-size:11px;letter-spacing:.24em}
-nav{display:flex;align-items:center;gap:28px;font-size:13px;letter-spacing:.1em}.navlinks{display:flex;gap:28px}
-.btn{display:inline-flex;align-items:center;gap:12px;white-space:nowrap;font-size:14px;letter-spacing:.1em;padding:14px 26px;border-radius:999px;border:1px solid currentColor}
-.btn.fill{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-header .btn{padding:11px 20px;font-size:13px}
-.wrap{display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr)}
-.stage{position:sticky;top:var(--hd);height:calc(100vh - var(--hd));grid-column:2;grid-row:1;background:var(--bg);transition:background-color .9s}
-.pic{position:absolute;inset:6% 4% 6% 0;width:96%;height:88%;object-fit:contain;opacity:0;transform:scale(.98);transition:opacity .9s ease,transform 1.2s cubic-bezier(.2,.7,.2,1);-webkit-mask-image:radial-gradient(ellipse 54% 56% at 50% 52%,#000 74%,transparent 100%);mask-image:radial-gradient(ellipse 54% 56% at 50% 52%,#000 74%,transparent 100%)}
-.pic.on{opacity:1;transform:scale(1)}
-.stepno{position:absolute;left:0;bottom:28px;font-size:13px;letter-spacing:.3em}
-.prog{position:absolute;right:28px;top:50%;transform:translateY(-50%);margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:22px}
-.prog li{display:flex;align-items:center;gap:10px;justify-content:flex-end;font-size:11px;letter-spacing:.14em;opacity:.55;transition:opacity .4s}
-.prog li i{width:5px;height:5px;border-radius:50%;background:var(--ink);transition:all .4s}
-.prog li.on{opacity:1}.prog li.on i{width:9px;height:9px}
-.steps{grid-column:1;grid-row:1}
-.step{min-height:calc(100vh - var(--hd));display:flex;flex-direction:column;justify-content:center;padding:80px 32px 80px 6vw}
-.step .in{opacity:.45;transition:opacity .9s}.step.on .in{opacity:1}
-.kick{margin:0 0 18px;font-style:italic;font-size:17px;color:var(--sub)}
-h1,h2{margin:0;font-family:'Fraunces',serif;font-weight:500;font-size:clamp(48px,6.2vw,88px);line-height:.98;letter-spacing:-.01em}
-.lead{margin:28px 0 0;font-size:22px;font-weight:700;letter-spacing:.08em}
-.body{margin:16px 0 0;max-width:420px;font-size:15px;line-height:2;color:var(--sub)}
-.acts{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px}
-.works{padding:72px 7vw;border-top:1px solid var(--line)}.works h2{font-size:clamp(36px,4vw,56px)}.ig{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}.ig blockquote{margin:0 !important;min-width:0 !important;width:100% !important}
-footer{border-top:1px solid var(--line);padding:72px 7vw 40px;display:flex;flex-wrap:wrap;gap:48px;justify-content:space-between}
-footer .big{margin:0;font-size:40px;line-height:1.1}
-.credit{flex:1 1 100%;margin:8px 0 0;padding:20px 24px;border:1px solid var(--line);border-radius:12px;font-size:13px;line-height:1.9;color:var(--sub)}
-.credit a{color:var(--ink);border-bottom:1px solid currentColor}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Zen Maru Gothic',sans-serif}
+a{color:inherit;text-decoration:none}
+.en{font-family:'Jost',sans-serif}
+.top{position:sticky;top:0;z-index:20}
+.band{height:26px;line-height:26px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;background:#2E302C;color:#ECE8E1;font-size:11px;letter-spacing:.04em;text-align:center;padding:0 12px}.band .bs{display:none}
+header{height:64px;padding:0 32px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(236,232,225,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.logo{display:flex;align-items:baseline;gap:12px;min-width:0}.logo b{font-size:18px;letter-spacing:.08em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.logo small{font-size:11px;letter-spacing:.3em;font-weight:400;white-space:nowrap}
+nav{display:flex;align-items:center;gap:28px;font-size:13px;letter-spacing:.12em}.navlinks{display:flex;gap:28px}
+.btn{display:inline-flex;align-items:center;gap:12px;white-space:nowrap;font-size:14px;letter-spacing:.1em;padding:14px 26px;border-radius:999px;border:1px solid var(--ink);transition:background .3s,color .3s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.fill{background:var(--ink);color:var(--bg)}.btn.fill:hover{background:var(--acc);border-color:var(--acc)}
+header .btn{padding:10px 20px;font-size:13px}
+.wrap{position:relative}
+.scene{position:sticky;top:var(--hd);height:calc(100vh - var(--hd));overflow:hidden;z-index:1}
+.scene svg{position:absolute;left:46%;top:50%;transform:translateY(-50%);height:min(86%,680px);width:auto;overflow:visible}
+.breath{position:absolute;right:calc(6vw + 8px);bottom:7%;text-align:right}
+.breath b{display:block;font-size:26px;letter-spacing:.2em;font-weight:500;transition:opacity .5s}
+.breath small{display:block;font-size:11px;letter-spacing:.42em;color:var(--sub);margin-top:6px;text-transform:uppercase}
+.count{position:absolute;left:8vw;bottom:7%;font-size:12px;letter-spacing:.3em;color:var(--sub)}
+.count i{display:inline-block;width:56px;height:1px;background:var(--line);vertical-align:middle;margin:0 10px;position:relative;overflow:hidden}
+.count i:after{content:"";position:absolute;inset:0;background:var(--ink);transform-origin:left;transform:scaleX(var(--pr,0))}
+.steps{position:relative;z-index:0;margin-top:calc(var(--hd) - 100vh)}
+.step{height:100vh}
+.cards{position:absolute;left:8vw;top:0;bottom:0;width:min(430px,38vw);z-index:2}
+.card{position:absolute;left:0;right:0;top:50%;transform:translateY(-44%);opacity:0;visibility:hidden;transition:opacity .7s,transform .9s cubic-bezier(.2,.7,.2,1),visibility 0s .7s}
+.card.on{opacity:1;visibility:visible;transform:translateY(-50%);transition:opacity .8s .1s,transform .9s .1s cubic-bezier(.2,.7,.2,1),visibility 0s}
+.kick{font-size:12px;letter-spacing:.34em;color:var(--sub);margin:0 0 18px;text-transform:uppercase}
+h1,h2{font-family:'Jost',sans-serif;font-weight:300;font-size:clamp(42px,5.4vw,76px);line-height:1;letter-spacing:.02em;margin:0 0 26px}
+.lead{font-size:clamp(18px,1.6vw,22px);font-weight:700;letter-spacing:.08em;line-height:1.7;margin:0 0 14px}
+.body{font-size:15px;line-height:2.05;letter-spacing:.05em;color:var(--sub);margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.works{position:relative;z-index:3;background:var(--bg);padding:110px 8vw}
+.works h2{font-size:clamp(28px,3vw,40px);font-family:'Zen Maru Gothic',sans-serif;font-weight:700;letter-spacing:.1em}
+.ig{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;margin-top:36px}
+.ig blockquote{margin:0!important;min-width:0!important}
+footer{position:relative;z-index:3;background:#2E302C;color:#ECE8E1;padding:96px 8vw 70px;display:flex;flex-wrap:wrap;gap:48px;justify-content:space-between;align-items:flex-end}
+footer .big{font-family:'Jost',sans-serif;font-weight:300;font-size:clamp(40px,5vw,68px);line-height:1.05;margin:0 0 20px}
+footer .body{color:#C9C6BE}
+.credit{flex:1 1 360px;max-width:520px;font-size:12px;line-height:1.95;color:#B5B2AA;margin:0}.credit a{text-decoration:underline}
 @media (max-width:900px){
-header{padding:0 20px;gap:12px}.logo{min-width:0;flex:1}.logo b{font-size:clamp(14px,4.4vw,17px);letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.logo small,.navlinks{display:none}
-.band{font-size:10px;letter-spacing:0}.band .bl{display:none}.band .bs{display:inline}
-.wrap{grid-template-columns:minmax(0,1fr)}
-.stage{grid-column:1;grid-row:1;height:40vh;z-index:5;border-bottom:1px solid var(--line)}
-.pic{inset:0;width:100%;height:100%}
-.prog{display:none}.stepno{left:24px;bottom:12px}
-.steps{grid-column:1;grid-row:2;position:relative;z-index:1}
-.step{min-height:62vh;padding:40px 24px 80px;justify-content:flex-start;scroll-margin-top:calc(var(--hd) + 40vh)}
-h1,h2{font-size:48px}
-html{scroll-snap-type:y proximity}.step{scroll-snap-align:start}
+  .band .bl{display:none}.band .bs{display:inline}
+  header{padding:0 18px;height:60px}.logo b{font-size:clamp(14px,4.4vw,17px)}.logo small,.navlinks{display:none}
+  :root{--hd:60px}.prop{--hd:86px}
+  .scene svg{left:50%;top:3%;transform:translateX(-50%);height:50%}
+  .breath{right:20px;top:5%;bottom:auto}.breath b{font-size:19px}
+  .count{left:20px;top:5%;bottom:auto}
+  .cards{left:0;right:0;width:auto;top:auto;bottom:0;height:47%;border-top:1px solid var(--line)}
+  .card{top:0;padding:22px 22px 0;transform:translateY(14px)}.card.on{transform:none}
+  h1,h2{font-size:clamp(30px,8.6vw,38px);margin-bottom:12px}h1 br,h2 br{display:none}
+  .kick{margin-bottom:12px;font-size:11px}
+  .lead{font-size:16px;margin-bottom:8px}.body{font-size:13.5px;line-height:1.9}
+  .acts{margin-top:18px}.btn{padding:13px 22px;font-size:13px}
+  .works{padding:80px 22px}footer{padding:72px 22px 56px}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none !important}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
 </style>
 </head>
-<body>
+<body class="prop">
 <div class="top">
 <div class="band"><span class="bl">ICHIMAI. が{{SHOP}}様にご提案するためのイメージです（公式サイトではありません）</span><span class="bs">ICHIMAI.がご提案するイメージです（公式サイトではありません）</span></div>
-<header><a class="logo" href="#top"><b>{{SHOP}}</b><small class="en">{{SHOP_EN}}</small></a><nav><span class="navlinks"><a href="#s2">スタジオのこと</a><a href="#works">レッスン</a><a href="#contact">体験予約</a></span><a class="btn fill" href="#">体験予約</a></nav></header></div>
-<div id="top" class="wrap"><div class="stage">
-<img class="pic on" src="{{IMG}}empty.jpg" alt="大きな窓と鏡のある何もない部屋の模型">
-<img class="pic" src="{{IMG}}mat.jpg" alt="ヨガマットが1枚敷かれた部屋の模型" loading="lazy">
-<img class="pic" src="{{IMG}}reformer.jpg" alt="木製のピラティスマシンが置かれた部屋の模型" loading="lazy">
-<img class="pic" src="{{IMG}}ready.jpg" alt="マシンとマット、観葉植物が揃ったピラティススタジオの模型" loading="lazy">
-<img class="pic" src="{{IMG}}evening.jpg" alt="夜、やわらかな灯りがともるピラティススタジオの模型" loading="lazy">
-<div class="stepno en"><span id="no">01</span> / 05</div><ol class="prog"><li class="on">空間<i></i></li><li>マット<i></i></li><li>マシン<i></i></li><li>準備完了<i></i></li><li>一日の終わり<i></i></li></ol></div><div class="steps">
-<section class="step on" id="s1" data-bg="#CEC7BB" data-ink="#26231F" data-sub="#544E46" data-line="rgba(38,35,31,.14)"><div class="in"><p class="kick en">01 — Open Space</p><h1>ROOM<br>TO BREATHE.</h1><p class="lead">{{CATCH}}</p><p class="body">{{INTRO}}</p><div class="acts"><a class="btn" href="#">{{CTA}} <span aria-hidden="true">→</span></a></div></div></section>
-<section class="step" id="s2" data-bg="#CEC7BB" data-ink="#26231F" data-sub="#544E46" data-line="rgba(38,35,31,.14)"><div class="in"><p class="kick en">02 — On the Mat</p><h2>START<br>ON THE MAT.</h2><p class="lead">{{F1_TITLE}}</p><p class="body">{{F1_BODY}}</p></div></section>
-<section class="step" id="s3" data-bg="#CEC7BB" data-ink="#26231F" data-sub="#544E46" data-line="rgba(38,35,31,.14)"><div class="in"><p class="kick en">03 — Reformer</p><h2>MOVE<br>WITH SUPPORT.</h2><p class="lead">{{F2_TITLE}}</p><p class="body">{{F2_BODY}}</p></div></section>
-<section class="step" id="s4" data-bg="#CEC7BB" data-ink="#26231F" data-sub="#544E46" data-line="rgba(38,35,31,.14)"><div class="in"><p class="kick en">04 — Ready</p><h2>YOUR<br>OWN PACE.</h2><p class="lead">{{F3_TITLE}}</p><p class="body">{{F3_BODY}}</p></div></section>
-<section class="step" id="s5" data-bg="#1F1E1C" data-ink="#EFEAE2" data-sub="#BFB8AD" data-line="rgba(239,234,226,.18)"><div class="in"><p class="kick en">05 — After Work</p><h2>RESET<br>YOUR DAY.</h2><p class="lead">{{AREA}}で、からだを整える時間を。</p><p class="body">{{SHOP}}の体験レッスンのご予約・ご相談は、こちらから。</p><div class="acts"><a class="btn fill" href="#">{{CTA}} <span aria-hidden="true">→</span></a><a class="btn" href="#works">レッスンを見る</a></div></div></section>
-</div></div>
-{{WORKS}}<footer id="contact"><div style="flex:1 1 320px"><p class="big en">Breathe<br>in, slowly.</p><p class="body">{{SHOP}}（{{AREA}}）</p></div>
-<p class="credit">※ICHIMAI.（イチマイ）が{{SHOP}}様にご提案するためのイメージページです。文章は仮のもので、公式の情報ではありません。スタジオの写真はAIで作った模型のイメージです{{IG_NOTE}}。検索には出ない限定ページで、ご不要でしたらすぐに削除いたします。</p></footer>
+<header><a class="logo" href="#top"><b>{{SHOP}}</b><small class="en">{{SHOP_EN}}</small></a><nav><span class="navlinks"><a href="#s2">スタジオのこと</a><a href="#works">レッスン</a><a href="#contact">体験予約</a></span><a class="btn fill" href="#contact">体験予約</a></nav></header></div>
+<main class="wrap" id="top">
+<div class="scene" aria-hidden="true">
+<svg id="fig" viewBox="20 40 400 430">
+<circle id="air" cx="232" cy="250" r="120" fill="#8FA08A" fill-opacity=".16"/>
+<circle id="ring" cx="232" cy="250" r="138" fill="none" stroke="#8FA08A" stroke-opacity=".45" stroke-width="1.2"/>
+<rect x="96" y="440" width="250" height="9" rx="4.5" fill="#B9C3B2"/>
+<g fill="none" stroke="#2E302C" stroke-linecap="round" stroke-linejoin="round">
+<path id="leg" stroke-width="14"/><path id="foot" stroke-width="12"/>
+<path id="back" stroke-width="20"/><path id="arm" stroke-width="11"/>
+</g>
+<circle id="bun" r="9" fill="#2E302C"/><circle id="head" r="20" fill="#2E302C"/>
+</svg>
+<div class="count en"><span id="no">01</span><i></i>05</div>
+<div class="cards">
+<div class="card on"><p class="kick en">01 — Stand</p><h1>BREATHE<br> IN.</h1><p class="lead">{{CATCH}}</p><p class="body">{{INTRO}}</p><div class="acts"><a class="btn fill" href="#contact">{{CTA}} <span aria-hidden="true">→</span></a></div></div>
+<div class="card"><p class="kick en">02 — Reach</p><h2>REACH<br> UP.</h2><p class="lead">{{F1_TITLE}}</p><p class="body">{{F1_BODY}}</p></div>
+<div class="card"><p class="kick en">03 — Roll Down</p><h2>LET IT<br> GO.</h2><p class="lead">{{F2_TITLE}}</p><p class="body">{{F2_BODY}}</p></div>
+<div class="card"><p class="kick en">04 — Fold</p><h2>SLOWLY,<br> SLOWLY.</h2><p class="lead">{{F3_TITLE}}</p><p class="body">{{F3_BODY}}</p></div>
+<div class="card"><p class="kick en">05 — Rise</p><h2>FEEL<br> LIGHTER.</h2><p class="lead">{{AREA}}で、からだを整える時間を。</p><p class="body">{{SHOP}}の体験レッスンのご予約・ご相談は、こちらから。</p><div class="acts"><a class="btn fill" href="#contact">{{CTA}} <span aria-hidden="true">→</span></a><a class="btn" href="#works">レッスンを見る</a></div></div>
+</div>
+<div class="breath"><b id="bj">吸って</b><small class="en" id="be">inhale</small></div>
+</div>
+<div class="steps">
+<section class="step" id="s1" data-b="0"></section>
+<section class="step" id="s2" data-b="0"></section>
+<section class="step" id="s3" data-b="1"></section>
+<section class="step" id="s4" data-b="1"></section>
+<section class="step" id="s5" data-b="0"></section>
+</div>
+</main>
+{{WORKS}}<footer id="contact"><div style="flex:1 1 320px"><p class="big en">Breathe in,<br>slowly.</p><p class="body">{{SHOP}}（{{AREA}}）</p></div>
+<p class="credit">※ICHIMAI.（イチマイ）が{{SHOP}}様にご提案するためのイメージページです。文章は仮のもので、公式の情報ではありません。からだの動きはイラストのイメージです{{IG_NOTE}}。検索には出ない限定ページで、ご不要でしたらすぐに削除いたします。</p></footer>
 <script>
 (function(){
-  var steps=[].slice.call(document.querySelectorAll('.step')),pics=[].slice.call(document.querySelectorAll('.pic')),dots=[].slice.call(document.querySelectorAll('.prog li')),no=document.getElementById('no'),cur=-1,rs=document.documentElement.style;
+  // 横から見た人の姿勢（すね・もも・背骨3つ・腕）。角度は度。背骨は真上0・前へ＋、腕は真下0・前へ＋
+  var P=[
+    {sh:0,th:0,a:[0,0,0],arm:4,el:6,air:104},
+    {sh:0,th:0,a:[-3,-6,-10],arm:166,el:6,air:146},
+    {sh:6,th:-4,a:[14,62,108],arm:12,el:0,air:98},
+    {sh:11,th:-13,a:[74,138,172],arm:4,el:0,air:82},
+    {sh:0,th:0,a:[0,0,-2],arm:22,el:14,air:132}
+  ];
+  var B=[['吸って','inhale'],['吸って','inhale'],['吐いて','exhale'],['吐いて','exhale'],['吸って','inhale']];
+  var L={sh:80,th:84,a:[50,54,15],ua:52,fa:48};
+  function up(a,l){a=a*Math.PI/180;return[Math.sin(a)*l,-Math.cos(a)*l];}
+  function dn(a,l){a=a*Math.PI/180;return[Math.sin(a)*l,Math.cos(a)*l];}
+  function add(p,d){return[p[0]+d[0],p[1]+d[1]];}
+  function mix(x,y,t){return x+(y-x)*t;}
+  function pose(q){
+    var i=Math.min(3,Math.floor(q)),t=q-i,a=P[i],b=P[i+1];t=t*t*(3-2*t);
+    return{sh:mix(a.sh,b.sh,t),th:mix(a.th,b.th,t),a:[0,1,2].map(function(k){return mix(a.a[k],b.a[k],t);}),arm:mix(a.arm,b.arm,t),el:mix(a.el,b.el,t),air:mix(a.air,b.air,t)};
+  }
+  var $=function(id){return document.getElementById(id);};
+  function M(p){return p[0].toFixed(1)+' '+p[1].toFixed(1);}
+  function draw(q){
+    var s=pose(q),an=[214,440],kn=add(an,up(s.sh,L.sh)),hp=add(kn,up(s.th,L.th));
+    var c1=add(hp,up(s.a[0],L.a[0])),c2=add(c1,up(s.a[1],L.a[1])),nk=add(c2,up(s.a[2],L.a[2])),hd=add(nk,up(s.a[2],19));
+    var sd=add(c2,up(s.a[1]+90,4)),el=add(sd,dn(s.arm,L.ua)),hn=add(el,dn(s.arm+s.el,L.fa));
+    $('leg').setAttribute('d','M'+M(an)+' L'+M(kn)+' L'+M(hp));
+    $('foot').setAttribute('d','M'+M([an[0]-6,an[1]])+' L'+M([an[0]+26,an[1]]));
+    $('back').setAttribute('d','M'+M(hp)+' Q'+M(c1)+' '+M([(c1[0]+c2[0])/2,(c1[1]+c2[1])/2])+' T'+M(c2)+' L'+M(nk));
+    $('arm').setAttribute('d','M'+M(sd)+' L'+M(el)+' L'+M(hn));
+    $('head').setAttribute('cx',hd[0].toFixed(1));$('head').setAttribute('cy',hd[1].toFixed(1));var bn=add(hd,up(s.a[2]-55,19));$('bun').setAttribute('cx',bn[0].toFixed(1));$('bun').setAttribute('cy',bn[1].toFixed(1));
+    var cx=(hp[0]+c2[0])/2+4,cy=(hp[1]+c2[1])/2-6;
+    ['air','ring'].forEach(function(id,k){var e=$(id);e.setAttribute('cx',cx.toFixed(1));e.setAttribute('cy',cy.toFixed(1));e.setAttribute('r',(s.air+(k?18:0)).toFixed(1));});
+  }
+  var steps=[].slice.call(document.querySelectorAll('.step')),cards=[].slice.call(document.querySelectorAll('.card')),cur=-1,rs=document.documentElement.style,reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function upd(){
-    var mob=window.innerWidth<=900,mark=window.innerHeight*(mob?0.74:0.6),s=0;
-    steps.forEach(function(el,i){if(el.getBoundingClientRect().top<=mark)s=i;});
-    if(s===cur)return;cur=s;
-    steps.forEach(function(el,i){el.classList.toggle('on',i===s);});
-    pics.forEach(function(el,i){el.classList.toggle('on',i===s);});
-    dots.forEach(function(el,i){el.classList.toggle('on',i===s);});
-    no.textContent='0'+(s+1);
-    var d=steps[s].dataset;rs.setProperty('--bg',d.bg);rs.setProperty('--ink',d.ink);rs.setProperty('--sub',d.sub);rs.setProperty('--line',d.line);
+    var mark=window.innerHeight*.5,i=0;
+    steps.forEach(function(el,k){if(el.getBoundingClientRect().top<=mark)i=k;});
+    var r=steps[i].getBoundingClientRect(),f=Math.max(0,Math.min(1,(mark-r.top)/r.height));
+    var q=i>=4?4:i+(reduce?0:Math.max(0,Math.min(1,(f-.5)/.5)));
+    draw(q);
+    rs.setProperty('--pr',(i+f)/5);
+    if(i!==cur){cur=i;cards.forEach(function(el,k){el.classList.toggle('on',k===i);});$('no').textContent='0'+(i+1);$('bj').textContent=B[i][0];$('be').textContent=B[i][1];}
   }
   window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();
 })();

@@ -1,22 +1,19 @@
 {
  "category": ["ピラティス・ヨガ"],
  "sampleDir": "nagi",
- "fonts": {"href": "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400&family=Zen+Maru+Gothic:wght@500;700&display=swap", "en": "'Fraunces',serif", "ja": "'Zen Maru Gothic',sans-serif"},
- "nav": [["スタジオのこと","s2"],["レッスン","works"],["体験予約","contact"]],
- "headerCta": "体験予約",
  "ctaDefault": "体験レッスンを予約する",
  "worksLabel": "レッスンを見る",
  "worksLabelJa": "レッスン",
  "worksEn": "Lessons",
- "footerEn": "Breathe<br>in, slowly.",
- "imageNote": "スタジオの写真はAIで作った模型のイメージです",
- "tplClosing": {"lead": "{{AREA}}で、からだを整える時間を。", "body": "{{SHOP}}の体験レッスンのご予約・ご相談は、こちらから。"},
- "sample": {"shop": "ピラティスルーム なぎ", "shopEn": "PILATES ROOM NAGI", "ogTitle": "スタジオが少しずつ整っていく、ピラティススタジオのLP", "footerBody": "体験レッスンのご予約・ご相談はお気軽にどうぞ。", "backLabel": "スタジオの準備を見る"},
- "steps": [
-  {"img":"empty.jpg","alt":"大きな窓と鏡のある何もない部屋の模型","label":"空間","kick":"Open Space","head":"ROOM<br>TO BREATHE.","lead":"光が入る、静かな部屋から。","body":"大きな窓と鏡のある部屋。まずは深く呼吸できる、落ち着いた空間をつくります。","bg":"#CEC7BB","ink":"#26231F","sub":"#544E46","line":"rgba(38,35,31,.14)"},
-  {"img":"mat.jpg","alt":"ヨガマットが1枚敷かれた部屋の模型","label":"マット","kick":"On the Mat","head":"START<br>ON THE MAT.","lead":"マット1枚から、はじめられる。","body":"運動が久しぶりの方も大丈夫。呼吸と姿勢を確かめるところから、ゆっくり始めます。","bg":"#CEC7BB","ink":"#26231F","sub":"#544E46","line":"rgba(38,35,31,.14)"},
-  {"img":"reformer.jpg","alt":"木製のピラティスマシンが置かれた部屋の模型","label":"マシン","kick":"Reformer","head":"MOVE<br>WITH SUPPORT.","lead":"マシンが、動きをそっと支える。","body":"マシンを使うと、からだの動かし方がわかりやすくなります。一人ひとりに合わせて調整します。","bg":"#CEC7BB","ink":"#26231F","sub":"#544E46","line":"rgba(38,35,31,.14)"},
-  {"img":"ready.jpg","alt":"マシンとマット、観葉植物が揃ったピラティススタジオの模型","label":"準備完了","kick":"Ready","head":"YOUR<br>OWN PACE.","lead":"準備ができたら、自分のペースで。","body":"少人数やマンツーマンで、その日のからだの調子に合わせてレッスンを進めます。","bg":"#CEC7BB","ink":"#26231F","sub":"#544E46","line":"rgba(38,35,31,.14)"},
-  {"img":"evening.jpg","alt":"夜、やわらかな灯りがともるピラティススタジオの模型","label":"一日の終わり","kick":"After Work","head":"RESET<br>YOUR DAY.","lead":"仕事帰りに、からだを整える。","body":"体験レッスンのご予約・ご相談は、お気軽にどうぞ。","bg":"#1F1E1C","ink":"#EFEAE2","sub":"#BFB8AD","line":"rgba(239,234,226,.18)"}
- ]
+ "imageNote": "からだの動きはイラストのイメージです",
+ "sample": {
+  "shop": "ピラティスルーム なぎ", "shopEn": "PILATES ROOM NAGI", "area": "国分寺市",
+  "catch": "呼吸から、からだを整える",
+  "intro": "国分寺の小さなピラティススタジオ。マットとマシンのレッスンを、少人数でていねいに行っています。",
+  "facts": [
+   {"title": "まずは呼吸を整えるところから", "body": "運動が久しぶりの方も大丈夫。呼吸と姿勢を確かめるところから、ゆっくり始めます。"},
+   {"title": "その日のからだに合わせて", "body": "肩や腰の調子を聞きながら、無理のない動きに一つずつ調整してレッスンを進めます。"},
+   {"title": "少人数とマンツーマン", "body": "一人ひとりの動きをよく見られるよう、少人数とマンツーマンのレッスンにしています。"}
+  ]
+ }
 }

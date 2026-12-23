@@ -1,15 +1,15 @@
 # 業種ごとの型（動くLP）
 
 ご提案ページは、業種に型があれば必ず型で作る（2026-12-24 あろんさん「業種が同じであればそのLPを使ってください」）。
-
 どの業種にどの型を使うかは `tpl/index.json`（shops の category → フォルダ）で確かめる。
 
-| category | 型 | 見本 |
-|---|---|---|
-| 工務店・リフォーム | `tpl/koumuten/build.py` | sample/kinowa/ |
+| category | 型 | 見せ方 | 見本 |
+|---|---|---|---|
+| 工務店・リフォーム | `tpl/koumuten/build.py` | 家が1段ずつ組み上がる | sample/kinowa/ |
+| 小さな宿・ペンション／小さな宿・ゲストハウス | `tpl/yado/build.py` | 朝から夜までの1日（時計が進み、写真が移り変わる） | sample/soyogi/ |
+| 写真スタジオ | `tpl/photo/build.py` | 1枚の写真ができるまで（ピント→シャッター→プリント→額装） | sample/hidamari/ |
+| ピラティス・ヨガ | `tpl/pilates/build.py` | スクロールで人の動きと呼吸の円が動く | sample/nagi/ |
 
 使い方：`python3 tpl/<フォルダ>/build.py shop.json`（shop.json の形は `tpl/_engine/build.py` の説明）。
 表に無い業種（パーソナルジム・外構・ペット・整体・エステなど）は、まだ型が無いので今までどおり1件ずつ作る。
-tpl/ の中は営業タスクから直さない。
-
-宿・写真スタジオ・ピラティスの型は、見た目が似すぎているため作り直し中（2026-12-24）。build.py.off は使わない。
+tpl/ の中は営業タスクから直さない。型を直すときは tpl/<業種>/src.html と config.json を直し、`python3 tpl/_engine/pair.py tpl/<業種>` で見本と型を作り直す。
