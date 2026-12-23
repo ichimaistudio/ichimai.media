@@ -1,0 +1,22 @@
+{
+ "category": ["写真スタジオ"],
+ "sampleDir": "hidamari",
+ "fonts": {"href": "https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap", "en": "'DM Serif Display',serif", "ja": "'Zen Kaku Gothic New',sans-serif"},
+ "nav": [["スタジオのこと","s2"],["作品","works"],["ご予約","contact"]],
+ "headerCta": "予約する",
+ "ctaDefault": "撮影を予約する",
+ "worksLabel": "作品を見る",
+ "worksLabelJa": "作品",
+ "worksEn": "Gallery",
+ "footerEn": "Smile,<br>please.",
+ "imageNote": "スタジオの写真はAIで作った模型のイメージです",
+ "tplClosing": {"lead": "{{AREA}}で、残したい一日を写真に。", "body": "{{SHOP}}への撮影のご予約・ご相談は、こちらから。"},
+ "sample": {"shop": "写真室 ひだまり", "shopEn": "HIDAMARI PHOTO", "ogTitle": "光が1灯ずつ点いていく、写真スタジオのLP", "footerBody": "撮影のご予約・ご相談はお気軽にどうぞ。", "backLabel": "撮影の流れを見る"},
+ "steps": [
+  {"img":"empty.jpg","alt":"窓から光が入る何もない部屋の模型","label":"光","kick":"Empty Room","head":"A ROOM<br>WITH LIGHT.","lead":"窓の光が入る、小さな部屋から。","body":"自然光が入る大きな窓。撮影の前に、まず光の向きと強さを確かめてから準備を始めます。","bg":"#DCD8CF","ink":"#22201D","sub":"#4F4A44","line":"rgba(34,32,29,.14)"},
+  {"img":"backdrop.jpg","alt":"白い背景紙と木のスツールが置かれた撮影スタジオの模型","label":"背景","kick":"Backdrop","head":"SET THE<br>STAGE.","lead":"背景紙をおろして、椅子をひとつ。","body":"家族写真やプロフィール写真に合わせて、背景と小物を選びます。","bg":"#DCD8CF","ink":"#22201D","sub":"#4F4A44","line":"rgba(34,32,29,.14)"},
+  {"img":"light.jpg","alt":"ライトが1灯点いた撮影スタジオの模型","label":"ライト","kick":"Key Light","head":"LIGHT<br>BY LIGHT.","lead":"光を1灯ずつ、足していく。","body":"表情がやわらかく写るよう、ライトの位置を少しずつ調整します。","bg":"#DCD8CF","ink":"#22201D","sub":"#4F4A44","line":"rgba(34,32,29,.14)"},
+  {"img":"ready.jpg","alt":"ライト2灯とカメラが並んだ撮影スタジオの模型","label":"準備完了","kick":"Ready","head":"READY<br>WHEN YOU ARE.","lead":"準備ができたら、あとは笑うだけ。","body":"撮影中は緊張しなくて大丈夫。お子さまのペースに合わせて、ゆっくり進めます。","bg":"#DCD8CF","ink":"#22201D","sub":"#4F4A44","line":"rgba(34,32,29,.14)"},
+  {"img":"night.jpg","alt":"夜、ライトが白く光る撮影スタジオの模型","label":"残す","kick":"After Hours","head":"KEEP<br>THE MOMENT.","lead":"残したい一日を、写真に。","body":"記念日やプロフィール写真のご相談は、お気軽にどうぞ。","bg":"#1D1C1A","ink":"#EEEAE3","sub":"#BDB7AE","line":"rgba(238,234,227,.18)"}
+ ]
+}

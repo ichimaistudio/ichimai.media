@@ -47,7 +47,7 @@ footer .big{margin:0;font-size:40px;line-height:1.1}
 .credit{flex:1 1 100%%;margin:8px 0 0;padding:20px 24px;border:1px solid var(--line);border-radius:12px;font-size:13px;line-height:1.9;color:var(--sub)}
 .credit a{color:var(--ink);border-bottom:1px solid currentColor}
 @media (max-width:900px){
-header{padding:0 20px}.logo small,.navlinks{display:none}
+header{padding:0 20px;gap:12px}.logo{min-width:0;flex:1}.logo b{font-size:clamp(14px,4.4vw,17px);letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.logo small,.navlinks{display:none}
 .band{font-size:10px;letter-spacing:0}.band .bl{display:none}.band .bs{display:inline}
 .wrap{grid-template-columns:minmax(0,1fr)}
 .stage{grid-column:1;grid-row:1;height:40vh;z-index:5;border-bottom:1px solid var(--line)}
