@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>株式会社 阿部塗装工業様 ご提案イメージ｜ICHIMAI.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,400&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#E4DAC8;--ink:#2B211A;--sub:#5E4E40;--line:rgba(43,33,26,.14)}
+body.dark{--bg:#2C2219;--ink:#F1E8D8;--sub:#CDBFA8;--line:rgba(241,232,216,.18)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Shippori Mincho',serif;transition:background-color .9s,color .9s}
+a{color:inherit;text-decoration:none}a:hover{opacity:.7}
+.en{font-family:'Playfair Display',serif}
+header{height:64px;padding:0 32px;display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--bg);border-bottom:1px solid var(--line);transition:background-color .9s}
+.top{position:sticky;top:0;z-index:10}.band .bs{display:none}.band{height:26px;line-height:26px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;background:#2B211A;color:#F1E8D8;font-size:11px;letter-spacing:.04em;text-align:center;padding:0 12px}
+.logo{display:flex;align-items:baseline;gap:10px}.logo b{font-size:19px;letter-spacing:.08em}.logo small{font-size:11px;letter-spacing:.24em}
+nav{display:flex;align-items:center;gap:28px;font-size:13px;letter-spacing:.1em}
+.navlinks{display:flex;gap:28px}
+.btn{display:inline-flex;align-items:center;gap:12px;white-space:nowrap;font-size:14px;letter-spacing:.1em;padding:14px 26px;border-radius:999px;border:1px solid currentColor}
+.btn.fill{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+header .btn{padding:11px 20px;font-size:13px}
+.wrap{display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr)}
+.stage{position:sticky;top:90px;height:calc(100vh - 90px);grid-column:2;grid-row:1;background:var(--bg);transition:background-color .9s}
+.house{position:absolute;inset:6% 4% 6% 0;width:96%;height:88%;object-fit:contain;opacity:0;transform:scale(.98);transition:opacity .9s ease,transform 1.2s cubic-bezier(.2,.7,.2,1);-webkit-mask-image:radial-gradient(ellipse 54% 56% at 50% 52%,#000 74%,transparent 100%);mask-image:radial-gradient(ellipse 54% 56% at 50% 52%,#000 74%,transparent 100%)}
+.house.on{opacity:1;transform:scale(1)}
+.stepno{position:absolute;left:0;bottom:28px;font-size:13px;letter-spacing:.3em}
+.prog{position:absolute;right:28px;top:50%;transform:translateY(-50%);margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:22px}
+.prog li{display:flex;align-items:center;gap:10px;justify-content:flex-end;font-size:11px;letter-spacing:.14em;opacity:.55;transition:opacity .4s}
+.prog li i{width:5px;height:5px;border-radius:50%;background:var(--ink);transition:all .4s}
+.prog li.on{opacity:1}.prog li.on i{width:9px;height:9px}
+.steps{grid-column:1;grid-row:1}
+.step{min-height:calc(100vh - 90px);display:flex;flex-direction:column;justify-content:center;padding:80px 32px 80px 6vw}
+.step .in{opacity:.45;transition:opacity .9s}
+.step.on .in{opacity:1}
+.kick{margin:0 0 18px;font-style:italic;font-size:17px;color:var(--sub)}
+h1,h2{margin:0;font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(48px,6.2vw,88px);line-height:.98;letter-spacing:-.01em}
+.lead{margin:28px 0 0;font-size:22px;font-weight:700;letter-spacing:.08em}
+.body{margin:16px 0 0;max-width:420px;font-size:15px;line-height:2;color:var(--sub)}
+.acts{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px}
+footer{border-top:1px solid var(--line);padding:72px 7vw 40px;display:flex;flex-wrap:wrap;gap:48px;justify-content:space-between}
+footer .big{margin:0;font-size:40px;line-height:1.1}
+dl{flex:1 1 320px;margin:0;display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px 16px;font-size:14px;line-height:1.8}dt{color:var(--sub)}dd{margin:0}
+.credit{flex:1 1 100%;margin:8px 0 0;padding:20px 24px;border:1px solid var(--line);border-radius:12px;font-size:13px;line-height:1.9;color:var(--sub)}
+.credit a{color:var(--ink);border-bottom:1px solid currentColor}
+.works{padding:72px 7vw;border-top:1px solid var(--line)}.works h2{font-size:clamp(36px,4vw,56px)}.ig{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}.ig blockquote{margin:0 !important;min-width:0 !important;width:100% !important}
+@media (max-width:900px){
+header{padding:0 20px}.band{font-size:10px;letter-spacing:0}.band .bl{display:none}.band .bs{display:inline}.logo small,.navlinks{display:none}
+.wrap{grid-template-columns:minmax(0,1fr)}
+.stage{grid-column:1;grid-row:1;height:40vh;z-index:5;border-bottom:1px solid var(--line)}
+.house{inset:0;width:100%;height:100%}
+.prog{display:none}.stepno{left:24px;bottom:12px}
+.steps{grid-column:1;grid-row:2;position:relative;z-index:1}
+.step{min-height:62vh;padding:40px 24px 80px;justify-content:flex-start;scroll-margin-top:calc(90px + 40vh)}
+h1,h2{font-size:48px}
+html{scroll-snap-type:y proximity}.step{scroll-snap-align:start}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="top"><div class="band"><span class="bl">ICHIMAI. が株式会社 阿部塗装工業様にご提案するためのイメージです（公式サイトではありません）</span><span class="bs">ICHIMAI.がご提案するイメージです（公式サイトではありません）</span></div>
+<header>
+<a class="logo" href="#top"><b>株式会社 阿部塗装工業</b><small class="en"></small></a>
+<nav><span class="navlinks"><a href="#s2">わたしたちのこと</a><a href="#contact">ご相談</a></span><a class="btn fill" href="#">相談する</a></nav>
+</header></div>
+<div id="top" class="wrap">
+<div class="stage" aria-hidden="false">
+<img class="house on" src="https://ichimaistudio.github.io/ichimai.media/sample/kinowa/img/foundation.jpg" alt="コンクリートの基礎だけができた平屋の模型">
+<img class="house" src="https://ichimaistudio.github.io/ichimai.media/sample/kinowa/img/frame.jpg" alt="柱と梁の骨組みが立ち上がった平屋の模型" loading="lazy">
+<img class="house" src="https://ichimaistudio.github.io/ichimai.media/sample/kinowa/img/sheathing.jpg" alt="屋根と壁の下地ができた平屋の模型" loading="lazy">
+<img class="house" src="https://ichimaistudio.github.io/ichimai.media/sample/kinowa/img/complete.jpg" alt="杉板の外壁と黒い屋根の平屋が完成した模型" loading="lazy">
+<img class="house" src="https://ichimaistudio.github.io/ichimai.media/sample/kinowa/img/night.jpg" alt="夕暮れに窓から灯りがもれる完成した平屋の模型" loading="lazy">
+<div class="stepno en"><span id="no">01</span> / 05</div>
+<ol class="prog"><li class="on">基礎<i></i></li><li>上棟<i></i></li><li>屋根と壁<i></i></li><li>完成<i></i></li><li>暮らし<i></i></li></ol>
+</div>
+<div class="steps">
+<section class="step on" id="s1"><div class="in">
+<p class="kick en">01 — Foundation</p>
+<h1>IT STARTS<br>BELOW.</h1>
+<p class="lead">昭和45年創業、仙台の塗装店</p>
+<p class="body">仙台市太白区鈎取の塗装会社。一般建築塗装・遮熱塗装・アフターリフォームを手がけています。</p>
+<div class="acts"><a class="btn" href="#">家づくりを相談する <span aria-hidden="true">→</span></a></div>
+</div></section>
+<section class="step" id="s2"><div class="in">
+<p class="kick en">02 — Framing</p>
+<h2>RAISED<br>BY HAND.</h2>
+<p class="lead">1級塗装技能士が6名在籍</p>
+<p class="body">1級塗装技能士（建築塗装作業）が6名在籍。昭和45年8月に創立した塗装会社です。</p>
+</div></section>
+<section class="step" id="s3"><div class="in">
+<p class="kick en">03 — Shelter</p>
+<h2>WRAPPED<br>IN CEDAR.</h2>
+<p class="lead">職人が瑞宝単光章を受章</p>
+<p class="body">2023年11月に阿部茂氏が瑞宝単光章を受章。2021年7月には仙台市水道局の優良建設工事表彰も受けています。</p>
+</div></section>
+<section class="step" id="s4"><div class="in">
+<p class="kick en">04 — Home</p>
+<h2>MADE<br>TO STAY.</h2>
+<p class="lead">遮熱塗装やガラスフィルムも</p>
+<p class="body">一般建築塗装に加えて、遮熱塗装、改修後のアフター、ガラス飛散防止フィルムにも対応しています。</p>
+</div></section>
+<section class="step" id="s5"><div class="in">
+<p class="kick en">05 — Living</p>
+<h2>LIGHTS<br>ON.</h2>
+<p class="lead">仙台市太白区で、暮らしの場所をつくる。</p>
+<p class="body">株式会社 阿部塗装工業への家づくりのご相談は、こちらから。</p>
+<div class="acts"><a class="btn fill" href="#">家づくりを相談する <span aria-hidden="true">→</span></a></div>
+</div></section>
+</div>
+</div>
+<footer id="contact">
+<div style="flex:1 1 320px"><p class="big en">Let's build<br>your place.</p><p class="body">株式会社 阿部塗装工業（仙台市太白区）</p></div>
+<p class="credit">※ICHIMAI.（イチマイ）が株式会社 阿部塗装工業様にご提案するためのイメージページです。文章は仮のもので、公式の情報ではありません。家の写真はAIで作った模型のイメージです。検索には出ない限定ページで、ご不要でしたらすぐに削除いたします。</p>
+</footer>
+<script>
+(function(){
+  var steps=[].slice.call(document.querySelectorAll('.step')),imgs=[].slice.call(document.querySelectorAll('.house')),dots=[].slice.call(document.querySelectorAll('.prog li')),no=document.getElementById('no'),cur=0;
+  function upd(){
+    var mob=window.innerWidth<=900,mark=window.innerHeight*(mob?0.74:0.6),s=0;
+    steps.forEach(function(el,i){if(el.getBoundingClientRect().top<=mark)s=i;});
+    if(s===cur)return;cur=s;
+    steps.forEach(function(el,i){el.classList.toggle('on',i===s);});
+    imgs.forEach(function(el,i){el.classList.toggle('on',i===s);});
+    dots.forEach(function(el,i){el.classList.toggle('on',i===s);});
+    no.textContent='0'+(s+1);
+    document.body.classList.toggle('dark',s===4);
+  }
+  window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();
+})();
+</script>
+</body>
+</html>
