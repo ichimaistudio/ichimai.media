@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>伊東写真館様 ご提案イメージ｜ICHIMAI.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--hd:64px;--bg:#1C1C1E;--ink:#EEEBE5;--sub:rgba(238,235,229,.72);--line:rgba(238,235,229,.16);--acc:#E9C46A}
+.prop{--hd:90px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Zen Kaku Gothic New',sans-serif}
+a{color:inherit;text-decoration:none}
+.mono{font-family:'DM Mono',monospace}.serif{font-family:'Instrument Serif',serif}
+.top{position:sticky;top:0;z-index:20}
+.band{height:26px;line-height:26px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;background:#EEEBE5;color:#1C1C1E;font-size:11px;letter-spacing:.04em;text-align:center;padding:0 12px}.band .bs{display:none}
+header{height:64px;padding:0 32px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--bg);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:baseline;gap:12px;min-width:0}.logo b{font-size:18px;letter-spacing:.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.logo small{font-size:11px;letter-spacing:.24em;white-space:nowrap;opacity:.8}
+nav{display:flex;align-items:center;gap:28px;font-size:13px;letter-spacing:.12em}.navlinks{display:flex;gap:28px}
+.btn{display:inline-flex;align-items:center;gap:12px;white-space:nowrap;font-size:14px;letter-spacing:.1em;padding:14px 26px;border:1px solid currentColor;border-radius:2px;transition:background .3s,color .3s}
+.btn.fill{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+header .btn{padding:10px 18px;font-size:13px}
+.wrap{position:relative}
+.scene{position:sticky;top:var(--hd);height:calc(100vh - var(--hd));overflow:hidden;z-index:1}
+.shot{position:absolute;right:9vw;top:50%;height:min(76%,620px);aspect-ratio:4/5;transform:translateY(-50%)}
+.print{position:absolute;inset:0;background:#FBFAF7;padding:var(--pad,0px) var(--pad,0px) calc(var(--pad,0px) * var(--pb,3.2));box-shadow:0 var(--sh,0px) calc(var(--sh,0px)*2.4) rgba(0,0,0,.28);transform:rotate(var(--rot,0deg));border:var(--fw,0px) solid #5B4330;outline:1px solid rgba(0,0,0,.06)}
+.print .img{position:relative;width:100%;height:100%;overflow:hidden;background:#2A2A2C}
+.print img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(var(--zm,1.12));filter:blur(var(--bl,12px)) brightness(var(--br,.75)) sepia(var(--sp,0)) saturate(var(--sa,1));opacity:var(--op,1)}
+.vf{position:absolute;inset:-18px;pointer-events:none;opacity:var(--vf,1)}
+.vf i{position:absolute;width:26px;height:26px;border-color:var(--ink);border-style:solid;border-width:0}
+.vf .a{left:0;top:0;border-left-width:2px;border-top-width:2px}.vf .b{right:0;top:0;border-right-width:2px;border-top-width:2px}
+.vf .c{left:0;bottom:0;border-left-width:2px;border-bottom-width:2px}.vf .d{right:0;bottom:0;border-right-width:2px;border-bottom-width:2px}
+.grid{position:absolute;inset:18px;background:linear-gradient(90deg,transparent calc(33.33% - .5px),rgba(255,255,255,.28) 0,rgba(255,255,255,.28) calc(33.33% + .5px),transparent 0,transparent calc(66.66% - .5px),rgba(255,255,255,.28) 0,rgba(255,255,255,.28) calc(66.66% + .5px),transparent 0),linear-gradient(0deg,transparent calc(33.33% - .5px),rgba(255,255,255,.28) 0,rgba(255,255,255,.28) calc(33.33% + .5px),transparent 0,transparent calc(66.66% - .5px),rgba(255,255,255,.28) 0,rgba(255,255,255,.28) calc(66.66% + .5px),transparent 0)}
+.af{position:absolute;left:50%;top:46%;width:var(--af,90px);height:var(--af,90px);transform:translate(-50%,-50%);border:1.5px solid var(--afc,rgba(255,255,255,.85));transition:border-color .3s}
+.read{position:absolute;left:18px;right:18px;bottom:-44px;display:flex;justify-content:space-between;font-size:12px;letter-spacing:.12em;color:var(--sub)}
+.read .on{color:var(--acc)}
+.flash{position:absolute;inset:0;background:#fff;opacity:var(--fl,0);pointer-events:none;z-index:5}
+.nail{position:absolute;left:50%;top:calc(-1 * var(--nl,0px) - 8px);width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#8C7A66;opacity:var(--ng,0)}
+.cards{position:absolute;left:7vw;top:0;bottom:0;width:min(440px,38vw);z-index:2}
+.card{position:absolute;left:0;right:0;top:50%;transform:translateY(-44%);opacity:0;visibility:hidden;transition:opacity .6s,transform .8s cubic-bezier(.2,.7,.2,1),visibility 0s .6s}
+.card.on{opacity:1;visibility:visible;transform:translateY(-50%);transition:opacity .8s .1s,transform .9s .1s cubic-bezier(.2,.7,.2,1),visibility 0s}
+.kick{font-size:12px;letter-spacing:.24em;color:var(--sub);margin:0 0 18px}
+h1,h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(46px,5.4vw,80px);line-height:.98;letter-spacing:.005em;margin:0 0 24px}
+h1 em,h2 em{color:var(--acc)}
+.lead{font-size:clamp(17px,1.5vw,21px);font-weight:700;letter-spacing:.08em;line-height:1.7;margin:0 0 12px}
+.body{font-size:15px;line-height:2;letter-spacing:.05em;color:var(--sub);margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.steps{position:relative;z-index:0;margin-top:calc(var(--hd) - 100vh)}
+.step{height:100vh}
+.works{position:relative;z-index:3;background:#E9E2D6;color:#26231F;padding:110px 7vw}
+.works h2{font-size:clamp(34px,3.4vw,48px)}
+.ig{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;margin-top:36px}
+.ig blockquote{margin:0!important;min-width:0!important}
+footer{position:relative;z-index:3;background:#1C1C1E;color:#EEEBE5;padding:96px 7vw 70px;display:flex;flex-wrap:wrap;gap:48px;justify-content:space-between;align-items:flex-end}
+footer .big{font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(46px,5.4vw,78px);line-height:1;margin:0 0 18px}
+footer .body{color:rgba(238,235,229,.72)}
+.credit{flex:1 1 360px;max-width:520px;font-size:12px;line-height:1.95;color:rgba(238,235,229,.6);margin:0}.credit a{text-decoration:underline}
+@media (max-width:900px){
+  .band .bl{display:none}.band .bs{display:inline}
+  header{padding:0 18px;height:60px}.logo b{font-size:clamp(14px,4.4vw,17px)}.logo small,.navlinks{display:none}
+  :root{--hd:60px}.prop{--hd:86px}
+  .shot{right:auto;left:50%;top:5%;height:40%;transform:translateX(-50%)}
+  .read{bottom:-34px;font-size:10.5px;letter-spacing:.06em}
+  .cards{left:0;right:0;width:auto;top:auto;bottom:0;height:45%}
+  .card{top:0;padding:18px 22px 0;transform:translateY(14px)}.card.on{transform:none}
+  .kick{font-size:11px;margin-bottom:10px}
+  h1,h2{font-size:clamp(34px,10vw,42px);margin-bottom:12px}h1 br,h2 br{display:none}
+  .lead{font-size:16px;margin-bottom:6px}.body{font-size:13.5px;line-height:1.9}
+  .acts{margin-top:18px}.btn{padding:13px 20px;font-size:13px}
+  .works{padding:80px 22px}footer{padding:72px 22px 56px}
+}
+</style>
+</head>
+<body class="prop">
+<div class="top">
+<div class="band"><span class="bl">ICHIMAI. が伊東写真館様にご提案するためのイメージです（公式サイトではありません）</span><span class="bs">ICHIMAI.がご提案するイメージです（公式サイトではありません）</span></div>
+<header><a class="logo" href="#top"><b>伊東写真館</b><small class="mono"></small></a><nav><span class="navlinks"><a href="#s2">スタジオのこと</a><a href="#contact">ご予約</a></span><a class="btn fill" href="#contact">予約する</a></nav></header></div>
+<main class="wrap" id="top">
+<div class="scene">
+<div class="shot" aria-hidden="true">
+<div class="print"><span class="nail"></span><div class="img"><img src="https://ichimaistudio.github.io/ichimai.media/sample/hidamari/img/still.jpg" alt=""><div class="flash"></div></div></div>
+<div class="vf"><div class="grid"></div><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><span class="af"></span>
+<div class="read mono"><span>f/2.8</span><span id="ss">1/60</span><span>ISO 200</span><span id="af">AF ○</span><span id="ct">[ 0 ]</span></div></div>
+</div>
+<div class="cards">
+<div class="card on"><p class="kick mono">01 / LOOK</p><h1>Look for<br> the light.</h1><p class="lead">一度しかない今を、写真に残す</p><p class="body">宇都宮市の写真館。フォトグラファー伊東一平が、今しかない瞬間を写真に残します。</p><div class="acts"><a class="btn fill" href="#contact">撮影を予約する <span aria-hidden="true">→</span></a></div></div>
+<div class="card"><p class="kick mono">02 / FOCUS</p><h2>Find<br> the <em>focus.</em></h2><p class="lead">表現はマニュアル化できない</p><p class="body">何一つ同じ条件はない。だからこそ、その瞬間を写真として未来に残したいと考えています。</p></div>
+<div class="card"><p class="kick mono">03 / SHUTTER</p><h2><em>Click.</em></h2><p class="lead">日本写真館大賞を受賞</p><p class="body">第16回日本写真館大賞で、大賞・経済産業大臣賞を受賞しています。</p></div>
+<div class="card"><p class="kick mono">04 / PRINT</p><h2>Print<br> it out.</h2><p class="lead">今の君たちを残したい</p><p class="body">「ただ、一度しかない今の君たちを私は残したい。」という思いで撮影しています。</p></div>
+<div class="card"><p class="kick mono">05 / KEEP</p><h2>Keep<br> it close.</h2><p class="lead">宇都宮市で、残したい一日を写真に。</p><p class="body">伊東写真館への撮影のご予約・ご相談は、こちらから。</p><div class="acts"><a class="btn fill" href="#contact">撮影を予約する <span aria-hidden="true">→</span></a></div></div>
+</div>
+</div>
+<div class="steps"><section class="step" id="s1"></section><section class="step" id="s2"></section><section class="step" id="s3"></section><section class="step" id="s4"></section><section class="step" id="s5"></section></div>
+</main>
+<footer id="contact"><div style="flex:1 1 320px"><p class="big">Smile, please.</p><p class="body">伊東写真館（宇都宮市）</p></div>
+<p class="credit">※ICHIMAI.（イチマイ）が伊東写真館様にご提案するためのイメージページです。文章は仮のもので、公式の情報ではありません。写真はAIで作ったイメージです。検索には出ない限定ページで、ご不要でしたらすぐに削除いたします。</p></footer>
+<script>
+(function(){
+  var steps=[].slice.call(document.querySelectorAll('.step')),cards=[].slice.call(document.querySelectorAll('.card')),rs=document.documentElement.style,cur=-1;
+  var ss=document.getElementById('ss'),af=document.getElementById('af'),ct=document.getElementById('ct');
+  function cl(x){return Math.max(0,Math.min(1,x));}
+  function seg(p,a,b){var t=cl((p-a)/(b-a));return t*t*(3-2*t);}
+  function mixc(a,b,t){return'rgb('+a.map(function(v,k){return Math.round(v+(b[k]-v)*t);}).join(',')+')';}
+  function set(k,v){rs.setProperty(k,v);}
+  function draw(p){
+    var fo=seg(p,1.1,1.6);                        // ピント
+    set('--bl',(12*(1-fo)).toFixed(2)+'px');set('--zm',(1.12-.08*fo).toFixed(3));set('--br',(.75+.25*fo).toFixed(3));
+    set('--af',(90-34*fo).toFixed(1)+'px');set('--afc',fo>.95?'#E9C46A':'rgba(255,255,255,.85)');
+    var fl=Math.max(0,1-Math.abs(p-2.35)/.12);    // シャッターの光
+    set('--fl',fl.toFixed(3));
+    var pr=seg(p,2.9,3.4);                        // プリント
+    set('--vf',(1-seg(p,2.55,2.85)).toFixed(3));
+    set('--pad',(pr*16).toFixed(1)+'px');set('--sh',(pr*14).toFixed(1)+'px');
+    var dv=seg(p,3.1,3.8);                         // 浮かび上がる
+    var fd=seg(p,2.7,2.95);set('--op',(1-.65*fd+.65*dv).toFixed(3));set('--sp',(.8*fd*(1-dv)).toFixed(3));set('--sa',(1-.4*fd+.4*dv).toFixed(3));
+    var fr=seg(p,4.0,4.5);                         // 額に入れる
+    set('--rot',((pr*-2.2)*(1-fr)).toFixed(2)+'deg');set('--fw',(fr*14).toFixed(1)+'px');set('--ng',fr.toFixed(3));set('--pb',(3.2-2.2*fr).toFixed(3));set('--nl',(fr*14).toFixed(1)+'px');
+    var w=seg(p,2.8,3.3);                          // 部屋が明るくなる
+    set('--bg',mixc([28,28,30],[233,226,214],w));set('--ink',mixc([238,235,229],[38,35,31],w));
+    set('--sub',w>.5?'rgba(38,35,31,.72)':'rgba(238,235,229,.72)');set('--line',w>.5?'rgba(38,35,31,.14)':'rgba(238,235,229,.16)');
+    ss.textContent=fo>.5?'1/125':'1/60';af.textContent=fo>.95?'AF ●':'AF ○';af.className=fo>.95?'on':'';ct.textContent=p>=2.35?'[ 1 ]':'[ 0 ]';
+  }
+  function upd(){
+    var mark=window.innerHeight*.5,i=0;
+    steps.forEach(function(el,k){if(el.getBoundingClientRect().top<=mark)i=k;});
+    var r=steps[i].getBoundingClientRect(),f=cl((mark-r.top)/r.height);
+    draw(i+f);
+    if(i!==cur){cur=i;cards.forEach(function(el,k){el.classList.toggle('on',k===i);});}
+  }
+  window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();
+})();
+</script>
+</body>
+</html>
