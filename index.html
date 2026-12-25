@@ -223,21 +223,6 @@ header nav .btn{padding:10px 20px;font-size:13px}
 .video .price span{font-size:14px;font-family:var(--sans);margin-right:4px}
 .setoff{margin-top:18px;background:var(--green);color:var(--white);border-radius:16px;padding:16px 20px;font-size:14.5px}
 .gift{margin-top:14px;font-size:14px;color:var(--sub)}
-/* zero */
-.zero{background:var(--green);color:var(--white)}
-.zero .label{color:rgba(255,255,255,.7)}
-.zero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-@media(max-width:860px){.zero .wrap{grid-template-columns:1fr}}
-.zero .big{font-family:var(--latin);font-size:56px;font-weight:500;line-height:1}
-.zero .big span{font-family:var(--sans);font-size:16px;margin-left:6px}
-.zero ul{list-style:none;margin-top:22px;font-size:15px}
-.zero li{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.18)}
-.compare{background:rgba(255,255,255,.08);border-radius:22px;padding:28px}
-.compare h3{font-family:var(--serif);font-size:20px;font-weight:600;margin-bottom:14px}
-.compare table{width:100%;border-collapse:collapse;font-size:14px}
-.compare td{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.18)}
-.compare td:last-child{text-align:right;font-family:var(--latin);font-size:16px}
-.compare p{font-size:13px;opacity:.8;margin-top:14px}
 /* flow */
 .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:40px;counter-reset:s}
 @media(max-width:900px){.steps{grid-template-columns:1fr}}
@@ -432,20 +417,20 @@ footer .wrap{border-top:1px solid rgba(243,239,232,.15);padding-top:28px;display
   <div class="plans">
    <div class="plan reveal">
     <h3>ライト</h3>
-    <div class="price"><span>月</span>¥3,980<small>税込</small></div>
+    <div class="price"><span>月</span>¥4,980<small>税込</small></div>
     <p class="for">まずは安心して持っておきたい方に。</p>
     <ul><li>サーバー・ドメイン・SSLの費用込みで管理</li><li>月1回の軽い更新（文章・写真の差し替え）</li><li>バックアップ</li><li>毎月の成果レポート（閲覧数・電話／予約ボタンが押された回数）</li></ul>
    </div>
    <div class="plan rec reveal">
     <div class="badge">おすすめ</div>
     <h3>スタンダード</h3>
-    <div class="price"><span>月</span>¥7,980<small>税込</small></div>
+    <div class="price"><span>月</span>¥9,800<small>税込</small></div>
     <p class="for">お知らせやキャンペーンを、こまめに出したい方に。</p>
     <ul><li>ライトの内容すべて</li><li>月3回までの更新</li><li>季節のお知らせ・キャンペーン文の作成</li><li>Googleマップ（Googleビジネスプロフィール）の情報更新</li><li>AI検索（ChatGPT・GoogleのAI回答など）にも伝わりやすい「よくある質問」の整備</li></ul>
    </div>
    <div class="plan reveal">
     <h3>プラス</h3>
-    <div class="price"><span>月</span>¥14,800<small>税込</small></div>
+    <div class="price"><span>月</span>¥19,800<small>税込</small></div>
     <p class="for">ホームページもSNSも、まとめて任せたい方に。</p>
     <ul><li>スタンダードの内容すべて</li><li>軽い更新は回数無制限</li><li>成果レポートをもとにした毎月の改善提案</li><li>Instagram用リール 月2本込み</li></ul>
    </div>
@@ -484,30 +469,6 @@ footer .wrap{border-top:1px solid rgba(243,239,232,.15);padding-top:28px;display
  </div>
 </section>
 
-<section class="zero">
- <div class="wrap">
-  <div class="reveal">
-   <div class="label">Zero initial cost</div>
-   <h2 class="split">初期費用0円でも、<br>始められます。</h2>
-   <div class="big">¥9,800<span>／月（税込）</span></div>
-   <ul>
-    <li>梅「はじめの一枚」の制作</li>
-    <li>＋ スタンダードの保守（月3回までの更新など）</li>
-    <li>最低契約期間 24か月</li>
-    <li>25か月目からは、スタンダード（月¥7,980）に切り替わります</li>
-   </ul>
-  </div>
-  <div class="compare reveal">
-   <h3>総額は、ほとんど変わりません</h3>
-   <table>
-    <tr><td>梅 ¥49,800 ＋ スタンダード24か月</td><td>¥241,320</td></tr>
-    <tr><td>初期費用0円プラン 24か月</td><td>¥235,200</td></tr>
-   </table>
-   <p>まとまった初期費用を用意しなくても、同じ内容を月々の支払いで始められます。どちらが合うかは、ご相談のときに一緒に考えましょう。</p>
-  </div>
- </div>
-</section>
-
 <section id="flow">
  <div class="wrap">
   <div class="reveal">
@@ -538,7 +499,6 @@ footer .wrap{border-top:1px solid rgba(243,239,232,.15);padding-top:28px;display
   <details><summary>写真がないのですが、大丈夫ですか？</summary><p>スマホで撮った写真でも、明るい時間に撮るなどのコツをお伝えします。写真がそろうまでは、写真を使わないデザインで先に公開することもできます。</p></details>
   <details><summary>Googleマップや、ChatGPTなどのAI検索に出るようになりますか？</summary><p>スタンダード以上では、Googleマップの掲載情報（営業時間・メニュー・お知らせなど）を最新に保ち、ホームページにはお店から伺った事実をもとに「よくある質問」を整えます。情報が正しくそろっていることは、お客様にもAIにも伝わりやすくなる土台になります。ただし、表示されるかどうかや順位はGoogleや各サービスが決めるため、保証はできません。</p></details>
   <details><summary>公開後に自分で文章を直すことはできますか？</summary><p>保守プランでは、変更したい内容をメッセージで送っていただくだけで、こちらで更新します。ご自身で触る必要はありません。</p></details>
-  <details><summary>初期費用0円プランは、途中で解約できますか？</summary><p>最低契約期間は24か月です。期間を過ぎたあとは、いつでも解約できます。期間内のご事情については、お気軽にご相談ください。</p></details>
   <details><summary>立川・多摩エリア以外でも頼めますか？</summary><p>やりとりはメッセージやメールで進めますので、エリアに関わらずご相談いただけます。</p></details>
  </div>
 </section>
