@@ -67,7 +67,7 @@ h1{writing-mode:vertical-rl;font-size:clamp(25px,7.2vw,32px);line-height:1.6;let
 (function(){
 'use strict';
 var N=44,I0=0,MAP=[0.05, 0.24, 0.42, 0.6, 0.8, 1],DIR='{{IMG}}',HOOK=null,DRAW=null;
-var $=function(i){return document.getElementById(i)},cv=$('cv'),pos=$('pos'),stage=$('stage'),c=cv.getContext&&cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var $=function(i){return document.getElementById(i)},cv=$('cv'),pos=$('pos'),stage=$('stage'),c=cv.getContext&&cv.getContext('2d',{alpha:DRAW!==null}),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function cl(x){return x<0?0:x>1?1:x}function sm(a,b,x){x=cl((x-a)/(b-a));return x*x*(3-2*x)}
 /* 見出しを言葉の切れ目で折り返す */
 if(window.Intl&&Intl.Segmenter)document.querySelectorAll('h1,h2').forEach(function(h){var out=[],seg=new Intl.Segmenter('ja',{granularity:'word'}),kana=/^[\u3041-\u3096ー]+$/;Array.from(seg.segment(h.textContent)).forEach(function(w){var t=w.segment,p=out[out.length-1];if(p&&(/^[、。，．・！？」』）ー]/.test(t)||kana.test(t)&&!/[、。！？]$/.test(p)&&(p+t).length<9||/[「『（]$|^[おご]$/.test(p)))out[out.length-1]+=t;else out.push(t)});h.textContent='';out.forEach(function(t){var i=document.createElement('i');i.textContent=t;h.appendChild(i)})});
@@ -93,7 +93,7 @@ function draw(){var e=1-Math.pow(1-open,3),p=S<.01?I0+(MAP[0]-I0)*e:prog(S);if(o
 function tick(t){run=0;var dt=Math.min(50,t-last||16);last=t;if(calm){S=Math.round(Math.min(5,aim));open=1;rest=1;draw();return}
  if(open<1)open=Math.min(1,open+dt/(aim>.01?300:2000));var g=aim-S;S+=g*(1-Math.exp(-dt/90));if(Math.abs(g)<.0006)S=aim;/* 止まったら、絵の重なりを残さない */rest=Math.abs(g)<.012&&open>=1?Math.min(1,rest+dt/160):Math.max(0,rest-dt/90);draw();if(S!==aim||open<1||rest>0&&rest<1||S===aim&&rest<1)go()}
 function go(){if(!run)run=requestAnimationFrame(tick)}
-function size(){var w=cv.clientWidth,h=cv.clientHeight,d=Math.min(window.devicePixelRatio||1,1.6);if(!w)return;W=cv.width=Math.round(w*d);H=cv.height=Math.round(h*d)}
+function size(){var w=cv.clientWidth,h=cv.clientHeight,d=Math.min(window.devicePixelRatio||1,w<900?1.25:1.6);if(!w)return;W=cv.width=Math.round(w*d);H=cv.height=Math.round(h*d)}
 function on(){aim=Math.min(5.2,where());if(!run)last=performance.now();go()}
 addEventListener('scroll',on,{passive:true});addEventListener('resize',function(){size();on()});
 size();aim=S=Math.min(5.2,where());if(S>.05)open=1;for(var k=0;k<4;k++)load();go();
