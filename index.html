@@ -256,6 +256,95 @@ footer .wrap{border-top:1px solid rgba(243,239,232,.15);padding-top:28px;display
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
 .reveal.on{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+/* works */
+.wlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:40px}
+.work{border-radius:26px;padding:26px;background:var(--white);display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto;gap:24px 22px}
+.work.type{background:var(--green);color:var(--white)}
+.wname{writing-mode:vertical-rl;font-family:var(--serif);font-weight:600;font-size:clamp(46px,5.4vw,62px);line-height:1.3;letter-spacing:.08em;margin:0;justify-self:end;white-space:nowrap}
+.wname small{font-size:.5em;letter-spacing:.1em;font-weight:500;margin-top:.5em}
+.reel{position:relative;width:100%;max-width:290px;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:var(--paper2)}
+.reel video{width:100%;height:100%;object-fit:cover;display:block;background:#141312}
+.reel .soon{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;font-size:14px;line-height:1.7;color:var(--sub)}
+.reel .tri{width:62px;height:62px;border-radius:50%;background:var(--white);display:flex;align-items:center;justify-content:center;flex:none}
+.reel .tri:after{content:"";margin-left:5px;border-left:17px solid var(--ink);border-top:10.5px solid transparent;border-bottom:10.5px solid transparent}
+.reel .soon .tri{background:none;border:1px solid var(--wood);opacity:.8}
+.reel .play{isolation:isolate;position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:rgba(31,29,26,.12);display:flex;align-items:center;justify-content:center;color:var(--ink);font:inherit}
+.reel .play:focus-visible{outline:3px solid var(--green);outline-offset:-6px}
+.reel .play img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.secs{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-width:0}
+.secs p{font-family:var(--latin);font-weight:400;font-size:clamp(104px,13vw,158px);line-height:.86;letter-spacing:-.045em;white-space:nowrap}
+.secs p{margin-left:-.05em}
+.works .lead span{display:inline-block}
+.secs p span{font-family:var(--serif);font-size:.2em;letter-spacing:0;margin-left:.45em}
+.secs i{display:block;height:1px;background:rgba(255,253,249,.35)}
+.winfo{grid-column:1/-1;font-size:14px;line-height:1.75}
+.winfo .acc{display:inline-block;font-family:var(--latin);font-size:17px;letter-spacing:.03em;text-underline-offset:5px;text-decoration-thickness:1px;padding:6px 0;margin-bottom:8px}
+.winfo dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 18px;border-top:1px solid var(--line);padding-top:14px}
+.winfo dt{color:var(--sub)}
+.type .winfo dl{border-color:rgba(255,253,249,.35)}
+.type .winfo dt{color:#DCE5DC}
+.work.type:last-child:nth-child(odd){grid-column:1/-1}
+.wnote{text-wrap:balance;margin-top:20px;font-size:13px;color:var(--sub)}
+@media(max-width:860px){.wlist{grid-template-columns:1fr}.work{padding:20px;gap:20px 16px}.wname{font-size:clamp(34px,10.4vw,46px)}.reel{max-width:none}.secs p{font-size:clamp(88px,28vw,150px)}}
+@media(min-width:600px) and (max-width:860px){.reel{max-width:330px}}
+/* ===== 名刺が、スマホのページになる ===== */
+.hero{position:relative;padding:0;overflow:visible;margin-top:-65px}
+.stage{position:relative;height:100vh;min-height:560px;overflow:hidden;background:var(--paper)}
+.hero h1{font-size:clamp(33px,9.4vw,58px);line-height:1.42;letter-spacing:.05em;margin:0}
+.hero h1 i{display:inline-block;font-style:normal}
+.open{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:88px 24px 22px;z-index:3;pointer-events:none}
+.open a{pointer-events:auto}
+.foot p{font-size:14.5px;line-height:1.85;color:#4F493F;margin-bottom:16px}
+.hero .ctas{display:flex;gap:10px;flex-wrap:nowrap}.hero .ctas .btn{flex:1 1 0;padding:15px 8px;white-space:nowrap;background-clip:padding-box}
+.hero .ctas .btn-line{background-color:var(--paper)}
+.sun{position:absolute;inset:-20% -40%;pointer-events:none;transform:translateX(var(--sx,0))}
+.sun i{position:absolute;top:-10%;height:120%;width:17%;left:34%;background:rgba(255,253,246,.62);transform:skewX(-24deg)}.sun i+i{left:55%;width:12%}
+.scene{position:absolute;inset:0;perspective:1100px;perspective-origin:50% 46%}
+.obj,.shadow{position:absolute;left:50%;top:0;width:var(--w);margin-left:calc(var(--w)/-2);transform-style:preserve-3d;will-change:transform}
+.obj{height:0;--w:240px;--h:130px}.shadow{height:var(--h);background:#4A3B28;filter:blur(16px);opacity:.3;border-radius:6px}
+.pn{position:absolute;left:0;top:var(--h);width:var(--w);height:var(--h);transform-origin:50% 0;transform-style:preserve-3d}
+.p1{top:0}
+.fc{position:absolute;inset:0;overflow:hidden;background:#FFFEFA;backface-visibility:hidden;-webkit-backface-visibility:hidden;color:var(--ink);font-family:var(--serif)}
+.fc.z{transform:rotateY(180deg);background:#EFE9DD}
+.fc:after{content:"";position:absolute;inset:0;background:#3A2E1E;opacity:var(--sh,0);pointer-events:none}
+.p1>.a{display:flex;flex-direction:column;justify-content:center;padding:0 calc(var(--w)*.1)}
+.p1>.a b{font-weight:600;font-size:calc(var(--w)*.125);letter-spacing:.1em;line-height:1.4}.p1>.a span{font-size:calc(var(--w)*.054);letter-spacing:.08em;color:#5A5347}
+.p2 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.p3 dl{position:absolute;inset:0;display:grid;grid-template-columns:auto 1fr;align-content:center;gap:calc(var(--w)*.03) calc(var(--w)*.07);padding:0 calc(var(--w)*.1);font-size:calc(var(--w)*.062);line-height:1.5}
+.p3 dt{color:#6B645A}.p3 dd{font-weight:600}
+.prt,.ui{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--w)*.035);padding:0 calc(var(--w)*.09)}
+.prt{padding-left:calc(var(--w)*.1);font-size:calc(var(--w)*.054);line-height:1.5;color:#4F493F;opacity:calc(1 - var(--m,0)*2.4)}
+.ui{opacity:calc(var(--m,0)*2.2 - 1.2);font-family:var(--sans);font-weight:700;font-size:calc(var(--w)*.057)}
+.ui span{position:relative;display:flex;align-items:center;justify-content:center;height:calc(var(--w)*.17);border-radius:calc(var(--w)*.03);transform:translateY(calc((1 - var(--m,0))*14px)) scale(var(--ps,1))}
+.ui .g{--ps:1!important;border:1.5px solid var(--ink)}.ui .k{background:var(--ink);color:var(--paper);overflow:hidden;isolation:isolate}
+.ui em{z-index:-1;position:absolute;left:50%;top:50%;width:calc(var(--w)*1);height:calc(var(--w)*1);margin:calc(var(--w)*-.5);border-radius:50%;background:#D2643C;transform:scale(var(--rp,0));opacity:calc(.75 - var(--rp,0)*.75)}
+.frame{position:absolute;left:-9px;right:-9px;top:-22px;height:calc(var(--h)*4 + 44px);border-radius:26px;background:#171613;opacity:var(--f,0);transform:translateZ(-3px) scale(calc(.93 + var(--f,0)*.07))}
+.wash{position:absolute;left:0;right:0;top:0;height:calc(var(--h)*4);background:var(--white);opacity:var(--ws,0);transform:translateZ(1px);pointer-events:none}
+.caps p{position:absolute;left:24px;right:24px;top:80px;text-align:center;font-family:var(--serif);font-weight:600;font-size:clamp(20px,5.6vw,30px);line-height:1.5;letter-spacing:.05em;opacity:0;z-index:2}
+.fic{position:absolute;left:16px;right:16px;bottom:10px;text-align:center;font-size:11px;line-height:1.5;color:#5F584D;opacity:var(--fc,0);letter-spacing:0}
+.enter{position:absolute;left:0;right:0;top:0;height:100%;z-index:4;background:var(--white);display:flex;flex-direction:column;justify-content:center;padding:76px 24px 20px;opacity:0;visibility:hidden}
+.enter h2{margin:0 0 20px;font-size:clamp(27px,7.4vw,44px)}
+.enter .offer{background:var(--paper);margin:0;max-width:none}.enter .t span,.enter .zero0 span{display:inline-block}
+.hero .enter .ctas{flex-direction:column;margin-top:18px}.hero .enter .ctas .btn{flex:none;padding:16px 20px}.hero .enter .btn-line{background-color:var(--white)}
+.offers{background:var(--white);padding:36px 0 84px}
+.offers+.marq+.set{padding-top:88px}
+.pv{animation:none!important}
+.points b{display:inline-block}
+/* 動く表示 */
+.live{height:calc(100vh + 300vh)}
+.live .stage{position:sticky;top:0;will-change:auto}
+@supports(height:1svh){.stage{height:100svh}.live{height:calc(100svh + 300svh)}.live .stage{height:100lvh}.live .open,.live .enter{bottom:auto;height:100svh}}
+/* 動きを減らす設定・古い機種：開いた形のまま止めて見せる */
+.still .stage{height:auto;overflow:hidden}
+.still .open{position:relative;height:auto;gap:22px}
+.still .scene{position:relative;height:640px;perspective:none}.still .obj{--w:270px;--h:146px;top:26px;--m:1;--f:1}.still .shadow{display:none}
+.still .enter{position:relative;height:auto;opacity:1;visibility:visible;padding:56px 24px 0}.still .stage{padding-bottom:0}.still .caps{display:none}.still .fic{position:static;opacity:1;padding:0 16px 28px}
+@media(min-width:900px){
+ .open{padding:16vh 8vw 9vh;justify-content:center;gap:34px}.foot{max-width:480px}.foot p{font-size:16px;margin-bottom:24px}.hero .ctas .btn{flex:none;padding:17px 34px}
+ .caps p{left:8vw;right:auto;top:44vh;font-size:36px;text-align:left}
+ .enter{padding:90px 8vw 40px}.enter .offer{max-width:560px}.hero .enter .ctas{flex-direction:row}
+}
+@media(max-height:640px) and (max-width:899px){.enter h2{font-size:23px;margin-bottom:12px}.enter .offer{padding:13px 18px}.hero .enter .ctas{margin-top:12px;gap:8px}.hero .enter .ctas .btn{padding:12px 16px}}
 </style>
 </head>
 <body>
@@ -264,6 +353,7 @@ footer .wrap{border-top:1px solid rgba(243,239,232,.15);padding-top:28px;display
   <a class="logo" href="#top">ICHIMAI<span>.</span></a>
   <nav>
    <a href="#set">セット内容</a>
+   <a href="#works">制作実績</a>
    <a href="#flow">流れ</a>
    <a href="#pricing">ほかのプラン</a>
    <a href="#faq">よくある質問</a>
@@ -273,33 +363,50 @@ footer .wrap{border-top:1px solid rgba(243,239,232,.15);padding-top:28px;display
 </header>
 
 <main id="top">
-<section class="hero">
- <div class="blobs" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="blob b4"></i></div>
- <div class="wrap">
-  <div class="reveal">
-   <div class="label">Web &amp; Short Video · Tachikawa</div>
-   <h1 class="split">小さなお店にも、<br>いいデザインを。</h1>
-   <p class="sub">スマホ用のページ1枚と、お店の紹介動画（30秒）を、セットでお作りします。工務店・写真スタジオ・小さな宿など、立川・多摩のお店を中心にお手伝いしています。</p>
-   <div class="ctas">
-    <a class="btn btn-dark" href="https://ig.me/m/ichimai.studio" target="_blank" rel="noopener">Instagram DMで相談する</a>
-    <a class="btn btn-line" href="#set">セットの内容を見る</a>
-   </div>
-   <div class="offer">
-    <div class="t">ページ＋紹介動画のセット｜モニター価格・先着5社</div>
-    <div class="pr">¥<span class="count" data-to="49800">49,800</span><small>税込</small></div>
-    <div class="sub2">紹介動画だけなら ¥19,800（税込）</div>
-    <div class="zero0">完成品を見て合わなければ、お支払いは0円です。</div>
+<section class="hero still" id="hero">
+ <div class="stage" id="stage">
+  <div class="sun" aria-hidden="true"><i></i><i></i></div>
+  <div class="open">
+   <h1>小さなお店にも、<br>いいデザインを。</h1>
+   <div class="foot">
+    <p>スマホ用のページ1枚と、お店の紹介動画（30秒）を、セットでお作りします。立川・多摩の、工務店・写真スタジオ・小さな宿などをお手伝いしています。</p>
+    <div class="ctas"><a class="btn btn-dark" href="https://ig.me/m/ichimai.studio" target="_blank" rel="noopener">DMで相談する</a><a class="btn btn-line" href="#pricing">料金へ進む</a></div>
    </div>
   </div>
-  <div class="visual reveal">
-   <div class="pvwrap">
-    <div class="pv"><video src="sample/promo/ichimai-promo-15s.mp4" poster="sample/promo/poster.jpg" autoplay muted loop playsinline controls preload="metadata"></video></div>
-    <div class="badge0" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="cp" d="M60,60 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/></defs><text font-size="10.5" letter-spacing="2.2" fill="#1F1D1A" font-family="Zen Kaku Gothic New,sans-serif"><textPath href="#cp">先着5社 ・ モニター募集中 ・ ICHIMAI. ・ 先着5社 ・</textPath></text></svg><div class="c">合わなければ<br>0円</div></div>
+  <div class="caps" aria-hidden="true"><p>一枚の名刺が、</p><p>スマホの1ページになる。</p><p>写真は動き、連絡先は押せる。</p></div>
+  <div class="scene" aria-hidden="true">
+   <div class="shadow" id="shadow"></div>
+   <div class="obj" id="obj">
+    <div class="frame" id="frame"></div>
+    <div class="pn p1"><div class="fc a"><b>森工務店</b><span>木の家を、ていねいに。</span></div><div class="fc z"></div>
+     <div class="pn p2"><div class="fc a"><video id="hv" muted loop playsinline preload="none" poster="preview/ugoku-c2ca2c/house.jpg" data-src="preview/ugoku-c2ca2c/house.mp4"></video></div><div class="fc z"></div>
+      <div class="pn p3"><div class="fc a"><dl><dt>営業時間</dt><dd>9:00 – 18:00</dd><dt>定休日</dt><dd>日曜日</dd></dl></div><div class="fc z"></div>
+       <div class="pn p4"><div class="fc a"><div class="prt"><span>電話　000-0000-0000</span><span>住所　○○市木の町 1-2-3</span></div><div class="ui"><span class="k"><em></em>電話で相談する</span><span class="g">地図を見る</span></div></div><div class="fc z"></div></div>
+      </div>
+     </div>
+    </div>
+    <div class="wash" id="wash"></div>
    </div>
-   <div class="cap">ICHIMAI. の15秒の見本（音はタップで出ます）</div>
+  </div>
+  <p class="fic">※ 森工務店は架空のお店です。映像はイメージです。</p>
+  <div class="enter" id="enter">
+   <h2>ページと紹介動画の、<br>セットです。</h2>
+   <div class="offer">
+    <div class="t"><span>ページ＋紹介動画のセット｜</span><span>モニター価格・先着5社</span></div>
+    <div class="pr">¥49,800<small>税込</small></div>
+    <div class="sub2">紹介動画だけなら ¥19,800（税込）</div>
+    <div class="zero0"><span>完成品を見て合わなければ、</span><span>お支払いは0円です。</span></div>
+   </div>
+   <div class="ctas"><a class="btn btn-dark" href="https://ig.me/m/ichimai.studio" target="_blank" rel="noopener">Instagram DMで相談する</a><a class="btn btn-line" href="#set">セットの内容を見る</a></div>
   </div>
  </div>
- <div class="scue" aria-hidden="true"><i></i></div>
+</section>
+
+<section class="offers">
+ <div class="wrap reveal">
+  <div class="pv"><video data-src="preview/ugoku-c2ca2c/promo-light.mp4" poster="sample/promo/poster.jpg" muted loop playsinline controls preload="none"></video></div>
+  <div class="cap">ICHIMAI. の15秒の見本（音はタップで出ます）</div>
+ </div>
 </section>
 <div class="marq" aria-hidden="true"><div><span>工務店・リフォーム</span><b>●</b><span>外構・造園</span><b>●</b><span>写真スタジオ</span><b>●</b><span>小さな宿・ペンション</span><b>●</b><span>ピラティス・パーソナルジム</span><b>●</b><span>ペットサロン</span><b>●</b><span>工務店・リフォーム</span><b>●</b><span>外構・造園</span><b>●</b><span>写真スタジオ</span><b>●</b><span>小さな宿・ペンション</span><b>●</b><span>ピラティス・パーソナルジム</span><b>●</b><span>ペットサロン</span><b>●</b><span>工務店・リフォーム</span><b>●</b><span>外構・造園</span><b>●</b><span>写真スタジオ</span><b>●</b><span>小さな宿・ペンション</span><b>●</b><span>ピラティス・パーソナルジム</span><b>●</b><span>ペットサロン</span><b>●</b><span>工務店・リフォーム</span><b>●</b><span>外構・造園</span><b>●</b><span>写真スタジオ</span><b>●</b><span>小さな宿・ペンション</span><b>●</b><span>ピラティス・パーソナルジム</span><b>●</b><span>ペットサロン</span><b>●</b></div></div>
 
@@ -336,7 +443,7 @@ footer .wrap{border-top:1px solid rgba(243,239,232,.15);padding-top:28px;display
   </div>
   <div class="grid3 bubbles">
    <div class="card reveal pop"><div class="no">01</div><h3>いい施工事例や写真は、<br>Instagramにあるのに</h3><p>ホームページが無い、または何年も更新していない。せっかくの仕事ぶりが、検索した人に届いていない。</p></div>
-   <div class="card reveal pop"><div class="no">02</div><h3>スマホで見ると、<br>文字が小さくて読みにくい</h3><p>お客さんのほとんどはスマホから。最初の1画面で、何のお店か伝わっていますか。</p></div>
+   <div class="card reveal pop"><div class="no">02</div><h3>スマホで見ると、<br>文字が小さくて読みにくい</h3><p>スマホで開いたとき、最初の1画面で、何のお店か伝わっていますか。</p></div>
    <div class="card reveal pop"><div class="no">03</div><h3>動画も作りたいけど、<br>手が回らない</h3><p>リールが大事なのは分かっている。でも編集する時間がない。制作会社に頼むと、ページも動画も高くつきそう。</p></div>
   </div>
  </div>
@@ -367,11 +474,39 @@ footer .wrap{border-top:1px solid rgba(243,239,232,.15);padding-top:28px;display
    </div>
   </div>
   <div class="points reveal">
-   <div><b>✓ 3秒で伝わる</b><br>店名とコンセプトを、最初の画面に。</div>
+   <div><b>✓ 何のお店か、すぐ分かる</b><br>店名とコンセプトを、最初の画面に。</div>
    <div><b>✓ 大きく読みやすい</b><br>スマホで、そのまま読める文字の大きさに。</div>
    <div><b>✓ 相談まで1タップ</b><br>電話・問い合わせのボタンを、迷わない場所に。</div>
   </div>
   <p class="cap" style="margin-top:18px">※ 架空のお店でつくったイメージです</p>
+ </div>
+</section>
+
+<section class="works" id="works">
+ <div class="wrap">
+  <div class="reveal">
+   <div class="label">Works</div>
+   <h2 class="split">制作実績</h2>
+   <p class="lead"><span>モニターとして、無料でお作りした</span><span>紹介リールです。</span></p>
+  </div>
+  <div class="wlist">
+   <article class="work reveal">
+    <div class="reel" data-src="works/yamaki-koumuten-15s.mp4" data-poster="works/yamaki-koumuten-poster.jpg" data-name="八巻工務店様の紹介リール"><div class="soon"><span class="tri" aria-hidden="true"></span>ここに<br>動画が入ります</div></div>
+    <h3 class="wname">八巻工務店<small>様</small></h3>
+    <div class="winfo">
+     <a class="acc" href="https://www.instagram.com/yamakikoumuten/" target="_blank" rel="noopener">@yamakikoumuten</a>
+     <dl><dt>お店</dt><dd>相模原市・工務店</dd><dt>内容</dt><dd>紹介リール 15秒・1本</dd><dt>制作</dt><dd>2026年12月・モニター制作</dd></dl>
+    </div>
+   </article>
+   <article class="work type reveal">
+    <div class="secs" aria-hidden="true"><p>15<span>秒</span></p><i></i><p>15<span>秒</span></p></div>
+    <h3 class="wname">子供写真館<br>マルコスタジオ<small>様</small></h3>
+    <div class="winfo">
+     <dl><dt>お店</dt><dd>国分寺市・写真スタジオ</dd><dt>内容</dt><dd>紹介リール 15秒・2本</dd><dt>制作</dt><dd>2026年12月・モニター制作</dd></dl>
+    </div>
+   </article>
+  </div>
+  <p class="wnote reveal">※ 実際のお店の紹介リールです。「架空のお店」と書いてある見本とは別のものです。</p>
  </div>
 </section>
 
@@ -571,10 +706,75 @@ footer .wrap{border-top:1px solid rgba(243,239,232,.15);padding-top:28px;display
   if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return;}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');e.target.querySelectorAll('.count').forEach(count);io.unobserve(e.target);}})},{threshold:.12});
   els.forEach(function(e){io.observe(e)});
+  // works: play on tap only
+  document.querySelectorAll('.reel[data-src]').forEach(function(r){
+    var s=r.dataset.src;if(!s)return;
+    var b=document.createElement('button');b.type='button';b.className='play';b.setAttribute('aria-label',r.dataset.name+'を再生する（音が出ます）');
+    if(r.dataset.poster){var im=document.createElement('img');im.src=r.dataset.poster;im.alt='';im.loading='lazy';b.appendChild(im)}
+    var t=document.createElement('span');t.className='tri';b.appendChild(t);
+    r.replaceChildren(b);
+    b.addEventListener('click',function(){
+      var v=document.createElement('video');v.src=s;v.controls=true;v.playsInline=true;v.preload='auto';if(r.dataset.poster)v.poster=r.dataset.poster;
+      v.setAttribute('aria-label',r.dataset.name);r.replaceChildren(v);v.focus();var p=v.play();if(p&&p.catch)p.catch(function(){});
+    });
+  });
   // floating CTA after the hero
   var f=document.getElementById('fcta'),hero=document.querySelector('.hero'),ct=document.getElementById('contact');
   function upd(){var y=window.scrollY,hb=hero.offsetTop+hero.offsetHeight,cb=ct.getBoundingClientRect().top;f.classList.toggle('show',y>hb-200&&cb>window.innerHeight*.6)}
   window.addEventListener('scroll',upd,{passive:true});upd();
+})();
+</script>
+<script>
+(function(){
+  /* 名刺が折り開いて、スマホのページになる。p は 0（置いてある）→ 1（中へ入る） */
+  var hero=document.getElementById('hero'),stage=document.getElementById('stage'),obj=document.getElementById('obj'),sh=document.getElementById('shadow'),hv=document.getElementById('hv');
+  var calm=matchMedia('(prefers-reduced-motion: reduce)').matches||!(window.CSS&&CSS.supports('transform-style','preserve-3d'));
+  document.querySelectorAll('.pv video[data-src]').forEach(function(v){
+    if(!('IntersectionObserver' in window)){v.src=v.dataset.src;return}
+    new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;if(!calm){var q=v.play();if(q&&q.catch)q.catch(function(){})}}else v.pause()})},{threshold:.35}).observe(v)});
+  if(calm){return}
+  hero.classList.remove('still');hero.classList.add('live');
+  var ps=[].slice.call(obj.querySelectorAll('.pn')),caps=[].slice.call(hero.querySelectorAll('.caps p')),open=hero.querySelector('.open'),h1=hero.querySelector('h1'),foot=hero.querySelector('.foot'),enter=document.getElementById('enter');
+  var W,V,Hs,w,h,wide,y0,yc,p=0,aim=0,t0=0,born=0,run=0,last=0,playing=false;
+  function cl(x){return x<0?0:x>1?1:x}
+  function sm(a,b,x){x=cl((x-a)/(b-a));return x*x*(3-2*x)}
+  function mix(a,b,t){return a+(b-a)*t}
+  function size(){W=stage.clientWidth;V=open.clientHeight;Hs=stage.clientHeight;wide=W>=900;
+    var top=wide?90:136,bot=wide?60:54,room=V-top-bot-44;w=Math.min(room/2.16,W*(wide?.3:.72),330);h=w*.54;
+    obj.style.setProperty('--w',w+'px');obj.style.setProperty('--h',h+'px');sh.style.setProperty('--w',w+'px');sh.style.setProperty('--h',h+'px');
+    yc=top+22+room/2;
+    var a=h1.getBoundingClientRect(),b=foot.getBoundingClientRect(),s=open.getBoundingClientRect().top;
+    y0=wide?V*.5:(a.bottom-s+b.top-s)/2}
+  function draw(){
+    var fall=1-Math.pow(1-born,3),lift=sm(.05,.27,p),o2=sm(.19,.36,p),o3=sm(.31,.48,p),o4=sm(.43,.60,p),m=sm(.60,.70,p),z=sm(.84,1,p);
+    var an=[0,-178*(1-o2),178*(1-o3),-178*(1-o4)],cum=0,y=0,lo=0,hi=0,c=[];
+    for(var i=0;i<4;i++){cum+=an[i];c.push(cum);y+=h*Math.cos(cum*Math.PI/180);lo=Math.min(lo,y);hi=Math.max(hi,y)}
+    for(i=1;i<4;i++)ps[i].style.transform='translateZ('+(-.4*(i%2?1:-1))+'px) rotateX('+an[i].toFixed(2)+'deg)';
+    for(i=0;i<4;i++)ps[i].firstElementChild.style.setProperty('--sh',(Math.min(1,Math.abs(Math.sin(c[i]*Math.PI/180)))*.34).toFixed(3));
+    var mid=(lo+hi)/2,cx=wide?W*.21:0,base=wide?1.12:Math.min(1,W*.68/w);
+    var rx=mix(50,0,lift)+(1-born)*30*(1-fall),rz=mix(-13,0,lift)+(1-fall)*-70,ry=lift*(1-sm(.5,.68,p))*(-30+52*sm(.22,.56,p)),sc=mix(base,1,lift);
+    var dy=mix(y0,yc,lift),dz=(1-fall)*560+Math.sin(lift*Math.PI)*60;
+    if(z>0){var big=Math.max(W/w,Hs/(h*4))*1.5;sc*=Math.pow(big,z);dy=mix(dy,Hs/2,z);cx*=1-z}
+    obj.style.transform='translate3d('+cx.toFixed(1)+'px,'+dy.toFixed(1)+'px,'+dz.toFixed(1)+'px) rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg) rotateZ('+rz.toFixed(2)+'deg) scale('+sc.toFixed(4)+') translateY('+(-mid).toFixed(1)+'px)';
+    var so=(1-lift)*fall;sh.style.opacity=(.34*so).toFixed(3);sh.style.transform='translate3d('+(cx+10+(1-fall)*70+lift*60).toFixed(1)+'px,'+(y0+14+(1-fall)*60+lift*90).toFixed(1)+'px,-2px) rotateX(50deg) rotateZ('+rz.toFixed(2)+'deg) scale('+(sc*(1+lift*.3)).toFixed(3)+') translateY('+(-h/2)+'px)';
+    var st=obj.style;st.setProperty('--m',m.toFixed(3));st.setProperty('--f',sm(.59,.65,p).toFixed(3));st.setProperty('--ws',sm(.86,.94,p).toFixed(3));
+    var tap=sm(.735,.79,p),pr=sm(.72,.74,p)*(1-sm(.75,.78,p));st.setProperty('--rp',(tap>=1?0:tap).toFixed(3));st.setProperty('--ps',(1-pr*.06).toFixed(3));
+    var r=(m*17).toFixed(1)+'px';ps[0].firstElementChild.style.borderRadius=r+' '+r+' 0 0';ps[3].firstElementChild.style.borderRadius='0 0 '+r+' '+r;
+    var go=sm(.03,.13,p);open.style.opacity=(1-go).toFixed(3);open.style.transform='translateY('+(-go*36).toFixed(1)+'px)';open.style.visibility=go>.99?'hidden':'';
+    var cp=[[.15,.21,.32,.36],[.37,.43,.60,.64],[.65,.70,.83,.87]];caps.forEach(function(e,k){var q=cp[k],a=sm(q[0],q[1],p)*(1-sm(q[2],q[3],p));e.style.opacity=a.toFixed(3);e.style.transform='translateY('+((1-sm(q[0],q[1],p))*14).toFixed(1)+'px)'});
+    stage.style.setProperty('--fc',(sm(.2,.3,p)*(1-sm(.84,.9,p))).toFixed(3));stage.style.setProperty('--sx',(p*22-(1-fall)*10).toFixed(2)+'%');
+    var en=sm(.925,.985,p);enter.style.opacity=en.toFixed(3);enter.style.visibility=en<.01?'hidden':'visible';enter.style.transform='translateY('+((1-en)*22).toFixed(1)+'px)';
+    if(p>.12&&!hv.src){hv.src=hv.dataset.src;hv.load()}
+    var on=p>.60&&p<.97;if(on!==playing){playing=on;if(on){var q=hv.play();if(q&&q.catch)q.catch(function(){})}else hv.pause()}
+  }
+  function where(){return cl(window.scrollY/Math.max(1,hero.offsetHeight-V))}
+  function tick(t){run=0;var dt=Math.min(50,t-last||16);last=t;if(born<1)born=Math.min(1,born+dt/(aim>.01?260:1150));var g=aim-p;p+=g*(1-Math.exp(-dt/85));if(Math.abs(g)<.0004)p=aim;draw();if(p!==aim||born<1)go()}
+  function go(){if(!run)run=requestAnimationFrame(tick)}
+  function on(){aim=where();if(aim===p&&born>=1)return;if(!run)last=performance.now();go()}
+  addEventListener('scroll',on,{passive:true});
+  addEventListener('resize',function(){if(stage.clientWidth!==W||Math.abs(open.clientHeight-V)>2){size();draw();on()}});
+  size();aim=p=where();if(p>.02)born=1;last=performance.now();go();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){size();draw()});
 })();
 </script>
 </body>
