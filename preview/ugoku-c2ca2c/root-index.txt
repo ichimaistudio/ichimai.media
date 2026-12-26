@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ICHIMAI.｜スマホ用ページ＋紹介動画のセット制作（立川・多摩）</title>
+<meta name="description" content="立川・多摩エリアの工務店・写真スタジオ・小さな宿など、小さなお店のためのWeb制作。スマホ用ページ1枚とお店の紹介動画（30秒）のセットを¥49,800（モニター価格・先着5社）で。完成品を見て合わなければ、お支払いは0円です。">
+<meta property="og:title" content="ICHIMAI.｜スマホ用ページ＋紹介動画のセット制作">
+<meta property="og:description" content="スマホ用ページ1枚と、お店の紹介動画（30秒）をセットで¥49,800。完成品を見て合わなければ、お支払いは0円。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ichimaistudio.github.io/ichimai.media/sample/promo/poster.jpg">
+<meta property="og:url" content="https://ichimaistudio.github.io/ichimai.media/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F3EFE8; --paper2:#EAE4DA; --ink:#1F1D1A; --sub:#6B645A; --line:#D9D1C4;
+  --green:#2F5A45; --wood:#C9A98A; --white:#FFFDF9;
+  --serif:"Shippori Mincho","Noto Serif CJK JP","Hiragino Mincho ProN","Yu Mincho",serif;
+  --sans:"Zen Kaku Gothic New","Noto Sans CJK JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --latin:"Jost","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.9;letter-spacing:.03em}
+a{color:inherit}
+img{max-width:100%}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.label{font-family:var(--latin);font-size:12px;letter-spacing:.32em;color:var(--sub);text-transform:uppercase}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(28px,5.2vw,44px);line-height:1.45;margin:14px 0 22px;letter-spacing:.04em}
+.lead{color:var(--sub);max-width:640px}
+section{padding:96px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;padding:17px 30px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-dark{background:var(--ink);color:var(--paper)}
+.btn-line{border:1.5px solid var(--ink)}
+.btn-green{background:var(--green);color:var(--white)}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(243,239,232,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:.06em;text-decoration:none}
+.logo span{color:#D2643C}
+header nav{display:flex;gap:26px;align-items:center;font-size:14px}
+header nav a{text-decoration:none}
+header nav .btn{padding:10px 20px;font-size:13px}
+@media(max-width:760px){header nav a:not(.btn){display:none}}
+/* hero */
+.hero{padding:56px 0 88px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(36px,7.4vw,64px);line-height:1.35;letter-spacing:.05em;margin:18px 0 24px}
+.hero p.sub{font-size:17px;color:var(--sub);margin-bottom:34px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .note{margin-top:22px;font-size:13px;color:var(--sub)}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.pill-row span{font-size:12.5px;border:1px solid var(--line);background:var(--white);border-radius:999px;padding:6px 14px}
+/* phone */
+.phone{width:min(300px,78vw);aspect-ratio:9/18.6;margin:0 auto;border-radius:44px;background:#141312;padding:11px;box-shadow:0 40px 70px rgba(60,40,20,.18)}
+.screen{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:linear-gradient(180deg,#ead8c4 0%,#c8a283 55%,#5b4030 100%)}
+.screen .nav{position:absolute;top:26px;left:22px;right:22px;display:flex;justify-content:space-between;color:#fff;font-family:var(--latin);font-size:10px;letter-spacing:.25em}
+.screen .ph{position:absolute;top:34%;left:0;right:0;text-align:center;color:rgba(255,255,255,.75);font-size:11px;letter-spacing:.2em}
+.screen .body{position:absolute;left:22px;right:22px;bottom:24px;color:#fff}
+.screen .tag{font-family:var(--latin);font-size:10px;letter-spacing:.3em}
+.screen .nm{font-family:var(--serif);font-size:46px;font-weight:600;line-height:1.15;margin:4px 0 8px}
+.screen .cp{font-size:13px;line-height:1.7}
+.screen .b1{margin-top:16px;background:var(--white);color:#3B2A1E;border-radius:999px;text-align:center;font-size:12px;font-weight:700;padding:11px 0}
+.screen .b2{margin-top:8px;border:1px solid rgba(255,255,255,.8);border-radius:999px;text-align:center;font-size:11px;padding:9px 0}
+.cap{text-align:center;font-size:12px;color:var(--sub);margin-top:14px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero .visual{order:2}}
+/* hero offer */
+.offer{margin-top:26px;background:var(--white);border:1px solid var(--line);border-radius:20px;padding:20px 22px;max-width:460px}
+.offer .t{font-size:12.5px;color:var(--sub);letter-spacing:.08em}
+.offer .pr{font-family:var(--latin);font-size:40px;font-weight:500;line-height:1.1;margin:4px 0 2px}
+.offer .pr small{font-family:var(--sans);font-size:13px;color:var(--sub);margin-left:6px;font-weight:400}
+.offer .sub2{font-size:13.5px;color:var(--sub)}
+.offer .zero0{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;font-weight:700;color:var(--green)}
+.pv{width:min(280px,72vw);aspect-ratio:9/16;margin:0 auto;border-radius:30px;overflow:hidden;background:#141312;box-shadow:0 34px 64px rgba(60,40,20,.18)}
+.pv video{width:100%;height:100%;object-fit:cover;display:block}
+/* set */
+.set{background:var(--white)}
+.set .two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:36px}
+@media(max-width:860px){.set .two{grid-template-columns:1fr}}
+.set .item{background:var(--paper);border-radius:22px;padding:28px 26px}
+.set .item .no{font-family:var(--latin);font-size:13px;color:var(--green);letter-spacing:.2em}
+.set .item h3{font-family:var(--serif);font-weight:600;font-size:22px;margin:6px 0 12px}
+.set .item ul{list-style:none;font-size:14.5px}
+.set .item li{padding:5px 0 5px 22px;position:relative}
+.set .item li:before{content:"";position:absolute;left:2px;top:13px;width:10px;height:6px;border-left:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(-45deg)}
+.promise{margin-top:22px;border:1.5px solid var(--green);border-radius:22px;padding:26px 26px}
+.promise h3{font-family:var(--serif);font-weight:600;font-size:21px;margin-bottom:10px}
+.promise p{font-size:15px}
+.promise .row2{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:16px;font-size:14px;color:var(--sub)}
+.promise .row2 b{font-family:var(--latin);font-size:22px;font-weight:500;color:var(--ink);margin-left:6px}
+.set .ctas{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+/* ===== motion ===== */
+.hero{position:relative;overflow:hidden}
+.blobs{position:absolute;inset:0;pointer-events:none;z-index:0}
+.hero .wrap{position:relative;z-index:1}
+.blob{position:absolute;filter:blur(.5px);animation:morph 14s ease-in-out infinite}
+.blob.b1{width:260px;height:260px;left:-80px;top:40px;background:rgba(201,169,138,.28)}
+.blob.b2{width:180px;height:180px;right:-50px;top:120px;background:rgba(47,90,69,.14);animation-duration:17s;animation-delay:-4s}
+.blob.b3{width:120px;height:120px;left:-30px;bottom:220px;background:rgba(210,100,60,.16);animation-duration:12s;animation-delay:-7s}
+.blob.b4{width:64px;height:64px;right:22%;top:30px;background:rgba(210,100,60,.22);animation:bob 6s ease-in-out infinite}
+@keyframes morph{0%,100%{border-radius:42% 58% 63% 37%/41% 44% 56% 59%;transform:translate(0,0) rotate(0)}33%{border-radius:63% 37% 41% 59%/58% 62% 38% 42%;transform:translate(18px,-22px) rotate(60deg)}66%{border-radius:38% 62% 52% 48%/63% 35% 65% 37%;transform:translate(-14px,12px) rotate(130deg)}}
+@keyframes bob{0%,100%{transform:translateY(0);border-radius:50%}50%{transform:translateY(-16px);border-radius:46% 54% 50% 50%/56% 52% 48% 44%}}
+.ch{display:inline-block;opacity:0;transform:translateY(.55em) rotate(6deg)}
+.reveal.on .ch{animation:chIn .7s cubic-bezier(.2,.9,.25,1.25) forwards}
+@keyframes chIn{to{opacity:1;transform:none}}
+.pvwrap{position:relative;width:min(280px,72vw);margin:0 auto}
+.pv{animation:floaty 5.5s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-12px) rotate(1.2deg)}}
+.badge0{position:absolute;right:-44px;top:-38px;width:140px;height:140px;z-index:2}
+.badge0 svg{width:100%;height:100%;animation:spin 16s linear infinite}
+.badge0 .c{position:absolute;inset:27px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:12px;line-height:1.3;animation:poyon 2.8s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes poyon{0%,100%{transform:scale(1)}12%{transform:scale(1.12,.9)}24%{transform:scale(.94,1.06)}36%{transform:scale(1)}}
+@media(max-width:600px){.badge0{right:-22px;top:-30px;width:118px;height:118px}.badge0 .c{inset:23px;font-size:10.5px}}
+.scue{display:flex;justify-content:center;margin-top:44px}
+.scue i{position:relative;display:block;width:1px;height:56px;background:var(--line);overflow:hidden}
+.scue i:after{content:"";position:absolute;left:-1px;top:-14px;width:3px;height:14px;background:var(--ink);animation:comet 1.8s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes comet{to{top:56px}}
+.marq{background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap;padding:14px 0}
+.marq div{display:inline-block;animation:marq 28s linear infinite;font-family:var(--serif);font-size:17px;letter-spacing:.12em}
+.marq span{margin:0 18px}.marq b{color:#D2643C;font-weight:400}
+@keyframes marq{to{transform:translateX(-50%)}}
+.bubbles .card{position:relative;border-radius:30px;background:var(--ink);color:var(--paper)}
+.bubbles .card p{color:rgba(243,239,232,.75)}
+.bubbles .card:after{content:"";position:absolute;bottom:-14px;left:34px;width:22px;height:22px;border-radius:50%;background:var(--ink)}
+.bubbles .card:before{content:"";position:absolute;bottom:-26px;left:20px;width:11px;height:11px;border-radius:50%;background:var(--ink)}
+@media(max-width:860px){.bubbles{gap:34px}.bubbles .card{width:92%}.bubbles .card:nth-child(even){margin-left:auto;background:#3d3a35}.bubbles .card:nth-child(even):after,.bubbles .card:nth-child(even):before{left:auto;right:34px;background:#3d3a35}.bubbles .card:nth-child(even):before{right:20px}}
+.reveal.pop{opacity:0;transform:scale(.7) translateY(20px);transition:opacity .5s ease,transform .7s cubic-bezier(.3,1.7,.5,1)}
+.reveal.pop.on{opacity:1;transform:none}
+.btn-dark,.btn-green{position:relative;overflow:hidden}
+.btn-dark:after,.btn-green:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:shine 3.6s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.set .item,.plan,.step{transition:transform .35s cubic-bezier(.3,1.5,.5,1),box-shadow .35s}
+.set .item:hover,.plan:hover,.step:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 18px 40px rgba(60,40,20,.10)}
+.promise{position:relative;overflow:hidden}
+.promise .zero-big{position:absolute;right:-6px;bottom:-34px;font-family:var(--latin);font-size:150px;line-height:1;color:rgba(47,90,69,.08);font-weight:500;animation:bob 7s ease-in-out infinite;pointer-events:none}
+.steps{position:relative}
+.step .n{display:inline-block}
+.reveal.on .step .n,.step.reveal.on .n{animation:poyon 2.4s ease-in-out 1}
+.fcta{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:flex;justify-content:center;transform:translateY(130%);transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.fcta.show{transform:none}
+.fcta a{width:min(420px,100%);box-shadow:0 12px 30px rgba(0,0,0,.25)}
+@media(min-width:861px){.fcta{display:none}}
+@media(prefers-reduced-motion:reduce){.blob,.pv,.badge0 svg,.badge0 .c,.scue i:after,.marq div,.btn-dark:after,.btn-green:after,.promise .zero-big{animation:none!important}.ch{opacity:1;transform:none}.reveal.on .ch{animation:none}.reveal.pop{opacity:1;transform:none}}
+/* problems */
+.problems{background:var(--white)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+@media(max-width:860px){.grid3{grid-template-columns:1fr}}
+.card{background:var(--paper);border-radius:22px;padding:30px 28px}
+.problems .card .no{font-family:var(--latin);font-size:13px;color:#D2643C;letter-spacing:.2em}
+.card h3{font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.55;margin:10px 0 10px}
+.card p{font-size:14.5px;color:var(--sub)}
+/* before after */
+.ba{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:28px;align-items:center;margin-top:44px}
+.ba .arrow{font-family:var(--latin);font-size:34px;color:var(--green)}
+.mini{width:min(240px,40vw);aspect-ratio:9/18.6;margin:0 auto;border-radius:34px;background:#141312;padding:8px}
+.mini .s{width:100%;height:100%;border-radius:27px;overflow:hidden;position:relative;background:#fff}
+.before .hd{background:#1d4fd8;color:#fff;font-size:9px;padding:26px 8px 6px;line-height:1.4}
+.before .hd b{color:#ffeb3b;font-size:11px}
+.before .mq{color:#e01b1b;font-size:8.5px;font-weight:700;padding:4px 6px;border-bottom:1px dashed #e01b1b;background:#fff3f3}
+.before .gr{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:5px}
+.before .gr i{display:block;height:12px;background:#e9eefc;border:1px solid #9fb2ee}
+.before .im{margin:4px 6px;height:70px;background:repeating-linear-gradient(45deg,#ddd 0 6px,#ebebeb 6px 12px)}
+.before .tx{padding:3px 7px}
+.before .tx i{display:block;height:5px;background:#d6d6d6;margin:5px 0}
+.mini .after{position:absolute;inset:0;background:linear-gradient(180deg,#ead8c4,#c8a283 55%,#5b4030)}
+.mini .after .nm{position:absolute;left:16px;bottom:74px;color:#fff;font-family:var(--serif);font-size:28px;font-weight:600}
+.mini .after .cp{position:absolute;left:16px;bottom:52px;color:#fff;font-size:10px}
+.mini .after .b{position:absolute;left:14px;right:14px;bottom:16px;height:26px;border-radius:99px;background:var(--white)}
+.ba-lab{text-align:center;font-family:var(--latin);letter-spacing:.3em;font-size:12px;margin-top:14px;color:var(--sub)}
+.points{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+.points div{background:var(--white);border-radius:16px;padding:18px 20px;font-size:14.5px}
+.points b{color:var(--green)}
+@media(max-width:860px){.points{grid-template-columns:1fr}}
+@media(max-width:600px){.ba{gap:8px}.mini{width:38vw;border-radius:26px;padding:6px}.mini .s{border-radius:21px}.ba .arrow{font-size:22px}.mini .after .nm{font-size:20px;left:12px;bottom:62px}.mini .after .cp{font-size:8px;left:12px;bottom:44px}.mini .after .b{height:20px;left:10px;right:10px;bottom:14px}.before .hd{font-size:7px;padding-top:20px}.before .hd b{font-size:9px}.before .mq{font-size:7px}.before .im{height:54px}}
+/* pricing */
+.pricing{background:var(--paper2)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+@media(max-width:900px){.plans{grid-template-columns:1fr}}
+.plan{background:var(--white);border-radius:24px;padding:34px 28px;position:relative;display:flex;flex-direction:column}
+.plan.rec{outline:2px solid var(--green)}
+.plan .badge{position:absolute;top:-13px;left:28px;background:var(--green);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:5px 14px}
+.plan .tier{font-family:var(--serif);font-size:15px;color:var(--sub)}
+.plan h3{font-family:var(--serif);font-size:24px;font-weight:600;margin:4px 0 14px}
+.price{font-family:var(--latin);font-size:40px;font-weight:500;letter-spacing:.01em;line-height:1}
+.price small{font-family:var(--sans);font-size:13px;color:var(--sub);margin-left:4px;font-weight:400}
+.plan .for{font-size:13.5px;color:var(--sub);margin:14px 0 18px;min-height:3.4em}
+.plan ul{list-style:none;border-top:1px solid var(--line);padding-top:16px;font-size:14px}
+.plan li{padding:5px 0 5px 22px;position:relative}
+.plan li:before{content:"";position:absolute;left:2px;top:13px;width:10px;height:6px;border-left:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(-45deg)}
+.common{margin-top:22px;font-size:14px;color:var(--sub);display:flex;flex-wrap:wrap;gap:8px 22px}
+.monitor{margin-top:26px;background:var(--ink);color:var(--paper);border-radius:20px;padding:22px 26px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
+.monitor b{font-family:var(--serif);font-size:19px}
+.monitor .p{font-family:var(--latin);font-size:15px}
+.monitor .p s{opacity:.6;margin-right:8px}
+.monitor .p strong{font-size:26px;color:var(--wood);font-weight:500}
+.monitor small{display:block;width:100%;opacity:.75;font-size:12.5px}
+/* maintenance */
+.maint .plans .plan{background:var(--paper)}
+.maint{background:var(--white)}
+.maint .price{font-size:36px}
+.maint .price span{font-size:15px;font-family:var(--sans);margin-right:4px}
+.rule{margin-top:22px;font-size:14px;color:var(--sub)}
+.report{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:40px;align-items:center;margin-top:48px;background:var(--paper);border-radius:28px;padding:32px}
+.report img{width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 10px 30px rgba(60,40,20,.08)}
+.report h3{font-size:24px;margin:8px 0 14px}
+.report p{font-size:15px;line-height:1.9}
+.report .note{margin-top:12px;font-size:12.5px;color:var(--sub)}
+@media(max-width:760px){.report{grid-template-columns:1fr;gap:22px;padding:22px}.report h3{font-size:20px}.report img{max-width:340px;margin:0 auto}}
+/* video */
+.video{background:var(--paper2)}
+.video .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start}
+@media(max-width:900px){.video .wrap{grid-template-columns:1fr}}
+.video video{width:min(300px,80vw);aspect-ratio:9/16;border-radius:28px;background:#ddd;display:block;margin:0 auto;box-shadow:0 30px 60px rgba(60,40,20,.15)}
+.video .plans{grid-template-columns:repeat(3,1fr);margin-top:26px}
+@media(max-width:900px){.video .plans{grid-template-columns:1fr}}
+.video .plan{padding:26px 22px}
+.video .price{font-size:32px}
+.video .price span{font-size:14px;font-family:var(--sans);margin-right:4px}
+.setoff{margin-top:18px;background:var(--green);color:var(--white);border-radius:16px;padding:16px 20px;font-size:14.5px}
+.gift{margin-top:14px;font-size:14px;color:var(--sub)}
+/* flow */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:40px;counter-reset:s}
+@media(max-width:900px){.steps{grid-template-columns:1fr}}
+.step{background:var(--white);border-radius:20px;padding:24px 22px}
+.step .n{font-family:var(--latin);font-size:13px;letter-spacing:.2em;color:var(--green)}
+.step h3{font-family:var(--serif);font-size:18px;font-weight:600;margin:6px 0}
+.step p{font-size:13.5px;color:var(--sub)}
+/* faq */
+.faq{background:var(--white)}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+details:first-of-type{border-top:1px solid var(--line);margin-top:30px}
+summary{cursor:pointer;list-style:none;font-weight:700;font-size:16px;display:flex;justify-content:space-between;gap:18px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-family:var(--latin);font-size:22px;line-height:1;color:var(--green)}
+details[open] summary:after{content:"−"}
+details p{margin-top:12px;color:var(--sub);font-size:15px}
+/* about */
+.about .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+@media(max-width:860px){.about .wrap{grid-template-columns:1fr}}
+.about p{margin-bottom:16px}
+/* contact */
+.contact{background:var(--ink);color:var(--paper);text-align:center}
+.contact .label{color:var(--wood)}
+.contact h2{margin-bottom:16px}
+.contact p{opacity:.8}
+.contact .ctas{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:34px}
+.contact .btn-line{border-color:var(--paper)}
+.contact .mail{margin-top:22px;font-size:14px;opacity:.75}
+footer{background:var(--ink);color:rgba(243,239,232,.6);font-size:12.5px;padding:0 0 40px}
+footer .wrap{border-top:1px solid rgba(243,239,232,.15);padding-top:28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.reveal.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+/* works */
+.wlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:40px}
+.work{border-radius:26px;padding:26px;background:var(--white);display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto;gap:24px 22px}
+.work.type{background:var(--green);color:var(--white)}
+.wname{writing-mode:vertical-rl;font-family:var(--serif);font-weight:600;font-size:clamp(46px,5.4vw,62px);line-height:1.3;letter-spacing:.08em;margin:0;justify-self:end;white-space:nowrap}
+.wname small{font-size:.5em;letter-spacing:.1em;font-weight:500;margin-top:.5em}
+.reel{position:relative;width:100%;max-width:290px;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:var(--paper2)}
+.reel video{width:100%;height:100%;object-fit:cover;display:block;background:#141312}
+.reel .soon{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;font-size:14px;line-height:1.7;color:var(--sub)}
+.reel .tri{width:62px;height:62px;border-radius:50%;background:var(--white);display:flex;align-items:center;justify-content:center;flex:none}
+.reel .tri:after{content:"";margin-left:5px;border-left:17px solid var(--ink);border-top:10.5px solid transparent;border-bottom:10.5px solid transparent}
+.reel .soon .tri{background:none;border:1px solid var(--wood);opacity:.8}
+.reel .play{isolation:isolate;position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:rgba(31,29,26,.12);display:flex;align-items:center;justify-content:center;color:var(--ink);font:inherit}
+.reel .play:focus-visible{outline:3px solid var(--green);outline-offset:-6px}
+.reel .play img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.secs{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-width:0}
+.secs p{font-family:var(--latin);font-weight:400;font-size:clamp(104px,13vw,158px);line-height:.86;letter-spacing:-.045em;white-space:nowrap}
+.secs p{margin-left:-.05em}
+.works .lead span{display:inline-block}
+.secs p span{font-family:var(--serif);font-size:.2em;letter-spacing:0;margin-left:.45em}
+.secs i{display:block;height:1px;background:rgba(255,253,249,.35)}
+.winfo{grid-column:1/-1;font-size:14px;line-height:1.75}
+.winfo .acc{display:inline-block;font-family:var(--latin);font-size:17px;letter-spacing:.03em;text-underline-offset:5px;text-decoration-thickness:1px;padding:6px 0;margin-bottom:8px}
+.winfo dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 18px;border-top:1px solid var(--line);padding-top:14px}
+.winfo dt{color:var(--sub)}
+.type .winfo dl{border-color:rgba(255,253,249,.35)}
+.type .winfo dt{color:#DCE5DC}
+.work.type:last-child:nth-child(odd){grid-column:1/-1}
+.wnote{text-wrap:balance;margin-top:20px;font-size:13px;color:var(--sub)}
+@media(max-width:860px){.wlist{grid-template-columns:1fr}.work{padding:20px;gap:20px 16px}.wname{font-size:clamp(34px,10.4vw,46px)}.reel{max-width:none}.secs p{font-size:clamp(88px,28vw,150px)}}
+@media(min-width:600px) and (max-width:860px){.reel{max-width:330px}}
+/* ===== 名刺が、スマホのページになる ===== */
+.hero{position:relative;padding:0;overflow:visible;margin-top:-65px}
+.stage{position:relative;height:100vh;min-height:560px;overflow:hidden;background:var(--paper)}
+.hero h1{font-size:clamp(33px,9.4vw,58px);line-height:1.42;letter-spacing:.05em;margin:0}
+.hero h1 i{display:inline-block;font-style:normal}
+.open{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:88px 24px 22px;z-index:3;pointer-events:none}
+.open a{pointer-events:auto}
+.foot p{font-size:14.5px;line-height:1.85;color:#4F493F;margin-bottom:16px}
+.hero .ctas{display:flex;gap:10px;flex-wrap:nowrap}.hero .ctas .btn{flex:1 1 0;padding:15px 8px;white-space:nowrap;background-clip:padding-box}
+.hero .ctas .btn-line{background-color:var(--paper)}
+.sun{position:absolute;inset:-20% -40%;pointer-events:none;transform:translateX(var(--sx,0))}
+.sun i{position:absolute;top:-10%;height:120%;width:17%;left:34%;background:rgba(255,253,246,.62);transform:skewX(-24deg)}.sun i+i{left:55%;width:12%}
+.scene{position:absolute;inset:0;perspective:1100px;perspective-origin:50% 46%}
+.obj,.shadow{position:absolute;left:50%;top:0;width:var(--w);margin-left:calc(var(--w)/-2);transform-style:preserve-3d;will-change:transform}
+.obj{height:0;--w:240px;--h:130px}.shadow{height:var(--h);background:#4A3B28;filter:blur(16px);opacity:.3;border-radius:6px}
+.pn{position:absolute;left:0;top:var(--h);width:var(--w);height:var(--h);transform-origin:50% 0;transform-style:preserve-3d}
+.p1{top:0}
+.fc{position:absolute;inset:0;overflow:hidden;background:#FFFEFA;backface-visibility:hidden;-webkit-backface-visibility:hidden;color:var(--ink);font-family:var(--serif)}
+.fc.z{transform:rotateY(180deg);background:#EFE9DD}
+.fc:after{content:"";position:absolute;inset:0;background:#3A2E1E;opacity:var(--sh,0);pointer-events:none}
+.p1>.a{display:flex;flex-direction:column;justify-content:center;padding:0 calc(var(--w)*.1)}
+.p1>.a b{font-weight:600;font-size:calc(var(--w)*.125);letter-spacing:.1em;line-height:1.4}.p1>.a span{font-size:calc(var(--w)*.054);letter-spacing:.08em;color:#5A5347}
+.p2 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.p3 dl{position:absolute;inset:0;display:grid;grid-template-columns:auto 1fr;align-content:center;gap:calc(var(--w)*.03) calc(var(--w)*.07);padding:0 calc(var(--w)*.1);font-size:calc(var(--w)*.062);line-height:1.5}
+.p3 dt{color:#6B645A}.p3 dd{font-weight:600}
+.prt,.ui{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--w)*.035);padding:0 calc(var(--w)*.09)}
+.prt{padding-left:calc(var(--w)*.1);font-size:calc(var(--w)*.054);line-height:1.5;color:#4F493F;opacity:calc(1 - var(--m,0)*2.4)}
+.ui{opacity:calc(var(--m,0)*2.2 - 1.2);font-family:var(--sans);font-weight:700;font-size:calc(var(--w)*.057)}
+.ui span{position:relative;display:flex;align-items:center;justify-content:center;height:calc(var(--w)*.17);border-radius:calc(var(--w)*.03);transform:translateY(calc((1 - var(--m,0))*14px)) scale(var(--ps,1))}
+.ui .g{--ps:1!important;border:1.5px solid var(--ink)}.ui .k{background:var(--ink);color:var(--paper);overflow:hidden;isolation:isolate}
+.ui em{z-index:-1;position:absolute;left:50%;top:50%;width:calc(var(--w)*1);height:calc(var(--w)*1);margin:calc(var(--w)*-.5);border-radius:50%;background:#D2643C;transform:scale(var(--rp,0));opacity:calc(.75 - var(--rp,0)*.75)}
+.frame{position:absolute;left:-9px;right:-9px;top:-22px;height:calc(var(--h)*4 + 44px);border-radius:26px;background:#171613;opacity:var(--f,0);transform:translateZ(-3px) scale(calc(.93 + var(--f,0)*.07))}
+.wash{position:absolute;left:0;right:0;top:0;height:calc(var(--h)*4);background:var(--white);opacity:var(--ws,0);transform:translateZ(1px);pointer-events:none}
+.caps p{position:absolute;left:24px;right:24px;top:80px;text-align:center;font-family:var(--serif);font-weight:600;font-size:clamp(20px,5.6vw,30px);line-height:1.5;letter-spacing:.05em;opacity:0;z-index:2}
+.fic{position:absolute;left:16px;right:16px;bottom:10px;text-align:center;font-size:11px;line-height:1.5;color:#5F584D;opacity:var(--fc,0);letter-spacing:0}
+.enter{position:absolute;left:0;right:0;top:0;height:100%;z-index:4;background:var(--white);display:flex;flex-direction:column;justify-content:center;padding:76px 24px 20px;opacity:0;visibility:hidden}
+.enter h2{margin:0 0 20px;font-size:clamp(27px,7.4vw,44px)}
+.enter .offer{background:var(--paper);margin:0;max-width:none}.enter .t span,.enter .zero0 span{display:inline-block}
+.hero .enter .ctas{flex-direction:column;margin-top:18px}.hero .enter .ctas .btn{flex:none;padding:16px 20px}.hero .enter .btn-line{background-color:var(--white)}
+.offers{background:var(--white);padding:36px 0 84px}
+.offers+.marq+.set{padding-top:88px}
+.pv{animation:none!important}
+.points b{display:inline-block}
+/* 動く表示 */
+.live{height:calc(100vh + 300vh)}
+.live .stage{position:sticky;top:0;will-change:auto}
+@supports(height:1svh){.stage{height:100svh}.live{height:calc(100svh + 300svh)}.live .stage{height:100lvh}.live .open,.live .enter{bottom:auto;height:100svh}}
+/* 動きを減らす設定・古い機種：開いた形のまま止めて見せる */
+.still .stage{height:auto;overflow:hidden}
+.still .open{position:relative;height:auto;gap:22px}
+.still .scene{position:relative;height:640px;perspective:none}.still .obj{--w:270px;--h:146px;top:26px;--m:1;--f:1}.still .shadow{display:none}
+.still .enter{position:relative;height:auto;opacity:1;visibility:visible;padding:56px 24px 0}.still .stage{padding-bottom:0}.still .caps{display:none}.still .fic{position:static;opacity:1;padding:0 16px 28px}
+@media(min-width:900px){
+ .open{padding:16vh 8vw 9vh;justify-content:center;gap:34px}.foot{max-width:480px}.foot p{font-size:16px;margin-bottom:24px}.hero .ctas .btn{flex:none;padding:17px 34px}
+ .caps p{left:8vw;right:auto;top:44vh;font-size:36px;text-align:left}
+ .enter{padding:90px 8vw 40px}.enter .offer{max-width:560px}.hero .enter .ctas{flex-direction:row}
+}
+@media(max-height:640px) and (max-width:899px){.enter h2{font-size:23px;margin-bottom:12px}.enter .offer{padding:13px 18px}.hero .enter .ctas{margin-top:12px;gap:8px}.hero .enter .ctas .btn{padding:12px 16px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <a class="logo" href="#top">ICHIMAI<span>.</span></a>
+  <nav>
+   <a href="#set">セット内容</a>
+   <a href="#works">制作実績</a>
+   <a href="#flow">流れ</a>
+   <a href="#pricing">ほかのプラン</a>
+   <a href="#faq">よくある質問</a>
+   <a class="btn btn-dark" href="https://ig.me/m/ichimai.studio" target="_blank" rel="noopener">DMで相談</a>
+  </nav>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero still" id="hero">
+ <div class="stage" id="stage">
+  <div class="sun" aria-hidden="true"><i></i><i></i></div>
+  <div class="open">
+   <h1>小さなお店にも、<br>いいデザインを。</h1>
+   <div class="foot">
+    <p>スマホ用のページ1枚と、お店の紹介動画（30秒）を、セットでお作りします。立川・多摩の、工務店・写真スタジオ・小さな宿などをお手伝いしています。</p>
+    <div class="ctas"><a class="btn btn-dark" href="https://ig.me/m/ichimai.studio" target="_blank" rel="noopener">DMで相談する</a><a class="btn btn-line" href="#pricing">料金へ進む</a></div>
+   </div>
+  </div>
+  <div class="caps" aria-hidden="true"><p>一枚の名刺が、</p><p>スマホの1ページになる。</p><p>写真は動き、連絡先は押せる。</p></div>
+  <div class="scene" aria-hidden="true">
+   <div class="shadow" id="shadow"></div>
+   <div class="obj" id="obj">
+    <div class="frame" id="frame"></div>
+    <div class="pn p1"><div class="fc a"><b>森工務店</b><span>木の家を、ていねいに。</span></div><div class="fc z"></div>
+     <div class="pn p2"><div class="fc a"><video id="hv" muted loop playsinline preload="none" poster="preview/ugoku-c2ca2c/house.jpg" data-src="preview/ugoku-c2ca2c/house.mp4"></video></div><div class="fc z"></div>
+      <div class="pn p3"><div class="fc a"><dl><dt>営業時間</dt><dd>9:00 – 18:00</dd><dt>定休日</dt><dd>日曜日</dd></dl></div><div class="fc z"></div>
+       <div class="pn p4"><div class="fc a"><div class="prt"><span>電話　000-0000-0000</span><span>住所　○○市木の町 1-2-3</span></div><div class="ui"><span class="k"><em></em>電話で相談する</span><span class="g">地図を見る</span></div></div><div class="fc z"></div></div>
+      </div>
+     </div>
+    </div>
+    <div class="wash" id="wash"></div>
+   </div>
+  </div>
+  <p class="fic">※ 森工務店は架空のお店です。映像はイメージです。</p>
+  <div class="enter" id="enter">
+   <h2>ページと紹介動画の、<br>セットです。</h2>
+   <div class="offer">
+    <div class="t"><span>ページ＋紹介動画のセット｜</span><span>モニター価格・先着5社</span></div>
+    <div class="pr">¥49,800<small>税込</small></div>
+    <div class="sub2">紹介動画だけなら ¥19,800（税込）</div>
+    <div class="zero0"><span>完成品を見て合わなければ、</span><span>お支払いは0円です。</span></div>
+   </div>
+   <div class="ctas"><a class="btn btn-dark" href="https://ig.me/m/ichimai.studio" target="_blank" rel="noopener">Instagram DMで相談する</a><a class="btn btn-line" href="#set">セットの内容を見る</a></div>
+  </div>
+ </div>
+</section>
+
+<section class="offers">
+ <div class="wrap reveal">
+  <div class="pv"><video data-src="preview/ugoku-c2ca2c/promo-light.mp4" poster="sample/promo/poster.jpg" muted loop playsinline controls preload="none"></video></div>
+  <div class="cap">ICHIMAI. の15秒の見本（音はタップで出ます）</div>
+ </div>
+</section>
+<div class="marq" aria-hidden="true"><div><span>工務店・リフォーム</span><b>●</b><span>外構・造園</span><b>●</b><span>写真スタジオ</span><b>●</b><span>小さな宿・ペンション</span><b>●</b><span>ピラティス・パーソナルジム</span><b>●</b><span>ペットサロン</span><b>●</b><span>工務店・リフォーム</span><b>●</b><span>外構・造園</span><b>●</b><span>写真スタジオ</span><b>●</b><span>小さな宿・ペンション</span><b>●</b><span>ピラティス・パーソナルジム</span><b>●</b><span>ペットサロン</span><b>●</b><span>工務店・リフォーム</span><b>●</b><span>外構・造園</span><b>●</b><span>写真スタジオ</span><b>●</b><span>小さな宿・ペンション</span><b>●</b><span>ピラティス・パーソナルジム</span><b>●</b><span>ペットサロン</span><b>●</b><span>工務店・リフォーム</span><b>●</b><span>外構・造園</span><b>●</b><span>写真スタジオ</span><b>●</b><span>小さな宿・ペンション</span><b>●</b><span>ピラティス・パーソナルジム</span><b>●</b><span>ペットサロン</span><b>●</b></div></div>
+
+<section class="set" id="set">
+ <div class="wrap">
+  <div class="reveal">
+   <div class="label">Set</div>
+   <h2 class="split">ページと動画を、<br>一緒につくります。</h2>
+   <p class="lead">お客さんはまずスマホでお店を探し、Instagramの動画で雰囲気を確かめます。その両方を、同じ色と言葉でそろえてお作りします。</p>
+  </div>
+  <div class="two">
+   <div class="item reveal"><div class="no">01</div><h3>スマホ用のページ 1枚</h3>
+    <ul><li>縦に読み進める1ページ（制作プラン 梅「はじめの一枚」と同じ内容）</li><li>最初の画面に、地域名・店名・強み</li><li>電話・問い合わせ・予約のボタン</li><li>地図・アクセス</li><li>修正2回まで</li></ul></div>
+   <div class="item reveal"><div class="no">02</div><h3>お店の紹介動画 1本（30秒前後）</h3>
+    <ul><li>Instagramのリールに、そのまま使える縦長の動画</li><li>お店のお写真・動画をもとに編集（撮影にはうかがいません）</li><li>文字入れ・BGMまでこちらで仕上げ</li><li>ページにも同じ動画を載せられます</li></ul></div>
+  </div>
+  <div class="promise reveal">
+   <span class="zero-big" aria-hidden="true">¥0</span><h3>合わなければ、<br>お支払いは0円。</h3>
+   <p>完成したページと動画をご覧になって「うちには合わない」と感じられた場合、お支払いは不要です。お支払いは、完成品をご確認いただいたあとです。</p>
+   <div class="row2"><span>セット<b>¥49,800</b> 税込</span><span>紹介動画だけ<b>¥19,800</b> 税込</span><span>モニター価格・先着5社まで</span></div>
+  </div>
+  <div class="ctas reveal">
+   <a class="btn btn-dark" href="https://ig.me/m/ichimai.studio" target="_blank" rel="noopener">Instagram DMで相談する</a>
+  </div>
+  <p class="gift reveal" style="margin-top:14px;font-size:14px;color:var(--sub)">まずは雰囲気を見たい方には、Instagramで使える15秒の紹介リールを1本、無料でお作りしています（お試し）。DMでお気軽にどうぞ。</p>
+ </div>
+</section>
+
+<section class="problems">
+ <div class="wrap">
+  <div class="reveal">
+   <div class="label">Problem</div>
+   <h2 class="split">こんなこと、<br>ありませんか。</h2>
+  </div>
+  <div class="grid3 bubbles">
+   <div class="card reveal pop"><div class="no">01</div><h3>いい施工事例や写真は、<br>Instagramにあるのに</h3><p>ホームページが無い、または何年も更新していない。せっかくの仕事ぶりが、検索した人に届いていない。</p></div>
+   <div class="card reveal pop"><div class="no">02</div><h3>スマホで見ると、<br>文字が小さくて読みにくい</h3><p>スマホで開いたとき、最初の1画面で、何のお店か伝わっていますか。</p></div>
+   <div class="card reveal pop"><div class="no">03</div><h3>動画も作りたいけど、<br>手が回らない</h3><p>リールが大事なのは分かっている。でも編集する時間がない。制作会社に頼むと、ページも動画も高くつきそう。</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="before-after">
+ <div class="wrap">
+  <div class="reveal">
+   <div class="label">Before / After</div>
+   <h2 class="split">最初の1画面で、<br>伝わるかどうか。</h2>
+   <p class="lead">お客さんがスマホで最初に見る1画面に、「どんなお店か」「どう予約するか」をきちんと置く。ICHIMAI. が大切にしているのは、それだけです。</p>
+  </div>
+  <div class="ba reveal">
+   <div>
+    <div class="mini"><div class="s before">
+     <div class="hd"><b>森工務店</b><br>公式ホームページへようこそ！</div>
+     <div class="mq">★★施工事例を更新しました★★ 見学会のお知らせ！！</div>
+     <div class="gr"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+     <div class="im"></div>
+     <div class="tx"><i></i><i></i><i></i><i style="width:70%"></i><i></i><i></i><i style="width:50%"></i></div>
+    </div></div>
+    <div class="ba-lab">BEFORE</div>
+   </div>
+   <div class="arrow">→</div>
+   <div>
+    <div class="mini"><div class="s"><div class="after"><div class="nm">森工務店</div><div class="cp">木の家を、ていねいに。</div><div class="b"></div></div></div></div>
+    <div class="ba-lab">AFTER</div>
+   </div>
+  </div>
+  <div class="points reveal">
+   <div><b>✓ 何のお店か、すぐ分かる</b><br>店名とコンセプトを、最初の画面に。</div>
+   <div><b>✓ 大きく読みやすい</b><br>スマホで、そのまま読める文字の大きさに。</div>
+   <div><b>✓ 相談まで1タップ</b><br>電話・問い合わせのボタンを、迷わない場所に。</div>
+  </div>
+  <p class="cap" style="margin-top:18px">※ 架空のお店でつくったイメージです</p>
+ </div>
+</section>
+
+<section class="works" id="works">
+ <div class="wrap">
+  <div class="reveal">
+   <div class="label">Works</div>
+   <h2 class="split">制作実績</h2>
+   <p class="lead"><span>モニターとして、無料でお作りした</span><span>紹介リールです。</span></p>
+  </div>
+  <div class="wlist">
+   <article class="work reveal">
+    <div class="reel" data-src="works/yamaki-koumuten-15s.mp4" data-poster="works/yamaki-koumuten-poster.jpg" data-name="八巻工務店様の紹介リール"><div class="soon"><span class="tri" aria-hidden="true"></span>ここに<br>動画が入ります</div></div>
+    <h3 class="wname">八巻工務店<small>様</small></h3>
+    <div class="winfo">
+     <a class="acc" href="https://www.instagram.com/yamakikoumuten/" target="_blank" rel="noopener">@yamakikoumuten</a>
+     <dl><dt>お店</dt><dd>相模原市・工務店</dd><dt>内容</dt><dd>紹介リール 15秒・1本</dd><dt>制作</dt><dd>2026年12月・モニター制作</dd></dl>
+    </div>
+   </article>
+   <article class="work type reveal">
+    <div class="secs" aria-hidden="true"><p>15<span>秒</span></p><i></i><p>15<span>秒</span></p></div>
+    <h3 class="wname">子供写真館<br>マルコスタジオ<small>様</small></h3>
+    <div class="winfo">
+     <dl><dt>お店</dt><dd>国分寺市・写真スタジオ</dd><dt>内容</dt><dd>紹介リール 15秒・2本</dd><dt>制作</dt><dd>2026年12月・モニター制作</dd></dl>
+    </div>
+   </article>
+  </div>
+  <p class="wnote reveal">※ 実際のお店の紹介リールです。「架空のお店」と書いてある見本とは別のものです。</p>
+ </div>
+</section>
+
+<section class="pricing" id="pricing">
+ <div class="wrap">
+  <div class="reveal">
+   <div class="label">Pricing</div>
+   <h2 class="split">もっとしっかり<br>つくりたい方へ</h2>
+   <p class="lead">ページを増やしたい、文章からお任せしたい方は、こちらの制作プランもお選びいただけます。どのプランも、いまのホームページからの乗り換え作業込みです。</p>
+  </div>
+  <div class="plans">
+   <div class="plan reveal">
+    <div class="tier">梅</div><h3>はじめの一枚</h3>
+    <div class="price">¥49,800<small>税込</small></div>
+    <p class="for">まずは1ページで、お店の顔をしっかりつくりたい方に。</p>
+    <ul><li>1ページ（縦に読み進める構成）</li><li>スマホ最適化</li><li>予約・問い合わせボタン</li><li>地図・アクセス</li><li>修正2回まで</li><li>公開まで約2週間</li></ul>
+   </div>
+   <div class="plan rec reveal">
+    <div class="badge">おすすめ</div>
+    <div class="tier">竹</div><h3>お店の顔</h3>
+    <div class="price">¥98,000<small>税込</small></div>
+    <p class="for">メニューやお店の紹介まで、きちんと伝えたい方に。</p>
+    <ul><li>最大5ページ（トップ・メニューと料金・お店紹介・アクセス・お知らせ）</li><li>文章づくり込み</li><li>予約システム・Instagramとの連携</li><li>Googleマップ掲載の整備</li><li>公開告知リール1本＋ストーリー3枚</li><li>修正3回まで</li><li>公開まで約3〜4週間</li></ul>
+   </div>
+   <div class="plan reveal">
+    <div class="tier">松</div><h3>ブランドサイト</h3>
+    <div class="price">¥198,000<small>税込</small></div>
+    <p class="for">世界観やこだわりまで、ていねいに表現したい方に。</p>
+    <ul><li>最大10ページ</li><li>コンセプトとコピーの設計</li><li>ブログ機能</li><li>公開告知リール1本＋ストーリー3枚</li><li>修正5回まで</li><li>公開まで約4〜6週間</li></ul>
+   </div>
+  </div>
+  <div class="common reveal"><span>・全プラン、乗り換え作業込み</span><span>・ページ追加 1ページ ¥10,000</span><span>・表示価格はすべて税込</span></div>
+ </div>
+</section>
+
+<section class="maint" id="maintenance">
+ <div class="wrap">
+  <div class="reveal">
+   <div class="label">Maintenance</div>
+   <h2 class="split">公開してからが、本番。</h2>
+   <p class="lead">メニューの変更、季節のお知らせ、写真の差し替え。公開後の「ちょっと直したい」を、月額でまとめてお任せいただけます。サーバー・ドメイン・SSLの費用込み。毎月、ホームページがどれくらい見られたかのレポートもお届けします。</p>
+  </div>
+  <div class="plans">
+   <div class="plan reveal">
+    <h3>ライト</h3>
+    <div class="price"><span>月</span>¥4,980<small>税込</small></div>
+    <p class="for">まずは安心して持っておきたい方に。</p>
+    <ul><li>サーバー・ドメイン・SSLの費用込みで管理</li><li>月1回の軽い更新（文章・写真の差し替え）</li><li>バックアップ</li><li>毎月の成果レポート（閲覧数・電話／予約ボタンが押された回数）</li></ul>
+   </div>
+   <div class="plan rec reveal">
+    <div class="badge">おすすめ</div>
+    <h3>スタンダード</h3>
+    <div class="price"><span>月</span>¥9,800<small>税込</small></div>
+    <p class="for">お知らせやキャンペーンを、こまめに出したい方に。</p>
+    <ul><li>ライトの内容すべて</li><li>月3回までの更新</li><li>季節のお知らせ・キャンペーン文の作成</li><li>Googleマップ（Googleビジネスプロフィール）の情報更新</li><li>AI検索（ChatGPT・GoogleのAI回答など）にも伝わりやすい「よくある質問」の整備</li></ul>
+   </div>
+   <div class="plan reveal">
+    <h3>プラス</h3>
+    <div class="price"><span>月</span>¥19,800<small>税込</small></div>
+    <p class="for">ホームページもSNSも、まとめて任せたい方に。</p>
+    <ul><li>スタンダードの内容すべて</li><li>軽い更新は回数無制限</li><li>成果レポートをもとにした毎月の改善提案</li><li>Instagram用リール 月2本込み</li></ul>
+   </div>
+  </div>
+  <div class="report reveal">
+   <img src="lp/report_sample.jpg" alt="成果レポートの見本（架空のお店）" loading="lazy" width="1080" height="1350">
+   <div>
+    <div class="label">Monthly report</div>
+    <h3>毎月こんなレポートが届きます。</h3>
+    <p>ページの閲覧数、電話・予約ボタンが押された回数、よく見られたページ、その月におこなった更新を、1枚にまとめて毎月1日ごろにお届けします。数字は公開時に設定する計測（Googleアナリティクス）の実際の値です。</p>
+    <p class="note">※ 画像は見本です。お店の名前・数字はすべて架空のものです。<br>※ Googleマップ・AI検索での表示や順位、来店数などの効果を保証するものではありません。</p>
+   </div>
+  </div>
+  <p class="rule reveal">公開後は、ライト以上へのご加入を基本としています。保守なしをご希望の場合は、サイトのデータをお渡しし、サーバー・ドメインはお客様でご用意いただきます。</p>
+ </div>
+</section>
+
+<section class="video" id="video">
+ <div class="wrap">
+  <div class="reveal">
+   <video src="gifts/sample/reel.mp4" poster="gifts/sample/cover.jpg" controls muted playsinline loop preload="none"></video>
+   <p class="cap">サンプル：お店の紹介リール（15秒）※ 架空のお店です</p>
+  </div>
+  <div class="reveal">
+   <div class="label">Short video</div>
+   <h2 class="split">公開したあとの動画も、<br>毎月お任せ。</h2>
+   <p class="lead">お店でスマホで撮った動画を送っていただくだけ。編集・文字入れ・BGM・投稿文まで、ICHIMAI. が仕上げます。</p>
+   <div class="plans">
+    <div class="plan"><h3>お試し</h3><div class="price"><span>月</span>¥6,980<small>税込</small></div><ul><li>リール 月2本</li></ul></div>
+    <div class="plan rec"><div class="badge">おすすめ</div><h3>ベーシック</h3><div class="price"><span>月</span>¥9,800<small>税込</small></div><ul><li>リール 月4本</li></ul></div>
+    <div class="plan"><h3>しっかり</h3><div class="price"><span>月</span>¥17,800<small>税込</small></div><ul><li>リール 月8本</li><li>ストーリー</li></ul></div>
+   </div>
+   <div class="setoff">ホームページの保守プランとセットなら、動画サブスクが毎月 ¥2,000 引き。</div>
+   <p class="gift">公開したあとも、毎月の動画をまとめてお任せいただけます。</p>
+  </div>
+ </div>
+</section>
+
+<section id="flow">
+ <div class="wrap">
+  <div class="reveal">
+   <div class="label">Flow</div>
+   <h2 class="split">公開までの流れ</h2>
+  </div>
+  <div class="steps">
+   <div class="step reveal"><div class="n">STEP 01</div><h3>ご相談</h3><p>Instagram の DM で、お気軽にどうぞ。メールでも受け付けています。</p></div>
+   <div class="step reveal"><div class="n">STEP 02</div><h3>お写真の確認</h3><p>Instagramの投稿などから、使ってよいお写真・動画を伺います。撮影にはうかがいません。</p></div>
+   <div class="step reveal"><div class="n">STEP 03</div><h3>ページと動画の制作</h3><p>スマホの最初の画面から順に形にし、紹介動画も同じ色と言葉でそろえます。</p></div>
+   <div class="step reveal"><div class="n">STEP 04</div><h3>完成品のご確認</h3><p>修正は2回まで。ご覧になって合わなければ、お支払いは0円です。</p></div>
+   <div class="step reveal"><div class="n">STEP 05</div><h3>お支払い・公開</h3><p>ご確認のあとにお支払い。公開の作業もこちらで行います。</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="faq" id="faq">
+ <div class="wrap">
+  <div class="reveal">
+   <div class="label">FAQ</div>
+   <h2 class="split">よくあるご質問</h2>
+  </div>
+  <details><summary>「合わなければ0円」は、本当ですか？</summary><p>はい。セット（¥49,800）と紹介動画の単品（¥19,800）は、完成したものをご覧になって「うちには合わない」と感じられた場合、お支払いは不要です。お支払いは、完成品をご確認いただいたあとです。</p></details>
+  <details><summary>撮影に来てもらえますか？</summary><p>撮影にはうかがっていません。Instagramに投稿されているお写真や、スマホで撮った写真・動画をもとにお作りします。</p></details>
+  <details><summary>動画だけ、ページだけでも頼めますか？</summary><p>紹介動画だけなら¥19,800（税込）です。ページだけの場合は、制作プラン（梅 ¥49,800〜）からお選びいただけます。</p></details>
+  <details><summary>サーバーやドメインの契約は、自分でする必要がありますか？</summary><p>保守プラン（ライト以上）にご加入いただければ、サーバー・ドメイン・SSLの費用も月額に含まれ、管理もこちらで行います。ご自身で契約していただく必要はありません。</p></details>
+  <details><summary>今あるホームページからの乗り換えもできますか？</summary><p>できます。どのプランも乗り換え作業込みです。今のサイトのドメインや契約の状況を伺ったうえで、進め方をご案内します。</p></details>
+  <details><summary>写真がないのですが、大丈夫ですか？</summary><p>スマホで撮った写真でも、明るい時間に撮るなどのコツをお伝えします。写真がそろうまでは、写真を使わないデザインで先に公開することもできます。</p></details>
+  <details><summary>Googleマップや、ChatGPTなどのAI検索に出るようになりますか？</summary><p>スタンダード以上では、Googleマップの掲載情報（営業時間・メニュー・お知らせなど）を最新に保ち、ホームページにはお店から伺った事実をもとに「よくある質問」を整えます。情報が正しくそろっていることは、お客様にもAIにも伝わりやすくなる土台になります。ただし、表示されるかどうかや順位はGoogleや各サービスが決めるため、保証はできません。</p></details>
+  <details><summary>公開後に自分で文章を直すことはできますか？</summary><p>保守プランでは、変更したい内容をメッセージで送っていただくだけで、こちらで更新します。ご自身で触る必要はありません。</p></details>
+  <details><summary>立川・多摩エリア以外でも頼めますか？</summary><p>やりとりはメッセージやメールで進めますので、エリアに関わらずご相談いただけます。</p></details>
+ </div>
+</section>
+
+<section class="about">
+ <div class="wrap">
+  <div class="reveal">
+   <div class="label">About</div>
+   <h2 class="split">ICHIMAI.<br>について</h2>
+  </div>
+  <div class="reveal">
+   <p>ICHIMAI.（イチマイ）は、東京都立川市を拠点に、個人店や小さなお店のホームページをつくっているWeb制作スタジオです。</p>
+   <p>ホームページは、お店の「はじめの一枚」。初めてのお客さんが、スマホで最初に見るのがその1画面です。だからこそ、ていねいなデザインを、無理のない価格で届けたいと考えています。</p>
+   <p>つくって終わりではなく、公開したあとも、お店の変化に合わせて一緒に育てていけたらうれしいです。</p>
+   <p style="color:var(--sub);font-size:14px">ICHIMAI. 代表　あろん</p>
+  </div>
+ </div>
+</section>
+
+<section class="contact" id="contact">
+ <div class="wrap reveal">
+  <div class="label">Contact</div>
+  <h2 class="split">まずは、気軽にご相談ください。</h2>
+  <p>「セットと動画だけ、どちらがいいか分からない」「今のサイトを見てほしい」も歓迎です。</p>
+  <div class="ctas">
+   <a class="btn btn-green" href="https://ig.me/m/ichimai.studio" target="_blank" rel="noopener">Instagram DMで相談する</a>
+   <a class="btn btn-line" href="mailto:aron@ichimai.studio?subject=%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%9A%E3%83%BC%E3%82%B8%E5%88%B6%E4%BD%9C%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87">メールで相談する</a>
+  </div>
+  <div class="mail">aron@ichimai.studio</div>
+ </div>
+</section>
+</main>
+<div class="fcta" id="fcta"><a class="btn btn-dark" href="https://ig.me/m/ichimai.studio" target="_blank" rel="noopener">Instagram DMで相談する</a></div>
+<footer>
+ <div class="wrap">
+  <span>ICHIMAI.（イチマイ）｜東京都立川市</span>
+  <span>© 2026 ICHIMAI.</span>
+ </div>
+</footer>
+<script>
+(function(){
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // split headings into characters
+  document.querySelectorAll('.split').forEach(function(h){
+    var i=0;
+    (function walk(n){
+      Array.prototype.slice.call(n.childNodes).forEach(function(c){
+        if(c.nodeType===3){
+          var f=document.createDocumentFragment();
+          Array.from(c.textContent).forEach(function(t){
+            if(!t.trim()){f.appendChild(document.createTextNode(t));return}
+            var sp=document.createElement('span');sp.className='ch';sp.textContent=t;sp.style.animationDelay=(i++*0.045)+'s';f.appendChild(sp);
+          });
+          n.replaceChild(f,c);
+        }else if(c.nodeType===1&&c.tagName!=='BR'){walk(c)}
+      });
+    })(h);
+    if(!h.closest('.reveal')){h.classList.add('reveal')}
+  });
+  // stagger cards in a row
+  document.querySelectorAll('.grid3,.two,.plans,.steps,.points').forEach(function(g){
+    Array.prototype.slice.call(g.querySelectorAll('.reveal')).forEach(function(e,k){e.style.transitionDelay=(k*0.12)+'s'});
+  });
+  function count(el){
+    if(reduce)return;var to=+el.dataset.to,t0=null,d=1400;
+    function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e).toLocaleString('ja-JP');if(p<1)requestAnimationFrame(f)}
+    requestAnimationFrame(f);
+  }
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');e.target.querySelectorAll('.count').forEach(count);io.unobserve(e.target);}})},{threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+  // works: play on tap only
+  document.querySelectorAll('.reel[data-src]').forEach(function(r){
+    var s=r.dataset.src;if(!s)return;
+    var b=document.createElement('button');b.type='button';b.className='play';b.setAttribute('aria-label',r.dataset.name+'を再生する（音が出ます）');
+    if(r.dataset.poster){var im=document.createElement('img');im.src=r.dataset.poster;im.alt='';im.loading='lazy';b.appendChild(im)}
+    var t=document.createElement('span');t.className='tri';b.appendChild(t);
+    r.replaceChildren(b);
+    b.addEventListener('click',function(){
+      var v=document.createElement('video');v.src=s;v.controls=true;v.playsInline=true;v.preload='auto';if(r.dataset.poster)v.poster=r.dataset.poster;
+      v.setAttribute('aria-label',r.dataset.name);r.replaceChildren(v);v.focus();var p=v.play();if(p&&p.catch)p.catch(function(){});
+    });
+  });
+  // floating CTA after the hero
+  var f=document.getElementById('fcta'),hero=document.querySelector('.hero'),ct=document.getElementById('contact');
+  function upd(){var y=window.scrollY,hb=hero.offsetTop+hero.offsetHeight,cb=ct.getBoundingClientRect().top;f.classList.toggle('show',y>hb-200&&cb>window.innerHeight*.6)}
+  window.addEventListener('scroll',upd,{passive:true});upd();
+})();
+</script>
+<script>
+(function(){
+  /* 名刺が折り開いて、スマホのページになる。p は 0（置いてある）→ 1（中へ入る） */
+  var hero=document.getElementById('hero'),stage=document.getElementById('stage'),obj=document.getElementById('obj'),sh=document.getElementById('shadow'),hv=document.getElementById('hv');
+  var calm=matchMedia('(prefers-reduced-motion: reduce)').matches||!(window.CSS&&CSS.supports('transform-style','preserve-3d'));
+  document.querySelectorAll('.pv video[data-src]').forEach(function(v){
+    if(!('IntersectionObserver' in window)){v.src=v.dataset.src;return}
+    new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;if(!calm){var q=v.play();if(q&&q.catch)q.catch(function(){})}}else v.pause()})},{threshold:.35}).observe(v)});
+  if(calm){return}
+  hero.classList.remove('still');hero.classList.add('live');
+  var ps=[].slice.call(obj.querySelectorAll('.pn')),caps=[].slice.call(hero.querySelectorAll('.caps p')),open=hero.querySelector('.open'),h1=hero.querySelector('h1'),foot=hero.querySelector('.foot'),enter=document.getElementById('enter');
+  var W,V,Hs,w,h,wide,y0,yc,p=0,aim=0,t0=0,born=0,run=0,last=0,playing=false;
+  function cl(x){return x<0?0:x>1?1:x}
+  function sm(a,b,x){x=cl((x-a)/(b-a));return x*x*(3-2*x)}
+  function mix(a,b,t){return a+(b-a)*t}
+  function size(){W=stage.clientWidth;V=open.clientHeight;Hs=stage.clientHeight;wide=W>=900;
+    var top=wide?90:136,bot=wide?60:54,room=V-top-bot-44;w=Math.min(room/2.16,W*(wide?.3:.72),330);h=w*.54;
+    obj.style.setProperty('--w',w+'px');obj.style.setProperty('--h',h+'px');sh.style.setProperty('--w',w+'px');sh.style.setProperty('--h',h+'px');
+    yc=top+22+room/2;
+    var a=h1.getBoundingClientRect(),b=foot.getBoundingClientRect(),s=open.getBoundingClientRect().top;
+    y0=wide?V*.5:(a.bottom-s+b.top-s)/2}
+  function draw(){
+    var fall=1-Math.pow(1-born,3),lift=sm(.05,.27,p),o2=sm(.19,.36,p),o3=sm(.31,.48,p),o4=sm(.43,.60,p),m=sm(.60,.70,p),z=sm(.84,1,p);
+    var an=[0,-178*(1-o2),178*(1-o3),-178*(1-o4)],cum=0,y=0,lo=0,hi=0,c=[];
+    for(var i=0;i<4;i++){cum+=an[i];c.push(cum);y+=h*Math.cos(cum*Math.PI/180);lo=Math.min(lo,y);hi=Math.max(hi,y)}
+    for(i=1;i<4;i++)ps[i].style.transform='translateZ('+(-.4*(i%2?1:-1))+'px) rotateX('+an[i].toFixed(2)+'deg)';
+    for(i=0;i<4;i++)ps[i].firstElementChild.style.setProperty('--sh',(Math.min(1,Math.abs(Math.sin(c[i]*Math.PI/180)))*.34).toFixed(3));
+    var mid=(lo+hi)/2,cx=wide?W*.21:0,base=wide?1.12:Math.min(1,W*.68/w);
+    var rx=mix(50,0,lift)+(1-born)*30*(1-fall),rz=mix(-13,0,lift)+(1-fall)*-70,ry=lift*(1-sm(.5,.68,p))*(-30+52*sm(.22,.56,p)),sc=mix(base,1,lift);
+    var dy=mix(y0,yc,lift),dz=(1-fall)*560+Math.sin(lift*Math.PI)*60;
+    if(z>0){var big=Math.max(W/w,Hs/(h*4))*1.5;sc*=Math.pow(big,z);dy=mix(dy,Hs/2,z);cx*=1-z}
+    obj.style.transform='translate3d('+cx.toFixed(1)+'px,'+dy.toFixed(1)+'px,'+dz.toFixed(1)+'px) rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg) rotateZ('+rz.toFixed(2)+'deg) scale('+sc.toFixed(4)+') translateY('+(-mid).toFixed(1)+'px)';
+    var so=(1-lift)*fall;sh.style.opacity=(.34*so).toFixed(3);sh.style.transform='translate3d('+(cx+10+(1-fall)*70+lift*60).toFixed(1)+'px,'+(y0+14+(1-fall)*60+lift*90).toFixed(1)+'px,-2px) rotateX(50deg) rotateZ('+rz.toFixed(2)+'deg) scale('+(sc*(1+lift*.3)).toFixed(3)+') translateY('+(-h/2)+'px)';
+    var st=obj.style;st.setProperty('--m',m.toFixed(3));st.setProperty('--f',sm(.59,.65,p).toFixed(3));st.setProperty('--ws',sm(.86,.94,p).toFixed(3));
+    var tap=sm(.735,.79,p),pr=sm(.72,.74,p)*(1-sm(.75,.78,p));st.setProperty('--rp',(tap>=1?0:tap).toFixed(3));st.setProperty('--ps',(1-pr*.06).toFixed(3));
+    var r=(m*17).toFixed(1)+'px';ps[0].firstElementChild.style.borderRadius=r+' '+r+' 0 0';ps[3].firstElementChild.style.borderRadius='0 0 '+r+' '+r;
+    var go=sm(.03,.13,p);open.style.opacity=(1-go).toFixed(3);open.style.transform='translateY('+(-go*36).toFixed(1)+'px)';open.style.visibility=go>.99?'hidden':'';
+    var cp=[[.15,.21,.32,.36],[.37,.43,.60,.64],[.65,.70,.83,.87]];caps.forEach(function(e,k){var q=cp[k],a=sm(q[0],q[1],p)*(1-sm(q[2],q[3],p));e.style.opacity=a.toFixed(3);e.style.transform='translateY('+((1-sm(q[0],q[1],p))*14).toFixed(1)+'px)'});
+    stage.style.setProperty('--fc',(sm(.2,.3,p)*(1-sm(.84,.9,p))).toFixed(3));stage.style.setProperty('--sx',(p*22-(1-fall)*10).toFixed(2)+'%');
+    var en=sm(.925,.985,p);enter.style.opacity=en.toFixed(3);enter.style.visibility=en<.01?'hidden':'visible';enter.style.transform='translateY('+((1-en)*22).toFixed(1)+'px)';
+    if(p>.12&&!hv.src){hv.src=hv.dataset.src;hv.load()}
+    var on=p>.60&&p<.97;if(on!==playing){playing=on;if(on){var q=hv.play();if(q&&q.catch)q.catch(function(){})}else hv.pause()}
+  }
+  function where(){return cl(window.scrollY/Math.max(1,hero.offsetHeight-V))}
+  function tick(t){run=0;var dt=Math.min(50,t-last||16);last=t;if(born<1)born=Math.min(1,born+dt/(aim>.01?260:1150));var g=aim-p;p+=g*(1-Math.exp(-dt/85));if(Math.abs(g)<.0004)p=aim;draw();if(p!==aim||born<1)go()}
+  function go(){if(!run)run=requestAnimationFrame(tick)}
+  function on(){aim=where();if(aim===p&&born>=1)return;if(!run)last=performance.now();go()}
+  addEventListener('scroll',on,{passive:true});
+  addEventListener('resize',function(){if(stage.clientWidth!==W||Math.abs(open.clientHeight-V)>2){size();draw();on()}});
+  size();aim=p=where();if(p>.02)born=1;last=performance.now();go();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){size();draw()});
+})();
+</script>
+</body>
+</html>
