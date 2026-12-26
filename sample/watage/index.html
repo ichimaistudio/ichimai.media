@@ -63,7 +63,7 @@ footer{position:relative;z-index:3;padding:56px 18px 44px;background:var(--fb);c
 <script>
 (function(){
 'use strict';
-var N=34,I0=0,MAP=[0.1, 0.27, 0.36, 0.74, 0.88, 1],DIR='img/',HOOK=null,DRAW=null;
+var N=44,I0=0,MAP=[0.1, 0.27, 0.36, 0.74, 0.88, 1],DIR='img/',HOOK=null,DRAW=null;
 var $=function(i){return document.getElementById(i)},cv=$('cv'),pos=$('pos'),stage=$('stage'),c=cv.getContext&&cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function cl(x){return x<0?0:x>1?1:x}function sm(a,b,x){x=cl((x-a)/(b-a));return x*x*(3-2*x)}
 /* 見出しを言葉の切れ目で折り返す */
