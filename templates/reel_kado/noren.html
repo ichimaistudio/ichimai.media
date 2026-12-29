@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf-8><link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Yuji+Boku&family=Shippori+Mincho+B1:wght@700&family=Zen+Old+Mincho:wght@400;500;700;900&family=Zen+Kaku+Gothic+New:wght@500;700&family=Jost:wght@400&display=swap" rel=stylesheet>
+<style>*{margin:0}body{background:#000;color:#fff;width:2160px;height:1480px;position:relative;overflow:hidden}
+div{position:absolute;top:0;width:720px;height:1480px;text-align:center;font:262px/1 "Yuji Syuku";-webkit-text-stroke:7px #fff}
+span{position:absolute;left:0;width:720px;display:block}</style><body></body>
+<script>const q=new URLSearchParams(location.search),w=q.get('w').split('|');
+w.forEach((s,k)=>{const d=document.createElement('div');d.style.left=(2-k)*720+'px';const n=s.length,p=+q.get('p')||246,t=+q.get('t')||128;[...s].forEach((c,i)=>{const e=document.createElement('span');e.textContent=c;e.style.top=(t+i*p*(5/Math.max(5,n)))+'px';if(n>5)e.style.fontSize=(262*5/n*1.04)+'px';d.appendChild(e)});document.body.appendChild(d)})</script>
