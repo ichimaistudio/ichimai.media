@@ -1,0 +1,37 @@
+// 丸太から切り出した桧の角材。軸は y（部品ごとに向きをそろえてから渡す）。1 = 柱の太さ（約12cm）
+float fb(point p,int n){float a=.5,s=0;point q=p;for(int i=0;i<n;i++){s+=a*snoise(q);q=q*2.03+vector(1.7,9.2,3.1);a*=.5;}return s;}
+shader hinoki(point P0=P,vector AX=vector(0,1,0),float PX=-.12,float PZ=1.62,float FREQ=30,float HR=1.2,float tone=0,float TILT=.03,
+ float KY=99,float KA=0,float KR=.07,float KY2=99,float KA2=0,
+ output color Col=0,output float Rough=.5,output float H=0){
+ float y=P0[1];
+ float x=P0[0]-PX+.05*snoise(y*.33+3.)+TILT*y, z=P0[2]-PZ+.05*snoise(y*.29+11.);
+ float r0=hypot(x,z)+1e-5, ca=x/r0, sa=z/r0, an=atan2(z,x);
+ float r=r0*(1+.040*snoise(point(ca*1.1,sa*1.1,y*.22))+.007*snoise(point(ca*4.,sa*4.,y*.5+5)))+.0030*snoise(point(x*7,y*1.0,z*7))+.0010*snoise(point(x*26,y*2.6,z*26));
+ // 節：年輪が節をよけてふくらむ
+ float kn=0,kd=9; float KYs[2]={KY,KY2}; float KAs[2]={KA,KA2};
+ for(int i=0;i<2;i++){ float a=an-KAs[i]; if(cos(a)>0){ float lat=r0*sin(a); float dy=(y-KYs[i])*.80; float d=hypot(lat,dy); float ds=d*(1+.10*snoise(point(lat*9,dy*9,i*4.)));
+   r-=.115*exp(-pow(d/(KR*2.3),1.35)); if(ds<kd){kd=ds; kn=1-smoothstep(KR*.86,KR*1.05,ds);} } }
+ float rr=r*FREQ+1.3*snoise(r*3.1+2.)+.35*snoise(r*13.);
+ float id=floor(rr), f=rr-id; float k=cellnoise(id*1.37+.5), k2=cellnoise(id*2.11+7.5);
+ float late=smoothstep(.34+.34*k,.95,f)*(1-smoothstep(.955,1.,f)); late=late*late*(.55+.75*k2); late+=.10*smoothstep(.0,.9,f);
+ float hb=smoothstep(-.06,.06,r-HR+.05*snoise(point(ca*2.,sa*2.,y*.3+20)));
+ float fib=.6*snoise(point(x*150,y*3.6,z*150))+.4*snoise(point(x*60,y*1.3,z*60));
+ float pr=noise(point(x*190,y*6,z*190)), p2=noise(point(x*560,y*11,z*560));
+ float ray=max(snoise(point(an*70,r*9,y*7))-.35,0);
+ float eg=smoothstep(.6,.9,abs(dot(normalize(transform("object",N)),AX)));
+ float rl=snoise(point(ca*190*r0,sa*190*r0,r*5+y*2)); float ry2=snoise(point(an*140,r*2.4,y));
+ float sawu=x*.35+z*.94+.05*snoise(point(x*.8,z*.8,4)); float saw=.6*snoise(sawu*52)+.4*snoise(sawu*130+3);
+ float big=fb(point(x*1.1,y*.45,z*1.1),3), bl=fb(point(x*5,y*1.4,z*5+9),3);
+ color es=color(.770,.600,.405), ls=color(.560,.335,.165), eh=color(.690,.465,.300), lh=color(.440,.215,.105);
+ color c=mix(mix(eh,lh,late),mix(es,ls,late),hb);
+ float p3=noise(point(x*330,y*7+z*3,z*330)); p3=smoothstep(.62,.86,p3)*(1-eg);
+ c*=1+.10*fib+.18*(pr-.5)+.20*(p2-.5)-.16*p3+.13*big+.06*bl+.10*ray*(1-eg);
+ c=mix(c,c*color(.83,.79,.76),eg*.75); c*=1+eg*(.07*rl+.09*ry2+.05*saw);
+ // 節の中
+ float kq=kd*95+1.2*snoise(kd*20.); float kl=smoothstep(.3,.95,kq-floor(kq)); color kc=mix(color(.36,.165,.075),color(.20,.080,.035),kl); kc*=1+.25*fib;
+ float rim=kn*(1-smoothstep(0,.16,(1.05-kd/KR))); kc=mix(kc,color(.085,.035,.017),rim*.7);
+ c=mix(c*mix(color(1),color(.80,.64,.50),exp(-pow(max(kd-KR,0)/(KR*.9),1.2))*.75),kc,kn);
+ Col=c*(1+tone);
+ Rough=.50+.07*fib+.12*(pr-.5)-.09*late+.18*eg-.10*kn;
+ H=.26*fib+.45*(pr-.5)+.40*(p2-.5)-.55*p3+.45*late*(1-.6*eg)+eg*(.75*saw+.45*rl+.35*(p2-.5))+.5*bl*.3+.4*kn;
+}
