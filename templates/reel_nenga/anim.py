@@ -36,6 +36,7 @@ def world(k,q,t):        # q=(x,v,n)
     x,v,n=q[:,0],q[:,1],q[:,2]
     if k[0]=='f' or k[0]=='i': return fmap(x,v,n)
     if k=='wall': return wmap(x,v-VW,n,t)
+    if k[0]=='S': return shmap(k,q,t)
     if k in('A','B','F'):
         vh={'A':VA,'B':VB,'F':VF}[k]; h=v-vh; H={'A':.33,'B':.46,'F':.97}[k]; Y,Z,p=curve(k,h,H,t); m=n+.006*lumps(x*1.4,h*1.5,3+vh)*ss(0,.2,h)
         if k=='F': m=m+pleat(x,h,t)
@@ -50,6 +51,17 @@ def world(k,q,t):        # q=(x,v,n)
     if k=='sun':
         a=x-SUN[0]; psi=math.pi*float(1-np.exp(-0))*0+sunang(t); tw=1.0
         return wmap(SUN[0]+a*np.cos(psi)-n*np.sin(psi),v-VW,a*np.sin(psi)+n*np.cos(psi)+.010*np.sin(psi/2)**2,t)
+from sheep import SX,SH0,SHH,dome
+VS=VB+SH0; ST0=4.22                # ひつじが起きる秒
+def shang(t): # ひつじの角度：丘が立つあいだは、丘のうしろへ垂れて待つ（前からは見えない） → ぱたっと起きて、少しゆれる
+    zh=float(world('B',np.array([[SX,VS,0.]]),t)[0,2]); r=-math.asin(min(max((zh-.03)/.36,0),math.sin(math.radians(46)))); return r+(math.radians(87)-r)*float(spring(t-ST0,2.0,.46)*ss(-.01,.07,t-ST0))
+def shgrow(t): return .05+.95*float(spring(t-ST0-.05,2.0,.42)*ss(0,.10,t-ST0-.05))       # 毛の渦が、起きながらふくらむ
+def shmap(k,q,t):
+    x,v,n=q[:,0],q[:,1],q[:,2]; h=v-VS; b=world('B',np.stack([x,np.full_like(x,VS),0*x],1),t); pb=float(curve('B',np.array([SH0]),.46,t)[2][0])
+    g=np.concatenate([np.linspace(0,.02,14),np.linspace(.025,.38,40)]); p=np.array([shang(t-.045*min(u/SHH,1.)**1.4) for u in g]); p=pb+(p-pb)*ss(-.001,.008,g); p=p+math.radians(4)*np.sin(np.clip(g/SHH,0,1)*np.pi)*np.sin(p)
+    d=np.diff(g); m=(p[1:]+p[:-1])/2; Y=np.concatenate([[0],np.cumsum(np.cos(m)*d)]); Z=np.concatenate([[0],np.cumsum(np.sin(m)*d)]); hh=np.clip(h,0,.38); ph=np.interp(hh,g,p); gr=shgrow(t)
+    N=n*(gr if k!='S' else 1)+(dome(x-SX,h)*ss(.02,.07,h)*gr)+(.0006 if k!='S' else 0)
+    return b+np.stack([0*x,np.interp(hh,g,Y)-N*np.sin(ph),np.interp(hh,g,Z)+N*np.cos(ph)],-1)
 def sunang(t): return math.pi*float(spring(t-SF,1.10,.42)*ss(0,.12,t-SF))
 def sm(t,T,Vv):      # なめらかな補間（単調3次）
     T=np.array(T,float); Vv=np.array(Vv,float); h=np.diff(T); d=np.diff(Vv)/h; m=np.zeros(len(T))

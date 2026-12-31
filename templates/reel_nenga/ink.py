@@ -2,7 +2,7 @@
 import numpy as np,cv2
 from playwright.sync_api import sync_playwright
 exec(open('/root/nenga/geo.py').read().split("if __name__")[0])
-K=880; HH=int(5*K); WW=int(2.2*K); Y,X=np.mgrid[0:HH,0:WW].astype(np.float32); x=X/K-1.1; v=5-Y/K       # 上が奥
+FW=float(__import__('os').environ.get('FW','.88')); K=880; HH=int(5*K); WW=int(2.2*K); Y,X=np.mgrid[0:HH,0:WW].astype(np.float32); x=X/K-1.1; v=5-Y/K       # 上が奥
 def pm(P):
     m=np.zeros((HH,WW),np.uint8); q=np.array(P.buffer(.006).exterior.coords); cv2.fillPoly(m,[np.stack([(q[:,0]+1.1)*K,(5-q[:,1])*K],1).round().astype(np.int32)],1); return m.astype(np.float32)
 def nz(f,s):
@@ -16,6 +16,11 @@ den=np.clip(d/.045,0,1); den=den*den*(3-2*den)*np.clip(1.0-(r-.45)/.78,0,1)**1.1
 arr=np.clip(.36+.64*np.clip((r-.38)/.9+.05*n,0,1),0,1); G=den*mF; R=arr*mF                # 雪の線からすそへ、にじみ下りる
 for vh,p,a,sh in((VB,hillB,.80,.30),(VA,hillA,.62,.24)):
     q=np.array(p); top=np.interp(x[0],q[:,0],q[:,1],left=0,right=0).astype(np.float32)[None]; hh=v-vh; m=pm(fB if vh==VB else fA)>0; u=np.clip((top-hh)/sh,0,1); G=np.where(m,a*(1-u)**1.5*(1+.10*n),G); R=np.where(m,np.clip((.13 if vh==VB else .02)+u*.12+.01*n,0,1),R)
+# ひつじの顔と足に、うすい藍
+from sheep import HEAD,LG,CUR; from sheep import SC; hx=(x-SX)/SC; hh=(v-VS)/SC; mS=pm(fS)
+def pl(P): return pm(affinity.translate(affinity.scale(P,SC,SC,origin=(0,0)),SX,VS))
+fc=pl(Polygon(HEAD).buffer(0)); g1=FW*np.clip((-.085-hx)/.10,0,1)**.8; g2=FW*np.clip((.085-hh)/.05,0,1)
+G=np.where(mS>0,np.maximum(fc*g1,(hh<.10)*g2)*(1+.08*n),G); R=np.where(mS>0,.30+.02*n,R)
 cv2.imwrite('tex/ink.png',(np.stack([np.zeros_like(R),np.clip(G,0,1),np.clip(R,0,1)],-1)*65535).astype(np.uint16))
 # ことば
 html='''<meta charset=utf-8><style>@import url("/root/nenga/font/node_modules/@fontsource/shippori-mincho/600.css");@import url("/root/nenga/font/node_modules/@fontsource/shippori-mincho/500.css");

@@ -64,6 +64,20 @@ for k,g in GEO.items():
         for i,(x,y) in enumerate(ev.reshape(-1,2)): sh[i]=len(E.get((min(x,y),max(x,y)),()))>1
         at=me.attributes.new('sharp_edge','BOOLEAN','EDGE'); at.data.foreach_set('value',sh)
     ix=np.empty(len(me.loops),np.int32); me.loops.foreach_get('vertex_index',ix); me.uv_layers.new(name='UVMap').data.foreach_set('uv',q[ix][:,:2].astype(np.float32).ravel()); me.update(); ob=bpy.data.objects.new(k,me); S.collection.objects.link(ob); OB[k]=(ob,q)
+# ひつじの毛（細い紙の帯の渦）と、金の切箔を散らした角
+import sheep
+def curlmat(name,gold):
+    N=NT(name); uv=N.n('UVMap',uv_map='UVMap'); mp=N.n('Mapping'); mp.inputs['Scale'].default_value=(1/2.2,)*3; N.l(uv.outputs[0],mp.inputs[0]); ic=N.n('TexImage'); ic.image=IC; N.l(mp.outputs[0],ic.inputs[0]); ih=N.n('TexImage'); ih.image=IH; N.l(mp.outputs[0],ih.inputs[0])
+    bp=N.n('Bump'); bp.inputs['Distance'].default_value=BUMP*.7; N.l(ih.outputs[0],bp.inputs['Height']); col=N.mix(.55,ic.outputs[0],(.93,.90,.83,1))
+    p=N.n('BsdfPrincipled'); p.inputs['Roughness'].default_value=.8; p.inputs['Specular IOR Level'].default_value=.2; N.l(col,p.inputs['Base Color']); N.l(bp.outputs[0],p.inputs['Normal']); tr=N.n('BsdfTranslucent'); tr.inputs[0].default_value=(.86,.66,.42,1); ms=N.n('MixShader'); ms.inputs[0].default_value=.18; N.l(p.outputs[0],ms.inputs[1]); N.l(tr.outputs[0],ms.inputs[2]); s=ms.outputs[0]
+    if gold:
+        gl=N.n('BsdfPrincipled'); gl.inputs['Base Color'].default_value=(.83,.50,.15,1); gl.inputs['Metallic'].default_value=1; gl.inputs['Roughness'].default_value=.36; N.l(bp.outputs[0],gl.inputs['Normal'])
+        vo=N.n('TexVoronoi'); vo.inputs['Scale'].default_value=GOLDS; N.l(uv.outputs[0],vo.inputs[0]); sc=N.n('SeparateColor'); N.l(vo.outputs['Color'],sc.inputs[0]); k=N.math('LESS_THAN',sc.outputs[0],GOLDF); m2=N.n('MixShader'); N.l(k,m2.inputs[0]); N.l(s,m2.inputs[1]); N.l(gl.outputs[0],m2.inputs[2]); s=m2.outputs[0]
+    o=N.n('OutputMaterial'); N.l(s,o.inputs[0]); return N.m
+GOLDS=70.; GOLDF=.80
+def addS(k,P,F,mat):
+    q=np.c_[P[:,0]+SX,P[:,1]+VS,P[:,2]]; me=bpy.data.meshes.new(k); me.from_pydata([tuple(p) for p in q],[],F); me.materials.append(mat); me.polygons.foreach_set('use_smooth',[k=='Sh']*len(F)); ix=np.empty(len(me.loops),np.int32); me.loops.foreach_get('vertex_index',ix); me.uv_layers.new(name='UVMap').data.foreach_set('uv',q[ix][:,:2].astype(np.float32).ravel()); me.update(); ob=bpy.data.objects.new(k,me); S.collection.objects.link(ob); OB[k]=(ob,q)
+addS('Sw',*sheep.curls(),curlmat('curl',False)); addS('Sh',*sheep.horn(),curlmat('horn',True))
 # 机：黒く染めた木
 W_=NT('desk'); tc=W_.n('TexCoord'); mp=W_.n('Mapping'); mp.inputs['Scale'].default_value=(.35,6.,1); W_.l(tc.outputs['Object'],mp.inputs[0])
 n1=W_.n('TexNoise'); n1.inputs['Scale'].default_value=1.6; n1.inputs['Detail'].default_value=7; n1.inputs['Distortion'].default_value=.5; W_.l(mp.outputs[0],n1.inputs[0]); mp2=W_.n('Mapping'); mp2.inputs['Scale'].default_value=(1.6,60,1); W_.l(tc.outputs['Object'],mp2.inputs[0]); n2=W_.n('TexNoise'); n2.inputs['Scale'].default_value=2.2; n2.inputs['Detail'].default_value=4; W_.l(mp2.outputs[0],n2.inputs[0])

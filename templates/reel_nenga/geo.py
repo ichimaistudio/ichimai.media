@@ -16,11 +16,15 @@ def smooth(pts,n=12):   # 通る点を、なめらかにつなぐ
     return o+[p[-1]]
 # ── 切り抜く形
 hillA=[(-.93,0)]+smooth([(-.93,.0),(-.84,.10),(-.66,.235),(-.50,.27),(-.33,.20),(-.12,.085),(.06,.055),(.24,.12),(.46,.265),(.63,.33),(.78,.25),(.88,.10),(.935,0)])[1:]
-hillB=[(-.95,0)]+smooth([(-.95,.0),(-.90,.11),(-.76,.20),(-.60,.25),(-.40,.40),(-.24,.46),(-.08,.37),(.10,.255),(.30,.23),(.50,.31),(.68,.36),(.82,.23),(.91,.10),(.95,0)])[1:]
+hillB=[(-.95,0)]+smooth([(-.95,.0),(-.90,.11),(-.76,.20),(-.60,.25),(-.40,.40),(-.24,.46),(-.08,.37),(.10,.255),(.27,.205),(.42,.235),(.55,.264),(.68,.271),(.80,.258),(.880,.16),(.95,0)])[1:]
 PK=(-.10,.97)
 fuji=[(-.955,0)]+smooth([(-.955,0),(-.80,.115),(-.62,.29),(-.45,.505),(-.32,.72),(-.225,.905),(-.195,.955)],8)[1:]+[(-.150,.945),(-.105,.968),(-.055,.940),(-.012,.952)]+smooth([(-.012,.952),(.03,.895),(.13,.71),(.27,.50),(.46,.295),(.70,.115),(.90,.0)],8)[1:]
+from sheep import S0,SX,SH0,SHH
 def off(p,v): return Polygon([(x,y+v) for x,y in p]).buffer(0)
 fA,fB,fF=off(hillA,VA),off(hillB,VB),off(fuji,VF)
+VS=VB+SH0; fS=affinity.translate(S0,SX,VS).intersection(box(-9,VS,9,9))          # ひつじ。足もと（VS）で丘につながる
+_x=[g.bounds for g in (lambda g:g.geoms if hasattr(g,'geoms') else [g])(fS.intersection(LineString([(-9,VS),(9,VS)]))) if g.length>.002]
+fB=unary_union([fB]+[box(a,VS-.09,b,VS) for a,_,b,_ in _x]).difference(box(-9,VS,9,9).intersection(box(SX-.3,VS,SX+.3,9))).buffer(0)
 SUN=(.50,VW+1.37,.245)
 sun=Point(SUN[0],SUN[1]).buffer(SUN[2],96)
 def cloud(rows,hx,s):   # 霞。rows=(根もとからの始まり, 終わり, 高さ, 太さ)
@@ -32,11 +36,12 @@ c2=cloud([(-.1,.64,.905,.090),(-.1,.42,.818,.088),(.16,.50,.992,.086)],.95,-1)
 c3=cloud([(-.1,.50,1.815,.080),(-.1,.32,1.738,.076)],.95,-1)
 c1=c1.intersection(box(-.95,0,2,9)); c2=c2.intersection(box(-2,0,.95,9)); c3=c3.intersection(box(-2,0,.95,9))
 # 2027（裏の朱が見えるように、奥を折り線にして手前へ寝かせておく → 形は左右そのまま・上下逆さ）
+DF=dict(b1=('shippori-mincho-b1/files/shippori-mincho-b1-latin-800-normal.woff2',.0045),zen=('zen-antique/files/zen-antique-latin-400-normal.woff2',.0045),noto=('noto-serif-jp/files/noto-serif-jp-latin-900-normal.woff2',.003),zo=('zen-old-mincho/files/zen-old-mincho-latin-900-normal.woff2',.004))[__import__('os').environ.get('DF','b1')]
 def digits():
     import cv2
     from fontTools.ttLib import TTFont
     from fontTools.pens.recordingPen import DecomposingRecordingPen
-    f=TTFont('/root/nenga/font/jost.woff2'); gs=f.getGlyphSet(); cm=f.getBestCmap(); out=[]; x=0
+    f=TTFont('/root/nenga/font/node_modules/@fontsource/'+DF[0]); gs=f.getGlyphSet(); cm=f.getBestCmap(); out=[]; x=0
     for ch in '2027':
         g=cm[ord(ch)]; pen=DecomposingRecordingPen(gs); gs[g].draw(pen); cs=[]; cur=[]
         for op,a in pen.value:
@@ -46,25 +51,29 @@ def digits():
                 p0=cur[-1]; pts=list(a); 
                 for i in range(len(pts)-1):
                     c=pts[i]; e=pts[i+1] if i==len(pts)-2 else ((pts[i][0]+pts[i+1][0])/2,(pts[i][1]+pts[i+1][1])/2)
-                    for t in np.linspace(0,1,14)[1:]: cur.append(((1-t)**2*p0[0]+2*t*(1-t)*c[0]+t*t*e[0],(1-t)**2*p0[1]+2*t*(1-t)*c[1]+t*t*e[1]))
+                    for t in np.linspace(0,1,24)[1:]: cur.append(((1-t)**2*p0[0]+2*t*(1-t)*c[0]+t*t*e[0],(1-t)**2*p0[1]+2*t*(1-t)*c[1]+t*t*e[1]))
                     p0=e
             elif op=='curveTo':
                 p0=cur[-1]; c,d,e=a
-                for t in np.linspace(0,1,18)[1:]: cur.append(tuple((1-t)**3*p0[k]+3*t*(1-t)**2*c[k]+3*t*t*(1-t)*d[k]+t**3*e[k] for k in(0,1)))
+                for t in np.linspace(0,1,30)[1:]: cur.append(tuple((1-t)**3*p0[k]+3*t*(1-t)**2*c[k]+3*t*t*(1-t)*d[k]+t**3*e[k] for k in(0,1)))
             elif op in('closePath','endPath'): cs.append(cur)
         ps=sorted([Polygon(c).buffer(0) for c in cs],key=lambda p:-p.area); s=ps[0]
         for p in ps[1:]: s=s.difference(p) if s.contains(p.representative_point()) else s.union(p)
         out.append((s,gs[g].width))
     return out
-DH=.44; DG=[]
-gl=digits(); capH=gl[0][0].bounds[3]; k=DH/capH; GW=.40; 
-for i,(s,w) in enumerate(gl):
-    s=affinity.translate(affinity.scale(s,k,k,origin=(0,0)),0,0); b=s.bounds; s=affinity.translate(s,-(b[0]+b[2])/2+(i-1.5)*GW,0)
-    s=s.intersection(box(-9,.0,9,9)); cy=s.bounds[1]
-    s=affinity.translate(s,0,-cy) if cy>0 else s
-    s=affinity.scale(s,1,-1,origin=(0,0)); s=affinity.translate(s,0,VD); DG.append(s)
-flaps={'A':fA,'B':fB,'F':fF,'c1':c1,'c2':c2,'c3':c3,'sun':sun,**{f'd{i}':DG[i] for i in range(4)}}
-hinge={'A':('v',VA),'B':('v',VB),'F':('v',VF),'c1':('x',-.95),'c2':('x',.95),'c3':('x',.95),**{f'd{i}':('v',VD) for i in range(4)}}
+DH=.44; DG=[]; GG=.066          # 高さ、字と字のすき間
+gl=digits(); xs=[]; Q=[]
+for i,(s,w) in enumerate(gl):                       # 高さと底をそろえ、細い所を少し太らせる。底は平らに切って、折り線にしっかりつなぐ
+    b=s.bounds; e=.010 if i in(1,3) else .002; B=DF[1]; k=(DH+e-2*B)/(b[3]-b[1]); s=affinity.translate(affinity.scale(s,k,k,origin=(0,0)),0,B-b[1]*k-e)
+    s=s.buffer(DF[1],8).simplify(.00012); s=s.intersection(box(-9,0,9,DH)); s=max(s.geoms,key=lambda g:g.area) if s.geom_type!='Polygon' else s; Q.append(s)
+x=0
+for i,s in enumerate(Q):
+    b=s.bounds; Q[i]=affinity.translate(s,x-b[0],0); x+=b[2]-b[0]+GG*(1.0,.9,.62,0)[i]
+x-=0
+for i,s in enumerate(Q):
+    s=affinity.translate(s,-x/2+.004,0); s=affinity.scale(s,1,-1,origin=(0,0)); DG.append(affinity.translate(s,0,VD))
+flaps={'A':fA,'B':fB,'S':fS,'F':fF,'c1':c1,'c2':c2,'c3':c3,'sun':sun,**{f'd{i}':DG[i] for i in range(4)}}
+hinge={'A':('v',VA),'S':('v',VS),'B':('v',VB),'F':('v',VF),'c1':('x',-.95),'c2':('x',.95),'c3':('x',.95),**{f'd{i}':('v',VD) for i in range(4)}}
 def onhinge(k,p):
     if k in hinge: a,c=hinge[k]; return abs(p[1 if a=='v' else 0]-c)<1e-6
     if k=='sun': return abs(p[0]-SUN[0])<.010      # 上下のつなぎ
@@ -128,7 +137,7 @@ def mesh(k,poly,step):
         a,c=hinge[k]
         for d in((.003,.006,.010,.016,.026) if k[0]!='c' else (.003,.006,.010,.05,.090,.096,.100,.104,.110,.116)):
             m=int((x1-x0 if a=='v' else y1-y0)/ (step*.5)); u=np.linspace(x0,x1,m) if a=='v' else np.linspace(y0,y1,m)
-            s=1 if k in('A','B','F','c1') else -1
+            s=1 if k in('A','B','F','S','c1') else -1
             q=np.stack([u,np.full(m,c+s*d)],1) if a=='v' else np.stack([np.full(m,c+s*d),u],1); vs_=np.vstack([vs_,q[shapely.contains_xy(poly.buffer(-.001),q[:,0],q[:,1])]])
     al=[V2((float(a),float(b))) for a,b in vs]+[V2((float(a),float(b))) for a,b in vs_]
     v,e,f,*_=delaunay_2d_cdt(al,es,[],0,1e-7); v=np.array([(p[0],p[1]) for p in v]); f=np.array(f); c=v[f].mean(1); f=f[shapely.contains_xy(poly,c[:,0],c[:,1])]
@@ -150,7 +159,7 @@ def hairs(k,v,bd,dens,lmax):   # ふちから出る毛羽。(x,v,n) の折れ線
     return o
 if __name__=='__main__':
     O={}
-    st={'floor':.035,'wall':.035,'A':.022,'B':.022,'F':.022}
+    st={'floor':.035,'wall':.035,'A':.022,'B':.022,'F':.022,'S':.0075}
     for k,p in [('floor',floor),('wall',wall)]+[(f'i{j}',g) for j,g in enumerate(isl)]+list(flaps.items()):
         v,f,bd=mesh(k,p,st.get(k,.018)); 
         ex=np.zeros(len(bd),bool)
