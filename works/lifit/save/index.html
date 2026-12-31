@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>LIFIT様｜動画の保存</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#f6f1e8;color:#1d1b18;font-family:"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.8;-webkit-text-size-adjust:100%}
+main{max-width:420px;margin:0 auto;padding:36px 24px 48px}
+.brand{font-weight:800;letter-spacing:.02em;font-size:18px}
+.brand i{color:#e8562a;font-style:normal}
+h1{font-size:22px;line-height:1.5;margin:22px 0 18px;font-weight:700}
+video{display:block;width:100%;aspect-ratio:9/16;background:#1f3b30;border-radius:10px}
+.btn{display:block;width:100%;margin:22px 0 10px;padding:17px 16px;border:0;border-radius:10px;background:#1d1b18;color:#fff;font:inherit;font-size:17px;font-weight:700;text-align:center;text-decoration:none;cursor:pointer}
+.btn[aria-busy=true]{opacity:.55}
+.spec{font-size:14px;color:#5c564d;text-align:center}
+.help{margin-top:28px;padding-top:20px;border-top:1px solid #d9d0c1;font-size:14.5px}
+.help b{display:block;margin-bottom:4px}
+.help p+b{margin-top:16px}
+</style>
+</head>
+<body>
+<main>
+<div class="brand">ICHIMAI<i>.</i></div>
+<h1>LIFIT様の紹介リール<br>高画質の元データ</h1>
+<video src="../reel.mp4" poster="../cover.jpg" controls playsinline preload="metadata"></video>
+<a class="btn" id="save" href="../reel.mp4" download="lifit-reel-15s.mp4">動画を保存する</a>
+<p class="spec">MP4・縦1080×1920・15秒・約11MB・音あり</p>
+<div class="help">
+<b>iPhoneの写真アプリに入れるには</b>
+<p>ボタンを押して「ビデオを保存」を選んでください。</p>
+<b>うまく保存できないとき</b>
+<p>Instagramの中で開いている場合は、画面の右上のメニューから、SafariやChromeなどのブラウザで開いてお試しください。</p>
+</div>
+</main>
+<script>
+(function(){
+  var a=document.getElementById('save'),touch=matchMedia('(pointer:coarse)').matches,file=null;
+  if(!touch||!navigator.canShare||!window.File)return;
+  a.setAttribute('aria-busy','true');a.textContent='準備しています…';
+  function ready(){a.removeAttribute('aria-busy');a.textContent='動画を保存する';}
+  fetch(a.href).then(function(r){if(!r.ok)throw 0;return r.blob();}).then(function(b){
+    var f=new File([b],'lifit-reel-15s.mp4',{type:'video/mp4'});
+    if(navigator.canShare({files:[f]}))file=f;
+    ready();
+  }).catch(ready);
+  a.addEventListener('click',function(e){
+    if(!file)return;
+    e.preventDefault();
+    navigator.share({files:[file]}).catch(function(err){
+      if(err&&err.name!=='AbortError'){file=null;a.click();}
+    });
+  });
+})();
+</script>
+</body>
+</html>
