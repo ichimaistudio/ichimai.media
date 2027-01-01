@@ -1,0 +1,24 @@
+// 砂の庭：家を中心にした輪の砂紋。石のまわりだけ、石の輪になる
+float fb(point p,int n){float a=.5,s=0;point q=p;for(int i=0;i<n;i++){s+=a*snoise(q);q=q*2.03+vector(1.7,9.2,3.1);a*=.5;}return s;}
+float comb(float d,float T){ float f=d/T; f=f-floor(f); float a=abs(f-.5)*2; return pow(a,1.5)*.85+.15*smoothstep(.0,.25,a); }
+shader sand(point P0=P,float R0=2.5,float T=.118,vector ISL=vector(2.5,3.3,1.0),
+ output color Col=0,output float Rough=.9,output float H=0,output float Hf=0){
+ point p=point(P0[0],P0[1],0); float r=hypot(p[0],p[1]);
+ point w=p+vector(.016*snoise(p*1.1),.016*snoise(p*1.1+vector(5,3,1)),0)+vector(.0035*snoise(p*9.),.0035*snoise(p*9.+vector(2,7,1)),0);
+ float rw=hypot(w[0],w[1]); float h=comb(rw,T); float edge=0;
+ float a=atan2(p[1],p[0]); float i=floor(a/(M_PI/6)+.5); float b=i*M_PI/6; point c=point(R0*cos(b),R0*sin(b),0);
+ int k=(int)mod(i+12,12); float RS=(mod(k,3)==0)?.50:.385; float ds=distance(w,c);
+ if(ds<RS){ h=comb(ds-.015,T*.86); } edge=max(edge,1-smoothstep(.0,.014,abs(ds-RS)));
+ point ic=point(ISL[0],ISL[1],0); float di=distance(w,ic)*(1+.06*snoise(point(atan2(w[1]-ic[1],w[0]-ic[0])*1.2,0,3))); 
+ if(di<ISL[2]+.50){ h=comb(di,T); edge=0; } edge=max(edge,1-smoothstep(.0,.014,abs(di-ISL[2]-.50)));
+ h=mix(h,.55,edge*.8);
+ float worn=.5+.5*fb(p*1.7,3); h=mix(h,.5,.10+.22*worn*worn);
+ float g1=noise(p*150.), g2=cellnoise(p*110.), g3=noise(p*75.+vector(3,1,0)), g4=noise(p*300.);
+ float peb=smoothstep(.60,.86,noise(p*60.));
+ H=h; Hf=.5*(g1-.5)+.45*(g3-.5)+.35*peb+.25*(g4-.5);
+ color base=mix(color(.56,.535,.49),color(.69,.67,.625),.5+.5*fb(p*.6,3));
+ base*=1+.62*(g1-.5)+.20*(g2-.5)+.40*(g4-.5)+.10*(h-.5);
+ base=mix(base,color(.25,.235,.215),.75*smoothstep(.70,.77,noise(p*85.+vector(9,9,0))));
+ base=mix(base,color(.80,.78,.74),.6*smoothstep(.71,.79,noise(p*80.+vector(2,5,0))));
+ Col=base; Rough=.92;
+}
